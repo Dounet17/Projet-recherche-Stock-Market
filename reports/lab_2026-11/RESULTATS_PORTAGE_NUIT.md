@@ -1,0 +1,97 @@
+# Portage de nuit : résultats de conception (H21, H22, H23)
+
+Lancement unique du 10/11/2026, code du commit `c97563d`, protocole figé `PROTOCOLE_PORTAGE_NUIT.md`. Empreintes des données conformes. **Le code n'a pas été relu par Codex avant le lancement** (écart à la règle 4 du registre, décidé par DavidTom) : ces chiffres restent à confirmer par une relecture indépendante. Résultats bruts : `night/summary.json`.
+
+```bash
+venv/bin/python tests/test_night_study.py     # 27 tests
+venv/bin/python reports/run_night_study.py    # environ 2 minutes
+```
+
+**Ces résultats portent sur 2016-2024, période de conception : ils ne prouvent rien.** Les hypothèses sont nées de résultats déjà vus.
+
+## En bref
+
+1. **Détenir TSLA seulement la nuit ne bat pas TSLA conservée (H21, échec)** : 77 328 USD contre 194 528. La nuit rapporte bien (+15,8 pb par nuit, t = 3,4), mais le jour n'a pas perdu sur 2018-2024. Le témoin de H01 reflétait surtout l'année 2022.
+2. **Les paniers « forte attention » et « forte volatilité » échouent (H22)** : l'écart entre le haut et le bas du classement n'est pas distinguable de zéro (t = 0,6 et 1,4).
+3. **La persistance des nuits gagnantes passe la règle de passage (H23)** : écart de +5,7 pb par séance (t = 3,25, p de Holm 0,004), positif chaque année de 2016 à 2024. Le portefeuille de nuit finit à **25 706 USD**, contre 21 376 pour le même panier conservé et 24 486 pour SPY.
+4. **Cette marge est mince.** Elle disparaît au-delà de 1,5 pb de frais par côté, le Sharpe reste sous celui de SPY (0,57 contre 0,64), et l'écart quotidien avec le panier conservé n'est pas significatif (t = -0,2).
+5. **Sur les indices, la nuit seule perd nettement** : SPY 14 035 USD contre 24 486 conservé.
+6. **Les barres quotidiennes auraient trompé** : aux prix des barres, le portefeuille H23 afficherait 36 494 USD au lieu de 25 706.
+
+Aucune supériorité robuste sur le buy and hold n'est donc établie. Il reste un effet statistique réel, déjà publié, dont la valeur pour un petit compte dépend entièrement des frais.
+
+## Test d'existence : haut du classement moins bas, nuit moins jour
+
+Points de base par séance ; t de Newey-West à 5 retards.
+
+| | Écart | t | Jusqu'à fin 2019 | 2020-2024 | p de Holm | Nuit seule | Jour seul |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| H22a, attention | +2,13 | 0,59 | +1,12 | +2,52 | 0,56 | +1,51 | -0,63 |
+| H22b, volatilité | +4,90 | 1,35 | +6,00 | +4,07 | 0,35 | +2,82 | -2,09 |
+| **H23, nuits gagnantes** | **+5,71** | **3,25** | +4,35 (t = 2,8) | +6,77 (t = 2,3) | **0,004** | +2,49 (t = 2,3) | -3,20 (t = -2,1) |
+
+Pour H23, les titres gagnants la nuit gagnent ensuite plus la nuit et perdent plus le jour que les autres : c'est le « tir à la corde » de Lou, Polk et Skouras (2019), retrouvé sur des années postérieures à leur échantillon (1993-2013), mais cinq à six fois plus faible ici (quintiles de titres très liquides, contre des déciles de tout le marché chez eux).
+
+Par année, H23 : +7,1 (2016), +7,0, +0,9, +2,6, +4,3, +12,4 (2021), +4,8, +6,3, +6,1 (2024). H22a et H22b changent de signe : fortement positifs en 2020-2021, négatifs en 2022-2023.
+
+Analyses secondaires : avec les prix des barres, l'écart de H23 monte à +6,08 (t = 3,5) ; sur les actions ordinaires seules, +5,53 (t = 3,1). Sur tout l'univers admissible, nuit moins jour vaut +3,41 pb (t = 1,45).
+
+## Portefeuilles de 10 000 USD, 2018-2024
+
+Dix titres, coût central de 1 pb par côté. Sharpe au-delà du taux sans risque.
+
+| | Nuit seule | Sharpe | Pire chute | Panier conservé | Sharpe | Pire chute | Jour seul (placebo) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| H22a, attention | 17 448 | 0,34 | -70 % | 9 108 | 0,18 | -85 % | 3 751 |
+| H22b, volatilité | 7 270 | -0,04 | -84 % | 2 762 | -0,06 | -95 % | 2 416 |
+| **H23, nuits gagnantes** | **25 706** | 0,57 | -45 % | 21 376 | 0,41 | -54 % | 5 059 |
+| Tout l'univers admissible | 15 072 | 0,31 | -33 % | 19 747 | 0,45 | -39 % | 6 709 |
+| **SPY** | 14 035 | 0,26 | -32 % | **24 486** | 0,64 | -34 % | 8 626 |
+| QQQ | 15 805 | 0,35 | -31 % | 34 522 | 0,76 | -35 % | 10 799 |
+| DIA | 12 576 | 0,13 | -30 % | 19 740 | 0,48 | -37 % | 7 761 |
+| TSLA (H21) | 77 328 | 0,87 | -49 % | 194 528 | 0,95 | -74 % | 12 437 |
+
+H22a et H22b « battent » leur panier conservé seulement parce que ce panier est désastreux : ce sont les titres les plus agités du marché, et les détenir en continu a ruiné le capital.
+
+**Sensibilité de H23 aux frais :**
+
+| Coût par côté | 0 à l'achat, 0,3 pb à la vente | 1 pb | 2 pb | 5 pb |
+|---|---:|---:|---:|---:|
+| Nuit seule | 34 618 | **25 706** | 18 111 | 6 334 |
+
+Coût d'équilibre : **1,53 pb par côté** contre le panier conservé, 3,7 pb pour ne pas perdre d'argent. Sorties pessimistes : 22 758 contre 19 079 pour le panier. Aux prix des barres : 36 494.
+
+TSLA seule : coût d'équilibre de 6,8 pb pour ne pas perdre ; nuit moins jour +10,2 pb (t = 1,5), dont +1,5 jusqu'à fin 2019 et +17,2 ensuite. Par année : -4,5 (2018), -20,8 (2019), +44,8 (2020), +11,4, +39,9 (2022), -23,0 (2023), +12,7.
+
+## Verdicts de la règle de passage
+
+| | Existence | Seuil de 4 pb | Bat le panier conservé | Suite |
+|---|---|---|---|---|
+| H21, TSLA | non (t = 1,5) | oui (10,2) | **non** | `echec` |
+| H22a | non | oui (5,8) | oui | `echec` |
+| H22b | non | oui (7,0) | oui | `echec` |
+| **H23** | **oui** | oui (7,3) | oui | passe en validation |
+
+## Lecture
+
+- **La prime de nuit existe, mais elle ne suffit pas.** Sur SPY, QQQ, DIA et TSLA, la nuit rapporte en moyenne (t de 2,5 à 3,4). Le jour rapporte aussi un peu : ne garder que la nuit fait donc perdre le rendement du jour, plus les frais de deux ordres par séance.
+- **Notre point de départ était un cas particulier.** Le témoin de H01 (2022-2024) reflétait surtout 2022. En 2019 et en 2023, TSLA a monté le jour.
+- **L'attention mesurée par les news et la volatilité ne désigne pas les bons titres** de façon stable : l'effet de 2020-2021 s'inverse ensuite.
+- **Le seul signal stable est le rendement de nuit passé du titre lui-même** (H23), comme dans la littérature.
+- **Le résultat dépend du prix d'exécution.** L'ouverture des barres surestime le prix de l'enchère d'environ 2 pb par nuit sur ces titres : une étude sur barres aurait annoncé un capital final supérieur de 42 %.
+
+## Réserves
+
+- Période de conception, idée née de résultats vus : seule une période non regardée peut confirmer.
+- Code non relu de façon indépendante avant le lancement.
+- Coût de 1 pb supposé, non mesuré : aucun ordre réel, et le compte Alpaca Paper ne simule pas les enchères. Avec 2 pb, H23 passe sous son panier et sous SPY.
+- Dix titres très volatils : pire chute de 45 %.
+- Fractions d'action permises dans la simulation, refusées en réel aux enchères.
+- Le capital de H23 dépasse celui de son panier, mais leur écart quotidien n'est pas significatif : l'avantage tient à une volatilité plus faible, pas à un rendement moyen plus élevé.
+
+## Suite prévue par le protocole
+
+1. **Relecture indépendante du code avant de consommer 2025-2026**, qui est la seule période encore utilisable une fois.
+2. Préparer 2025-2026 avec les mêmes scripts (nettoyage de l'univers, prix d'enchère), sans réglage.
+3. Validation unique de H23 ; statut `reussie`, `nulle` ou `echec` selon le tableau du protocole.
+4. Temps réel jusqu'au 29/01/2027 : paniers publiés avant chaque mois, jugés sur les prix d'enchère officiels.

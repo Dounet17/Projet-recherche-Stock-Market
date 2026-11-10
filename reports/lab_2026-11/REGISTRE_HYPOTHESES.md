@@ -68,7 +68,7 @@ Cinq hypothèses inscrites après l'audit du 09/11/2026 (`reports/audit_2026-11-
 | H24 | Modèle de classement des nuits (gradient boosting) | Temps réel |
 | H25 | Le même modèle avec l'attention sociale (posts de Musk, news) | Temps réel |
 
-Protocole de H21 à H23 : `PROTOCOLE_PORTAGE_NUIT.md`. H24 et H25 n'ont pas de protocole : elles attendent les résultats de H22 et H23.
+Protocole de H21 à H23 : `PROTOCOLE_PORTAGE_NUIT.md`, figé puis lancé le 10/11/2026, sans relecture du code par Codex avant le lancement (écart à la règle 4). Résultats de conception : `RESULTATS_PORTAGE_NUIT.md`. **H21 et H22 en `echec`** ; **H23 passe la règle de passage** (écart de +5,7 pb par séance, t = 3,25 ; 25 706 USD contre 21 376 pour le panier conservé et 24 486 pour SPY à 1 pb par côté) et attend sa validation unique sur 2025-2026, statut `lancee`. H24 et H25 n'ont pas de protocole.
 
 **Décision de DavidTom du 09/11/2026 :** l'usage unique de 2025-2026 pour ces hypothèses, les coûts mesurés à la place des 5 points de base forfaitaires et le choix d'actions individuelles sont acceptés sans attendre l'avis du professeur. C'est un écart à la règle du tableau des périodes ci-dessus, à signaler dans l'article.
 
