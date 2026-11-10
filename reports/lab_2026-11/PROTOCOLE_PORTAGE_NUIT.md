@@ -1,0 +1,163 @@
+# Protocole : portage de nuit (H21, H22, H23)
+
+**Figé le 10/11/2026, avant tout calcul de rendement de stratégie.** Rédigé par Claude ; gel et lancement demandés par DavidTom le 10/11/2026 (« commit et passe en protocole_fige, puis lance »). **Écart à la règle 4 du registre : le code n'a pas été relu par Codex avant le lancement.** Il a été relu par son auteur et testé sur données inventées ; une relecture indépendante reste à faire après coup, et toute correction sera publiée avec les résultats avant et après. Toute modification après ce commit doit être datée ici et dite « changement de règle » si elle en est un.
+
+## Vocabulaire
+
+- **Nuit** d'une séance : de la clôture de la séance précédente à l'ouverture de cette séance. **Jour** : de l'ouverture à la clôture. Le rendement d'une action sur une séance est le produit des deux.
+- **Enchère d'ouverture, enchère de clôture** : à 9 h 30 et à 16 h (heure de New York), la bourse rassemble tous les ordres en attente et fixe un prix unique. Un ordre « au marché à l'enchère » obtient ce prix, sans écart entre prix d'achat et de vente.
+- **Portage de nuit** : acheter à l'enchère de clôture, revendre à l'enchère d'ouverture suivante, rester en liquidités pendant la séance.
+- **Point de base (pb)** : 0,01 %.
+- **Panier** : liste d'actions choisie une fois par mois. **Quintile** : un cinquième des actions classées par un score.
+- **Panier conservé** : le buy and hold des mêmes actions, la référence qui isole l'effet du moment de détention.
+- **Placebo** : ici, détenir le même panier seulement le jour. Si la nuit rapporte, le jour doit perdre.
+
+## Question
+
+Détenir des actions seulement la nuit rapporte-t-il plus que les conserver, après frais ? Pour quelles actions ?
+
+C'est l'hypothèse de l'équipe (« agir avant la masse des humains ») prise à l'envers : les particuliers passent leurs ordres le soir et le matin, exécutés à l'ouverture. Il faudrait donc être acheteur la veille et vendeur à l'ouverture.
+
+## Ce qui a déjà été vu
+
+Ces hypothèses sont nées de résultats connus. **2016-2024 ne peut donc servir que de conception, jamais de preuve.**
+
+1. **Notre témoin de H01.** `intraday_always_long` (TSLA détenue de 9 h 45 à 15 h 45, jamais la nuit) finit à 4 357 USD sans frais sur 2022-2024, contre 10 550 pour TSLA conservée. Le reste du temps a donc rapporté environ ×2,42 (division de deux lignes du journal, approximative).
+2. **Elm Wealth, « Night Shift », mars 2025**, sur cinq ans, sans frais : TSLA ×0,59 le jour, ×10,08 la nuit, ×5,91 conservée ; SPY ×1,25, ×1,66, ×2,07 ; NVDA ×1,98, ×9,18, ×18,14. Liste de 23 titres choisie après coup. L'effet est donc absent sur NVDA et faible sur l'indice.
+3. **Lou, Polk et Skouras (2019)**, données 1993-2013 : les actions gagnantes la nuit sur un mois gagnent encore 3,47 % par mois la nuit (t = 16,6) et perdent 3,02 % le jour. Berkman et al. (2012) relient l'effet à l'attention des particuliers.
+4. **Contrôle des prix du 09/11/2026, sans aucun rendement** (`night/auction_prices_qc.json`), sur 1 723 titres et 3,08 millions de séances :
+
+| | Ouverture | Clôture |
+|---|---:|---:|
+| Barre quotidienne identique au prix d'enchère | 80,1 % | 99,5 % |
+| Écart absolu moyen | 5,95 pb | 0,20 pb |
+| Écart absolu au 90e centile | 15,1 pb | 0 pb |
+| Biais moyen de la barre | +0,46 pb | 0,00 pb |
+
+L'ouverture d'une barre est parfois une petite transaction d'une autre bourse, pas le prix de l'enchère. Le biais (jusqu'à +1,1 pb en 2020) est du même ordre que les coûts : **l'étude utilise les prix d'enchère**. La clôture diffère surtout pour les titres cotés sur Cboe et NYSE American.
+
+5. **Sonde du compte Alpaca Paper du 09/11/2026.** Deux ordres d'achat d'une action à l'enchère de clôture (TSLA, QQQ) ont été acceptés, puis ont expiré sans exécution. Le simulateur ne reproduit pas les enchères (limite reconnue par Alpaca sur son forum). **Le compte Paper ne peut donc pas mesurer l'exécution** : le test en temps réel se juge sur les prix d'enchère officiels (voir plus bas).
+6. **Essai à blanc du 10/11/2026**, sans rendement : paniers et effectifs de la section « Paniers ».
+
+## Données figées
+
+| Données | SHA-256 |
+|---|---|
+| `data/universe_clean/prices_dev.parquet` | `c5aedca65969b2867935fd2a6fe328f00462afd45a052f6383b3713cf3d5be15` |
+| `data/universe_clean/securities_dev.parquet` | `d2f01bd582c3687e8f5c67e4721e0fe478edf85215979cd6bf14dd38129f3161` |
+| `data/night/auction_prices.parquet` | `99be412194ceb6554823443e76c959f11c5f4d038b07790e7f88f3faf7d1b383` |
+| `data/news/news_scored.parquet` | `c0edb81e0d1750aed370f40267cb4c368fd8b3ee2f1528faab6107a12e357285` |
+| `data/news/news_links.parquet` | `4d7fe4152650453164a641ee2ebb0f190319857578a0b5ca78e600fd3c80f161` |
+| `data/calendar.parquet` | `87d0bbb94b61e3f5d48d45bf5065ba921f45c5506bf2b03ebf683bf80cc76f03` |
+| `data/french/factors_data.parquet` | `d5d5175d471a9b430cafa471a7fc7333704fc70c2354919a597cd8c2b974b0fe` |
+
+Le lanceur vérifie ces empreintes avant tout calcul. Les prix d'enchère viennent de l'historique des enchères d'Alpaca (`reports/download_auction_prices.py`) : pour chaque séance, la plus grosse impression marquée `O` (ouverture) et `6` (clôture). Chaque symbole est interrogé pour lui-même (`asof=-`), anciens symboles compris ; une séance est rattachée au titre si le prix d'enchère est à moins de 2 % de la barre (99,4 % des séances).
+
+## Définitions
+
+**Prix d'exécution.** Achat au prix de l'enchère de clôture, vente au prix de l'enchère d'ouverture suivante. Sans enchère rattachée, ou si le prix sort de [1/3, 3] fois la clôture brute, le prix de la barre le remplace (0,5 % des séances admissibles ; part publiée). Les prix sont ajustés des fractionnements et des dividendes par le facteur du jour (`adj_close / close`) : un dividende est donc acquis au détenteur de la nuit, comme en réalité.
+
+**Rendements.** Nuit de t : ouverture de t / clôture de t − 1. Jour de t : clôture de t / ouverture de t. Les séances `suspect_print` sont manquantes (pas d'achat ce soir-là) ; un gain à travers un cours suspect est annulé, une perte gardée, comme dans le cadre existant.
+
+**Vente impossible.** Sans ouverture valide, la vente se fait au premier prix valide suivant (clôture du jour, puis la suite). Si le titre ne cote plus jamais, l'achat reçoit le rendement de sortie du titre, sous les trois hypothèses du nettoyage (centrale, optimiste, pessimiste). Une faillite annoncée la nuit est donc subie en entier.
+
+**Univers.** Actions ordinaires et ADR de `universe_clean` (`common`, `adr`, hors `too_short`). Admissible à une séance : cours brut d'au moins 5 USD et montant échangé médian sur 20 séances d'au moins 100 M USD. Médiane de 555 titres admissibles par mois.
+
+**Paniers.** Formés à la **dernière séance de chaque mois**, avec les seules données de cette séance et des précédentes. Le panier du mois m s'achète aux clôtures des séances de m, de la première à la dernière : la liste est connue une séance entière avant le premier ordre, qui doit partir avant 15 h 50.
+
+**Coûts**, par côté, sur le montant échangé :
+
+| Scénario | Achat | Vente | Rôle |
+|---|---:|---:|---|
+| Plancher | 0 pb | 0,3 pb | Taxes réglementaires seules (commission nulle chez Alpaca, taxe SEC de 0,28 pb au plus en 2024-2025) |
+| **Central** | **1 pb** | **1 pb** | **Verdict** |
+| Sensibilités | 2 pb, 5 pb | 2 pb, 5 pb | 5 pb est le forfait des autres études du projet |
+
+Le **coût d'équilibre** est publié : le coût par côté pour lequel le portefeuille de nuit finit au niveau du panier conservé.
+
+## Les hypothèses et leurs variantes
+
+| Id | Panier | Score connu à la formation |
+|---|---|---|
+| H21 | TSLA seule, toutes les nuits | aucun |
+| H22a | Forte attention | moyenne des rangs de la volatilité (écart-type des rendements sur 60 séances, 40 au moins) et du nombre de news Benzinga retenues sur 20 séances |
+| H22b | Forte volatilité | la volatilité seule |
+| H23 | Nuits gagnantes | rendement de nuit cumulé sur 20 séances (15 au moins) |
+
+Une news compte pour la première séance dont la clôture suit son heure `available_at` ; les commentaires de marché sont déjà écartés du tri ; liens `conflict` exclus. Les news commencent en 2018 : premier achat de H22a le 01/02/2018, de H22b le 01/04/2016, de H23 le 01/02/2016.
+
+Pour chaque score : **quintile du haut** et **quintile du bas** des titres admissibles (112 à 117 titres en médiane), et **panier des 10 premiers** (à égalité, ordre alphabétique des identifiants).
+
+Mesures de l'essai à blanc sur les paniers des 10 premiers : 192, 314 et 552 titres distincts ; 98,3 à 99,6 % des nuits au prix d'enchère ; enchère d'ouverture médiane de 1,4 à 4,6 M USD, et au moins 130 000 USD dans 99 % des cas, contre 1 000 USD par ligne ; aucun achat écarté par un cours suspect. Liste des paniers : `night/baskets_top10.csv`.
+
+## Mesures sur 2016-2024 (conception)
+
+**Test d'existence.** Série quotidienne : (nuit moins jour) moyen du quintile du haut, moins celui du quintile du bas. Moyenne contre 0, t de Newey-West à 5 retards, p bilatérale, Holm sur H22a, H22b et H23. Pour H21 : nuit moins jour de TSLA. Publiés aussi : nuit seule, jour seul, par moitié (jusqu'à fin 2019, puis 2020-2024) et par année.
+
+**Portefeuille de 10 000 USD, du 02/01/2018 au 31/12/2024**, comme les autres études :
+
+- **Nuit seule** : chaque soir, un dixième du capital par titre du panier ; une place sans prix reste en liquidités ; liquidités à 0 % pendant la séance. Fractions d'action permises, comme dans le reste du projet.
+- **Panier conservé** : mêmes titres, parts égales à chaque changement de panier, puis les poids dérivent ; frais centraux sur les montants échangés.
+- **Jour seul** (placebo), **nuit seule sur tout l'univers admissible** (isole le choix des titres), **SPY, QQQ et DIA** conservés et de nuit (références d'indice).
+- Sharpe mesuré au-delà du taux sans risque de French.
+
+**Règle de passage en validation, figée d'avance.** Une hypothèse ne consomme la validation que si les trois conditions sont réunies :
+
+1. **Existence** : moyenne du test positive sur chacune des deux moitiés, et t d'au moins 2 sur l'ensemble.
+2. **Seuil** : nuit moins jour du quintile du haut (de TSLA pour H21) d'au moins 4 pb par séance, soit deux fois l'aller-retour central.
+3. **Bat le panier conservé** : capital de nuit, net au coût central, supérieur à celui du panier conservé sur 2018-2024.
+
+Sinon l'hypothèse est en `echec` dès la conception. Tous les résultats sont publiés, y compris ceux des hypothèses écartées.
+
+## Validation
+
+**2025-2026, une seule fois**, pour les hypothèses passées. Décision de DavidTom du 09/11/2026, sans attendre l'avis du professeur ; à signaler dans l'article. Les données 2025-2026 (cours, enchères, news) sont préparées avec les mêmes scripts, sans réglage ; si une source ne peut pas l'être à l'identique, l'hypothèse concernée ne se valide qu'en temps réel. Mêmes règles, mêmes coûts, même code, relu avant lancement.
+
+| Test d'existence (p de Holm < 0,05) | Capital de nuit > panier conservé | Statut |
+|---|---|---|
+| oui | oui | `reussie` |
+| non | oui | `nulle` : gain non distingué du hasard |
+| indifférent | non | `echec` |
+
+**Puissance, dite d'avance.** Sur une action seule, l'écart-type quotidien de (nuit moins jour) est de l'ordre de 4 % : sur 458 séances, l'erreur de la moyenne est proche de 19 pb, autant que l'effet espéré. **H21 a donc peu de chances d'être significative, même si l'effet est réel** ; elle sert d'illustration. La confirmation statistique repose sur les tests en coupe (H22, H23), où le marché s'annule entre les deux quintiles.
+
+**Temps réel, du gel au 29/01/2027.** Les paniers de chaque mois sont publiés et commités avant le premier achat du mois ; TSLA n'a pas de décision à prendre. Les rendements sont calculés ensuite avec les prix d'enchère officiels, comme dans l'étude. Environ 55 nuits : cela ne prouvera rien, cela peut seulement contredire ou non.
+
+## Analyses secondaires, descriptives
+
+1. Test d'existence avec les prix des barres au lieu des enchères, et capital de nuit aux prix des barres : mesure l'effet de l'erreur de prix.
+2. Test d'existence sur les actions ordinaires seules, sans ADR (leur nuit contient la séance de leur marché d'origine).
+3. Portefeuilles sous les hypothèses de sortie optimiste et pessimiste.
+4. Résultats par année.
+
+## Contrôles prévus d'avance
+
+1. Le lanceur s'arrête si une hypothèse n'a pas le statut `protocole_fige`, si une empreinte diffère, ou si une date dépasse le 31/12/2024.
+2. Tests sur données inventées (`tests/test_night_study.py`, 27 tests) : découpage nuit/jour, vente sans ouverture, disparition, panier formé le mois précédent, insensibilité aux données postérieures à la formation, frais des deux côtés, dérive et rééquilibrage du panier conservé, rattachement des enchères, chaîne complète du lanceur sur un marché inventé.
+3. Relecture du code par Codex : **non faite avant le lancement**, sur décision de DavidTom du 10/11/2026. À faire après coup.
+
+## Limites connues avant calcul
+
+- **Exécution non vérifiée en réel.** Le prix d'enchère est celui qu'obtient un ordre au marché à l'enchère d'après les règles des bourses ; aucun ordre réel n'a été passé et le compte Paper ne le simule pas. L'enchère d'ouverture est grande devant nos ordres, mais ce n'est pas une preuve.
+- **Ordres entiers.** Alpaca refuse les fractions d'action aux enchères : en réel, le capital ne serait pas investi en entier. Non simulé.
+- **Règles de compte non simulées** : règlement des ventes le lendemain, compte sur marge de moins de 25 000 USD. Acheter le soir et vendre le lendemain n'est pas un aller-retour dans la journée, mais ce point reste à vérifier avant tout usage réel.
+- **Coûts supposés**, même s'ils reposent sur des taxes connues ; pas de fiscalité, pas de change EUR/USD.
+- **Métadonnées de 2026** pour le type de titre ; 0,5 % des séances admissibles au prix de la barre.
+- **Risque des paniers.** Les titres choisis sont les plus agités du marché (GME, AMC, MARA, COIN...). Une suspension ou une faillite de nuit se subit en entier.
+- **Période.** L'effet est documenté surtout pendant l'essor des particuliers de 2020-2021 ; rien ne garantit qu'il dure.
+
+## Gel et exécution
+
+1. Figé par ce commit, avec les empreintes des données ; statut `protocole_fige` pour H21, H22 et H23.
+2. Pas de relecture du code par Codex avant le lancement (écart signalé en tête).
+3. Lancement unique : `venv/bin/python reports/run_night_study.py`, résultats dans `night/summary.json`, rapport `RESULTATS_PORTAGE_NUIT.md`.
+4. Validation 2025-2026 des hypothèses passées, une fois ; temps réel jusqu'au 29/01/2027.
+
+## Décisions prises au gel
+
+1. **Coût central de 1 pb par côté**, le forfait de 5 pb en sensibilité.
+2. **Seuils d'admissibilité** : 5 USD et 100 M USD par jour.
+3. **Paniers de 10 titres**, quintiles pour les tests.
+4. **Deux définitions de l'attention** (H22a et H22b), une seule pour la persistance.
+5. **Règle de passage** à trois conditions, verdict sur le capital au coût central.
+6. **2025-2026 utilisée une fois** pour ces hypothèses, sans l'avis du professeur.

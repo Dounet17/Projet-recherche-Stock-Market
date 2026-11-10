@@ -56,6 +56,22 @@ Un agent d'IA produit des hypothèses beaucoup plus vite qu'on ne peut les véri
 | H19 | Modèle de motifs intraday | Non | 2022-2024 une fois, puis temps réel |
 | H20 | Vente à découvert sur mauvaises nouvelles | Oui | 2025-2026 ou temps réel ; hors du cadre principal (sans vente à découvert), accord à demander |
 
+## Ajouts du 09/11/2026 : portage de nuit
+
+Cinq hypothèses inscrites après l'audit du 09/11/2026 (`reports/audit_2026-11-09/`). Idée : le rendement d'une action se découpe en **nuit** (clôture vers ouverture suivante) et **jour** (ouverture vers clôture) ; sur les actions très suivies par les particuliers, la hausse se ferait la nuit et le jour la reprendrait. Toutes sont nées de résultats déjà vus : le témoin `intraday_always_long` de H01 (4 357 USD sans frais contre 10 550 pour TSLA conservée sur 2022-2024), un article d'Elm Wealth de 2025 et Lou, Polk et Skouras (2019). **2016-2024 ne peut donc servir que de conception.**
+
+| Id | Piste | Validation prévue |
+|---|---|---|
+| H21 | TSLA détenue seulement la nuit, ordres aux enchères de clôture et d'ouverture | 2025-2026 une fois, puis temps réel |
+| H22 | Actions liquides à forte attention (news, volatilité) détenues seulement la nuit | 2025-2026 une fois, puis temps réel |
+| H23 | Persistance : actions au plus fort rendement de nuit sur 20 séances, détenues seulement la nuit | 2025-2026 une fois, puis temps réel |
+| H24 | Modèle de classement des nuits (gradient boosting) | Temps réel |
+| H25 | Le même modèle avec l'attention sociale (posts de Musk, news) | Temps réel |
+
+Protocole de H21 à H23 : `PROTOCOLE_PORTAGE_NUIT.md`. H24 et H25 n'ont pas de protocole : elles attendent les résultats de H22 et H23.
+
+**Décision de DavidTom du 09/11/2026 :** l'usage unique de 2025-2026 pour ces hypothèses, les coûts mesurés à la place des 5 points de base forfaitaires et le choix d'actions individuelles sont acceptés sans attendre l'avis du professeur. C'est un écart à la règle du tableau des périodes ci-dessus, à signaler dans l'article.
+
 ### H14 en détail
 
 Pour un détenteur d'une action liquide, après une dépêche de résultats sous l'estimation, l'écart moyen avec le marché était de -1,87 % 5 minutes après la dépêche et de -3,02 % à la clôture suivante (H10, 3 773 / 686 événements liquides). Vendre à 5 minutes puis racheter à cette clôture aurait donc évité environ 1,1 point en moyenne, avant frais. Réserves : ce sont des moyennes rétrospectives ; beaucoup de cas rebondissent ; l'écart entre prix d'achat et de vente en heures étendues est mal connu ; le placebo de la veille de H10 n'était pas nul. L'idée vient de résultats déjà vus : seules des données jamais regardées peuvent la confirmer.
