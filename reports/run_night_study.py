@@ -238,6 +238,8 @@ def main(argv=None):
                         "écrit summary_NOM.json sans toucher aux résultats du lancement d'origine")
     args = parser.parse_args(argv)
     if args.correction:
+        if (OUT / f"summary_{args.correction}.json").exists():
+            raise RuntimeError(f"La correction {args.correction!r} a déjà ses résultats : choisir un autre nom")
         launched = registry.load().set_index("id").statut.reindex(list(HYPOTHESES))
         if not launched.isin(["lancee", "echec", "nulle", "reussie"]).all():
             raise RuntimeError("Une relance de correction suppose que le lancement d'origine a eu lieu")
@@ -256,6 +258,8 @@ def main(argv=None):
     funnel, listing = describe(prep, auctions, market.securities.symbol)
     OUT.mkdir(parents=True, exist_ok=True)
     listing.to_csv(OUT / "baskets_top10.csv", index=False)
+    if args.correction:                                   # paniers de cette version, gardés avec ses résultats
+        listing.to_csv(OUT / f"baskets_top10_{args.correction}.csv", index=False)
     print(json.dumps(funnel, indent=1, default=float, ensure_ascii=False), flush=True)
     if args.dry_run:
         print("Essai à blanc : arrêt avant tout rendement de stratégie.")

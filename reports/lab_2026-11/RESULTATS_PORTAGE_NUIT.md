@@ -100,7 +100,7 @@ TSLA seule : coût d'équilibre de 6,8 pb pour ne pas perdre ; nuit moins jour +
 
 ## Corrections du 11/11/2026 : avant et après
 
-Corrections demandées par l'audit de Codex et décrites dans le protocole (section « Corrections après l'audit de Codex »). Aucune règle des hypothèses ne change. Deux causes expliquent l'écart sur H23 : le rattachement des enchères corrigé sur 286 séances de 7 titres, qui change une ligne de panier sur 1 070 (mars 2018), et la sortie de cote soldée sans frais de vente.
+Corrections demandées par l'audit de Codex et décrites dans le protocole (section « Corrections après l'audit de Codex »). Aucune règle des hypothèses ne change. Deux causes expliquent l'écart sur H23 : le rattachement des enchères, revu sur les 286 séances de 7 titres où plusieurs symboles étaient conformes (222 rattachements changés), qui modifie une ligne de panier sur 1 070 (mars 2018), et la sortie de cote soldée sans frais de vente.
 
 | 10 000 USD, 2018-2024, 1 pb par côté | Lancement | Après correction |
 |---|---:|---:|
@@ -122,5 +122,5 @@ Corrections demandées par l'audit de Codex et décrites dans le protocole (sect
 
 **Les quatre verdicts sont inchangés** : H21, H22a et H22b en échec, H23 passe la règle de passage. Les pires chutes ne changent pas à trois décimales.
 
-Deux mesures ajoutées par la correction, pour H23 : en comptant la nuit jusqu'à la vente réelle ou la sortie de cote quand l'ouverture manque, l'écart vaut +5,73 pb (t = 3,26) ; 484 séances-titres du quintile du haut et 362 du bas n'ont pas de prix et sortent du test, sur environ 250 000 chacune.
+Deux mesures ajoutées par la correction, pour H23 : en comptant la nuit jusqu'à la vente réelle ou la sortie de cote quand l'ouverture manque, l'écart vaut +5,73 pb (t = 3,26) ; 484 séances-titres du quintile du haut et 362 du bas n'ont pas de prix et sortent du test principal, sur environ 250 000 chacune.
 
