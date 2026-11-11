@@ -85,9 +85,9 @@ def portfolios(members, slots, panel, day, exits, risk_free, alternatives=None):
     held = ns.basket_account(close, members, exits, slots, buy)
     out["panier_conserve"] = measure(held)
     out["jour_seul_placebo"] = measure(ns.leg_returns(day, members, slots, buy, sell))
-    out["nuit_seule_prudente"] = measure(central.prudent)
+    out["nuit_seule_prudente"] = {"capital_final": ns.window_capital(central.prudent, START, END)}
     out["nuits_a_ajustement_douteux"] = central.doubtful_lots
-    out["nuit_seule_si_ces_nuits_perdent_tout"] = measure(central.doubtful_lost)["capital_final"]
+    out["nuit_seule_si_ces_nuits_perdent_tout"] = ns.window_capital(central.doubtful_lost, START, END)
 
     def wealth_at(cost):
         return float((1 + night(cost, cost).returns.loc[START:END]).prod())
@@ -105,12 +105,14 @@ def verdict(tests, prudent, top_gap_bps, prudent_top_gap_bps, book):
     """Règle de passage, exigée sous les deux mesures : prix tels quels et mesure prudente."""
     def exists(result):
         both = result["jusqu_a_2019"]["moyenne_pb"] > 0 and result["2020_2024"]["moyenne_pb"] > 0
-        return bool(both and result["tout"]["t"] >= 2)
+        return bool(both and result["tout"]["t"] >= 2)            # une valeur NaN rend chaque comparaison fausse
     basket = book["panier_conserve"]["capital_final"]
     existence = exists(tests) and exists(prudent)
-    threshold = bool(min(top_gap_bps, prudent_top_gap_bps) >= THRESHOLD_BPS)
-    beats = bool(min(book["nuit_seule"]["central"]["capital_final"], book["nuit_seule_prudente"]["capital_final"],
-                     book["nuit_seule_si_ces_nuits_perdent_tout"]) > basket)
+    gaps = np.array([top_gap_bps, prudent_top_gap_bps], dtype=float)
+    threshold = bool(np.isfinite(gaps).all() and (gaps >= THRESHOLD_BPS).all())        # une valeur non finie échoue
+    capitals = np.array([book["nuit_seule"]["central"]["capital_final"], book["nuit_seule_prudente"]["capital_final"],
+                         book["nuit_seule_si_ces_nuits_perdent_tout"]], dtype=float)
+    beats = bool(np.isfinite(capitals).all() and np.isfinite(basket) and (capitals > basket).all())
     enough = bool(book["nuits_a_ajustement_douteux"] <= MAX_UNDETERMINED)
     return {"existence": existence, "seuil_de_4_pb": threshold, "bat_le_panier_conserve": beats,
             "donnees_suffisantes": enough, "passe_en_validation": existence and threshold and beats and enough}

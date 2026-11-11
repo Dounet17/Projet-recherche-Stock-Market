@@ -212,11 +212,11 @@ class Portfolios(unittest.TestCase):
             alert.iloc[flagged_row] = True
             book = ns.night_account(open_, close, members, alert=alert, slots=2)
             self.assertAlmostEqual(book.returns.iloc[sale_row], 0.5 * 0.5 + 0.5 * -0.5, msg=name)    # prix tels quels
-            self.assertAlmostEqual(book.prudent.iloc[sale_row], 0.5 * 0.0 + 0.5 * -0.5, msg=name)    # gain retiré, perte gardée
+            self.assertAlmostEqual(book.prudent.iloc[sale_row], 1 + 0.5 * 0.0 + 0.5 * -0.5, msg=name)    # niveau : gain retiré, perte gardée
         # Une alerte après la vente ne change rien : elle ne remonte pas le temps.
         late = pd.DataFrame([[False, False], [False, False], [True, True]], index=open_.index, columns=["A", "B"])
         open_, close = frame(cases["vente"][0]), frame(cases["vente"][1])
-        self.assertAlmostEqual(ns.night_account(open_, close, members, alert=late, slots=2).prudent.iloc[1], 0.0)
+        self.assertAlmostEqual(ns.night_account(open_, close, members, alert=late, slots=2).prudent.iloc[1], 1.0)
 
     def test_a_late_alert_never_changes_the_amount_of_an_order(self):
         # Sonde de la troisième relecture : A achetée puis vendue à 20 ; B achetée le soir même. Une alerte sur A ne
@@ -229,7 +229,32 @@ class Portfolios(unittest.TestCase):
         flagged = ns.night_account(open_, close, members, alert=alert, slots=1)
         pd.testing.assert_series_equal(plain.returns, flagged.returns)
         self.assertAlmostEqual((1 + flagged.returns).prod(), 4.0)
-        self.assertAlmostEqual((1 + flagged.prudent).prod(), 3.0)            # le seul gain de A est retiré, B garde 2 unités
+        self.assertAlmostEqual(flagged.prudent.iloc[-1], 3.0)            # le seul gain de A est retiré, B garde 2 unités
+
+    def test_an_order_without_a_price_does_not_enlarge_another_order(self):
+        # Sonde B4 : A immobilisée pour moitié ; le panier demande B et C. Que C ait un prix ou non, B reçoit 0,25.
+        dates = pd.bdate_range("2024-01-29", periods=3)
+        members = pd.DataFrame([[True, False, False], [False, True, True], [False, False, False]], index=dates, columns=["A", "B", "C"])
+        sizes = []
+        for c_close in (10.0, NAN):
+            open_ = pd.DataFrame([[10.0, 10.0, 10.0], [NAN, 10.0, 10.0], [10.0, 20.0, 10.0]], index=dates, columns=["A", "B", "C"])
+            close = pd.DataFrame([[10.0, 10.0, 10.0], [NAN, 10.0, c_close], [10.0, 20.0, 10.0]], index=dates, columns=["A", "B", "C"])
+            book = ns.night_account(open_, close, members, slots=2)
+            sizes.append((1 + book.returns).prod())
+        self.assertAlmostEqual(sizes[0], sizes[1])                             # B gagne +100 % sur 0,25 dans les deux cas
+        self.assertAlmostEqual(sizes[0], 1.25)
+
+    def test_a_measure_that_reaches_zero_stays_finite(self):
+        # Sonde B5 : A 10 → 20, nuit douteuse ; B 10 → 20 ensuite. Niveaux de la mesure : 1, 0, 2, 2.
+        dates = pd.bdate_range("2024-01-29", periods=4)
+        open_ = pd.DataFrame([[10.0, 10.0], [20.0, 10.0], [20.0, 20.0], [20.0, 20.0]], index=dates, columns=["A", "B"])
+        members = pd.DataFrame([[True, False], [False, True], [False, False], [False, False]], index=dates, columns=["A", "B"])
+        doubtful = pd.DataFrame([[False, False], [True, False], [False, False], [False, False]], index=dates, columns=["A", "B"])
+        book = ns.night_account(open_, open_, members, doubtful=doubtful, slots=1)
+        np.testing.assert_allclose(book.doubtful_lost.to_numpy(), [1.0, 0.0, 2.0, 2.0])
+        self.assertAlmostEqual(ns.window_capital(book.doubtful_lost, dates[1], dates[3]), 20_000.0)
+        self.assertAlmostEqual(ns.window_capital(book.doubtful_lost, dates[0], dates[3]), 20_000.0)
+        self.assertTrue(np.isnan(ns.window_capital(book.doubtful_lost, dates[2], dates[3])))     # base nulle : non fini
 
     def test_a_sale_at_the_close_does_not_fund_that_evening(self):
         # Sonde de la troisième relecture : A, sans ouverture, se vend à la clôture ; le budget de B est fixé avant.
@@ -254,13 +279,13 @@ class Portfolios(unittest.TestCase):
         after = pd.DataFrame(np.array(dates < dates[1])[:, None].repeat(2, axis=1), index=dates, columns=["A", "B"])
         gone = ns.night_account(open_.where(after), close.where(after), members, exits, alert, slots=1)
         self.assertAlmostEqual((1 + gone.returns).prod(), 1.5)                # sortie de cote à +50 %
-        self.assertAlmostEqual((1 + gone.prudent).prod(), 1.0)                # gain de sortie retiré aussi
+        self.assertAlmostEqual(gone.prudent.iloc[-1], 1.0)                # gain de sortie retiré aussi
         # A détenue (sans prix) quand le panier passe à B, puis rouvre après un ajustement douteux.
         doubtful = pd.DataFrame([[False, False]] * 3 + [[True, False]], index=dates, columns=["A", "B"])
         book = ns.night_account(open_, close, members, doubtful=doubtful, slots=1)
         self.assertEqual(book.doubtful_lots, 1)
         self.assertAlmostEqual((1 + book.returns).prod(), 2.0)
-        self.assertAlmostEqual((1 + book.doubtful_lost).prod(), 0.0)
+        self.assertAlmostEqual(book.doubtful_lost.iloc[-1], 0.0)
 
     def test_night_account_settles_a_delisted_security_at_its_exit_return(self):
         open_ = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0]])
@@ -522,6 +547,8 @@ class Chain(unittest.TestCase):
         self.assertFalse(verdict(good, good, 30.0, 30.0, {**book, "nuit_seule_prudente": {"capital_final": 99.0}})["bat_le_panier_conserve"])
         self.assertFalse(verdict(good, good, 30.0, 30.0, {**book, "nuit_seule_si_ces_nuits_perdent_tout": 99.0})["passe_en_validation"])
         self.assertFalse(verdict(good, good, 30.0, 30.0, {**book, "nuits_a_ajustement_douteux": 6})["passe_en_validation"])
+        self.assertFalse(verdict(good, good, 30.0, 30.0, {**book, "nuit_seule_si_ces_nuits_perdent_tout": NAN})["passe_en_validation"])
+        self.assertFalse(verdict(good, good, 30.0, NAN, book)["passe_en_validation"])
 
     def test_the_whole_chain_runs_and_stays_consistent(self):
         import json

@@ -179,9 +179,9 @@ def _last_valid_step(opens, closes):
 class NightBook:
     """Résultat de `night_account` : rendements quotidiens des trois mesures d'un même journal d'ordres."""
 
-    returns: pd.Series          # prix tels quels : le compte qui décide
-    prudent: pd.Series          # mêmes ordres, gain annulé pour un lot qui touche une séance d'alerte
-    doubtful_lost: pd.Series    # mêmes ordres, lot qui traverse un ajustement douteux supposé perdu
+    returns: pd.Series          # rendements quotidiens aux prix tels quels : le compte qui décide
+    prudent: pd.Series          # niveau du capital (départ 1) : mêmes ordres, gain retiré pour un lot qui touche une alerte
+    doubtful_lost: pd.Series    # niveau du capital : mêmes ordres, lot qui traverse un ajustement douteux supposé perdu
     doubtful_lots: int          # lots effectivement détenus pendant une nuit à ajustement douteux
 
 
@@ -204,8 +204,10 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
       de cote comprise, est retiré du capital ; une perte est gardée ;
     - nuits douteuses perdues : un lot détenu à l'ouverture d'une séance `doubtful` est supposé perdre sa mise.
 
-    Le capital est relevé chaque jour après toutes les ventes et avant les achats du soir : les frais d'achat
-    tombent dans le rendement du lendemain. Aucun achat à la dernière séance.
+    Le montant de chaque ordre se fixe sur les ordres envoyés, pas sur ceux qui seront exécutés : la part d'un ordre
+    sans prix au fixing reste en liquidités. Les deux mesures sont rendues en niveaux de capital (départ 1), car elles
+    peuvent atteindre zéro. Le capital est relevé chaque jour après toutes les ventes et avant les achats du soir :
+    les frais d'achat tombent dans le rendement du lendemain. Aucun achat à la dernière séance.
     """
     columns = members.columns[members.any()]
     opens, closes = open_[columns].to_numpy(dtype=float), close[columns].to_numpy(dtype=float)
@@ -242,11 +244,12 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
         sell(gone, np.where(gone, 1 + exits, 1.0), 0.0)
         budget = cash + basis.sum()                      # connu avant la clôture
         at_close = (basis > 0) & np.isfinite(closes[t])  # vendues à la clôture : produit après les achats
-        buyable = wanted[t] & np.isfinite(closes[t]) & (basis == 0) & (t < len(opens) - 1)   # pas de rachat d'un titre détenu
+        ordered = wanted[t] & (basis == 0) & (t < len(opens) - 1)       # ordres envoyés : pas de rachat d'un titre détenu
+        buyable = ordered & np.isfinite(closes[t])                        # ordres exécutés au fixing
         spend = 0.0
-        if buyable.any():
-            target = budget / (slots if slots else int(buyable.sum()))
-            spend = min(target, cash / int(buyable.sum()))
+        if ordered.any():                                                 # montant fixé sur les ordres, pas les exécutions
+            target = budget / (slots if slots else int(ordered.sum()))
+            spend = min(target, cash / int(ordered.sum()))
         sell(at_close, np.where(at_close, closes[t] / entry, 1.0), sell_cost)
         equity[t] = cash + basis.sum()
         prudent[t] = equity[t] - removed_prudent
@@ -258,7 +261,10 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
 
     def daily(values):
         return pd.Series(values / np.r_[1.0, values[:-1]] - 1, index=close.index)   # capital de départ : 1
-    return NightBook(daily(equity), daily(prudent), daily(lost), lots)
+
+    def level(values):
+        return pd.Series(values, index=close.index)
+    return NightBook(daily(equity), level(prudent), level(lost), lots)
 
 
 def basket_account(close, members, exit_return=None, slots=None, cost=0.0):
@@ -328,6 +334,13 @@ def mean_test(series):
     t_value = events.newey_west_t(values, NEWEY_WEST_LAGS)
     return {"n": int(len(values)), "moyenne_pb": float(values.mean() * 1e4) if len(values) else float("nan"),
             "t": t_value, "p": events.two_sided_p(t_value, len(values)) if len(values) > 2 else float("nan")}
+
+
+def window_capital(level, start, end):
+    """Capital final de 10 000 USD d'une mesure donnée en niveaux : rapport entre la fin et la veille de la fenêtre."""
+    before, inside = level.loc[:start].iloc[:-1], level.loc[start:end]
+    base = before.iloc[-1] if len(before) else 1.0
+    return float(CAPITAL * inside.iloc[-1] / base) if base > 0 else float("nan")
 
 
 def performance(returns, risk_free, start, end):

@@ -10,8 +10,8 @@ qui les suivent : cette neutralisation mêle la décision et la mesure. Ici troi
 - **Alerte** (`alert`) : séance `suspect_print` du nettoyage. Certaines alertes dépendent du lendemain : elles ne
   servent donc **jamais** à une décision, seulement à une seconde mesure prudente du résultat.
 - **Ajustement douteux** (`undetermined`) : alerte dont le rendement brut et le rendement ajusté diffèrent de plus
-  de 0,5 sans opération connue. Le rendement de la nuit qui mène à cette séance est inconnaissable. Ce diagnostic se
-  calcule avec les données de la séance : il est connu après sa clôture et peut masquer un signal.
+  de 0,5 sans opération connue. Il dépend lui aussi d'informations tardives (opérations jusqu'à 7 jours après, ou
+  lendemain) : il ne sert qu'aux mesures, jamais aux scores ni aux ordres.
 """
 
 from dataclasses import dataclass
