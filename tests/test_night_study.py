@@ -57,16 +57,13 @@ class Returns(unittest.TestCase):
         self.assertAlmostEqual(executed.iloc[3, 1], 0.0)
         self.assertTrue(np.isnan(ns.executed_night(open_, close).iloc[2, 0]))   # sans rendement de sortie : non compté
 
-    def test_a_deferred_gain_across_a_suspect_session_is_cancelled(self):
-        open_ = frame([[10.0, 10.0], [NAN, NAN], [20.0, 5.0]])
-        close = frame([[10.0, 10.0], [NAN, NAN], [10.0, 5.0]])
-        suspect = pd.DataFrame([[False, False], [True, True], [False, False]], index=open_.index, columns=["A", "B"])
-        self.assertAlmostEqual(ns.executed_night(open_, close).iloc[1, 0], 1.0)             # sans le flag : +100 %
-        capped = ns.executed_night(open_, close, suspect=suspect)
-        self.assertEqual(capped.iloc[1, 0], 0.0)                                             # gain annulé
-        self.assertAlmostEqual(capped.iloc[1, 1], -0.5)                                      # perte gardée
-        quiet = ns.executed_night(open_, close, suspect=suspect & False)
-        self.assertAlmostEqual(quiet.iloc[1, 0], 1.0)                                        # simple trou : gain gardé
+    def test_the_night_into_a_doubtful_adjustment_is_unknown(self):
+        open_, close = frame([[10.0], [11.0], [12.0]], columns=("A",)), frame([[10.5], [12.1], [11.4]], columns=("A",))
+        doubtful = pd.DataFrame([[False], [True], [False]], index=open_.index, columns=["A"])
+        night, day = ns.night_day(open_, close, doubtful)
+        self.assertTrue(np.isnan(night.iloc[1, 0]))                    # nuit inconnue
+        self.assertAlmostEqual(day.iloc[1, 0], 0.10)                   # jour connu : deux prix de la même séance
+        self.assertAlmostEqual(night.iloc[2, 0], 12.0 / 12.1 - 1)
 
     def test_close_to_close_handles_gaps_and_exits(self):
         close = frame([[10.0, 10.0], [11.0, NAN], [NAN, 12.0], [NAN, 12.0]])
@@ -202,15 +199,25 @@ class Portfolios(unittest.TestCase):
         # capital (1,05 / 2), que les liquidités couvrent ; séance 2 : B gagne 10 % sur 0,525, A se vend à son prix.
         np.testing.assert_allclose(account.to_numpy(), [0.0, 0.05, 0.525 * 0.10 / 1.05])
 
-    def test_night_account_cancels_a_gain_across_a_suspect_session(self):
-        open_ = frame([[10.0, 10.0], [NAN, NAN], [20.0, 5.0]])
-        close = frame([[10.0, 10.0], [NAN, NAN], [10.0, 5.0]])
-        suspect = pd.DataFrame([[False, False], [True, True], [False, False]], index=open_.index, columns=["A", "B"])
-        members = pd.DataFrame([[True, True], [False, False], [False, False]], index=open_.index, columns=["A", "B"])
-        account = ns.night_account(open_, close, members, suspect=suspect, slots=2)
-        np.testing.assert_allclose(account.to_numpy(), [0.0, 0.0, 0.5 * 0.0 + 0.5 * -0.5])   # gain de A annulé, perte de B gardée
-        free = ns.night_account(open_, close, members, slots=2)
-        np.testing.assert_allclose(free.to_numpy(), [0.0, 0.0, 0.5 * 1.0 + 0.5 * -0.5])
+    def test_the_prudent_measure_cancels_a_gain_that_touches_an_alert(self):
+        # Achat à 10. A rouvre à 15, B à 5 ; l'alerte tombe le jour d'achat, le jour de vente, ou entre les deux.
+        members = pd.DataFrame([[True, True], [False, False], [False, False]], index=pd.bdate_range("2024-01-29", periods=3),
+                               columns=["A", "B"])
+        cases = {"vente": ([[10.0, 10.0], [15.0, 5.0], [15.0, 5.0]], [[10.0, 10.0], [20.0, 5.0], [20.0, 5.0]], 1, 1),
+                 "achat": ([[10.0, 10.0], [15.0, 5.0], [15.0, 5.0]], [[10.0, 10.0], [20.0, 5.0], [20.0, 5.0]], 0, 1),
+                 "entre": ([[10.0, 10.0], [NAN, NAN], [15.0, 5.0]], [[10.0, 10.0], [NAN, NAN], [20.0, 5.0]], 1, 2)}
+        for name, (opens, closes, flagged_row, sale_row) in cases.items():
+            open_, close = frame(opens), frame(closes)
+            alert = pd.DataFrame(False, index=open_.index, columns=["A", "B"])
+            alert.iloc[flagged_row] = True
+            plain = ns.night_account(open_, close, members, slots=2)
+            prudent = ns.night_account(open_, close, members, alert=alert, slots=2)
+            self.assertAlmostEqual(plain.iloc[sale_row], 0.5 * 0.5 + 0.5 * -0.5, msg=name)       # prix tels quels
+            self.assertAlmostEqual(prudent.iloc[sale_row], 0.5 * 0.0 + 0.5 * -0.5, msg=name)     # gain annulé, perte gardée
+        # Une alerte après la vente ne change rien : elle ne remonte pas le temps.
+        late = pd.DataFrame([[False, False], [False, False], [True, True]], index=open_.index, columns=["A", "B"])
+        open_, close = frame(cases["vente"][0]), frame(cases["vente"][1])
+        self.assertAlmostEqual(ns.night_account(open_, close, members, alert=late, slots=2).iloc[1], 0.0)
 
     def test_night_account_settles_a_delisted_security_at_its_exit_return(self):
         open_ = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0]])
@@ -313,63 +320,211 @@ class Auctions(unittest.TestCase):
         self.assertNotIn("distance", out.columns)
 
 
-class Launcher(unittest.TestCase):
-    """Chaîne du lanceur sur un marché inventé : la nuit gagne 0,2 %, le jour perd 0,1 %."""
+def write_market(folder, close, open_=None, alert=None, exits=None, adr=(), factor=None, drop_auctions=0.0, seed=0):
+    """Écrit un petit marché inventé dans trois fichiers au format du projet ; rend leurs chemins."""
+    rng = np.random.default_rng(seed)
+    open_ = close.shift(1).fillna(close) if open_ is None else open_
+    factor = pd.DataFrame(1.0, index=close.index, columns=close.columns) if factor is None else factor
+    alert = pd.DataFrame(False, index=close.index, columns=close.columns) if alert is None else alert
+    rows = []
+    for name in close.columns:
+        traded = close[name].notna()
+        adjusted = close[name] * factor[name]
+        table = pd.DataFrame({"security_id": name, "ts_utc": close.index.tz_localize("America/New_York").tz_convert("UTC"),
+                              "open": open_[name].to_numpy(), "close": close[name].ffill().to_numpy(),
+                              "volume": np.where(traded, 10_000_000, 0), "adj_close": adjusted.ffill().to_numpy(),
+                              "traded": traded.to_numpy(), "suspect_print": alert[name].to_numpy()})
+        table["ret_adj"] = adjusted[traded].pct_change().reindex(close.index).to_numpy()
+        last = traded[::-1].idxmax()
+        rows.append(table[table.ts_utc <= last.tz_localize("America/New_York").tz_convert("UTC")])
+    prices = pd.concat(rows, ignore_index=True)
+    exits = exits or {}
+    securities = pd.DataFrame({"security_id": close.columns, "symbol": [name.split("#")[0] for name in close.columns],
+                               "security_type": ["adr" if name in adr else "common" for name in close.columns],
+                               "too_short": False, "alive_at_end": [name not in exits for name in close.columns],
+                               "exit_return_base": [exits.get(name, (NAN,) * 3)[0] for name in close.columns],
+                               "exit_return_optimistic": [exits.get(name, (NAN,) * 3)[1] for name in close.columns],
+                               "exit_return_pessimistic": [exits.get(name, (NAN,) * 3)[2] for name in close.columns]})
+    auctions = pd.DataFrame({"open_price": open_.stack(), "close_price": close.stack()}).reset_index()
+    auctions.columns = ["date", "security_id", "open_price", "close_price"]
+    auctions["open_size"], auctions["matched"] = 1000, True
+    auctions = auctions[rng.random(len(auctions)) >= drop_auctions]
+    paths = [Path(folder) / f"{name}.parquet" for name in ("prices", "securities", "auctions")]
+    for table, path in zip((prices, securities, auctions), paths):
+        table.to_parquet(path, index=False)
+    return paths
+
+
+class Data(unittest.TestCase):
+    """`night_data.load_panel` : prix d'exécution non neutralisés, alertes gardées, ajustement douteux repéré."""
+
+    def setUp(self):
+        import tempfile
+        import night_data
+        self.nd = night_data
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.dates = pd.bdate_range("2024-01-02", periods=30)
+
+    def test_prices_survive_an_alert_and_a_split_is_not_a_return(self):
+        close = pd.DataFrame({"A#0": 100.0, "B#0": 50.0}, index=self.dates)
+        close.iloc[20:, 0] = 50.0                                    # A : division par deux, vraie, à la séance 20
+        factor = pd.DataFrame(1.0, index=self.dates, columns=close.columns)
+        factor.iloc[:20, 0] = 0.5                                    # le fournisseur ajuste le passé
+        close.iloc[25, 1] = 250.0                                    # B : +400 % un jour, puis retour
+        alert = pd.DataFrame(False, index=self.dates, columns=close.columns)
+        alert.iloc[25, 1] = True
+        open_ = close.copy()                                         # chaque séance ouvre à son cours de clôture...
+        open_.iloc[25, 1] = 50.0                                     # ... sauf B, qui ouvre à 50 avant de s'envoler
+        panel = self.nd.load_panel(*write_market(self.folder.name, close, open_, alert=alert, factor=factor),
+                                   min_price=5.0, min_dollar_volume=1e6)
+        night, day = ns.night_day(panel.open, panel.close, panel.undetermined)
+        self.assertAlmostEqual(night.iloc[20, 0], 0.0)               # la division n'est pas une perte de 50 %
+        self.assertFalse(panel.undetermined.any().any())             # brut et ajusté s'accordent partout
+        self.assertAlmostEqual(panel.close.iloc[25, 1], 250.0)       # le prix du jour d'alerte reste lisible
+        self.assertAlmostEqual(day.iloc[25, 1], 4.0)                 # et le rendement réel n'est pas effacé
+        self.assertTrue(panel.alert.iloc[25, 1])
+        self.assertTrue(panel.eligible.iloc[15:].all().all())
+        self.assertFalse(panel.eligible.iloc[:9].any().any())        # dix séances de liquidité au moins
+
+    def test_a_doubtful_adjustment_is_flagged_on_its_own_session(self):
+        close = pd.DataFrame({"A#0": 100.0}, index=self.dates)
+        factor = pd.DataFrame(1.0, index=self.dates, columns=close.columns)
+        factor.iloc[:20, 0] = 0.1                                    # ajusté ×10 sans que le cours brut bouge
+        alert = pd.DataFrame(False, index=self.dates, columns=close.columns)
+        alert.iloc[20, 0] = True                                     # le nettoyage l'a marqué
+        panel = self.nd.load_panel(*write_market(self.folder.name, close, alert=alert, factor=factor),
+                                   min_price=5.0, min_dollar_volume=1e6)
+        self.assertEqual(panel.undetermined.sum().sum(), 1)
+        self.assertTrue(panel.undetermined.iloc[20, 0])
+        night, _ = ns.night_day(panel.open, panel.close, panel.undetermined)
+        self.assertTrue(np.isnan(night.iloc[20, 0]))
+        self.assertAlmostEqual(night.iloc[21, 0], 0.0)
+
+    def test_auction_prices_replace_the_bar_unless_absurd_or_unmatched(self):
+        close = pd.DataFrame({"A#0": 100.0, "B#0": 50.0}, index=self.dates)
+        prices, securities, auctions = write_market(self.folder.name, close)
+        table = pd.read_parquet(auctions)
+        day = self.dates[12]
+        pick = lambda name, date: (table.security_id == name) & (table.date == date)
+        table.loc[pick("A#0", day), ["open_price", "close_price"]] = [101.0, 99.0]
+        table.loc[pick("B#0", day), "open_price"] = NAN                       # pas d'enchère d'ouverture : barre
+        table.loc[pick("B#0", self.dates[13]), ["open_price", "matched"]] = [60.0, False]
+        table.to_parquet(auctions, index=False)
+        panel = self.nd.load_panel(prices, securities, auctions, min_price=5.0, min_dollar_volume=1e6)
+        self.assertEqual((panel.open.loc[day, "A#0"], panel.close.loc[day, "A#0"]), (101.0, 99.0))
+        self.assertEqual(panel.bar_open.loc[day, "A#0"], 100.0)
+        self.assertEqual(panel.open.loc[day, "B#0"], 50.0)
+        self.assertFalse(panel.auction_open.loc[day, "B#0"])
+        self.assertEqual(panel.open.loc[self.dates[13], "B#0"], 50.0)         # symbole non rattaché : barre
+        self.assertEqual(panel.auction_usd.loc[day, "A#0"], 101.0 * 1000)
+
+    def test_data_after_a_session_do_not_change_what_was_known(self):
+        rng = np.random.default_rng(5)
+        close = pd.DataFrame(50 * np.exp(rng.normal(0, 0.03, (30, 4)).cumsum(axis=0)), index=self.dates, columns=[f"S{i}#0" for i in range(4)])
+        full = self.nd.load_panel(*write_market(self.folder.name, close), min_price=5.0, min_dollar_volume=1e6)
+        cut = self.dates[19]
+        short = self.nd.load_panel(*write_market(self.folder.name, close.loc[:cut]), min_price=5.0, min_dollar_volume=1e6)
+        for name in ("open", "close", "eligible", "undetermined", "alert"):
+            pd.testing.assert_frame_equal(getattr(full, name).loc[:cut], getattr(short, name), check_freq=False)
+
+
+class Chain(unittest.TestCase):
+    """Toutes les étapes du lanceur sur un marché inventé : rien ne doit s'arrêter en route."""
 
     @classmethod
     def setUpClass(cls):
+        import tempfile
         sys.path.insert(0, str(ROOT / "reports"))
+        import night_data
         import run_night_study
-        cls.launcher = run_night_study
-        cls.dates = pd.bdate_range("2017-12-01", "2020-06-30")
-        steps = np.arange(len(cls.dates))
-        close = pd.DataFrame({"A": 100 * 1.001 ** steps, "B": 50 * 1.001 ** steps}, index=cls.dates)
-        cls.close, cls.open = close, close.shift(1) * 1.002
-        cls.members = pd.DataFrame(True, index=cls.dates, columns=["A", "B"])
-        cls.risk_free = pd.Series(0.0, index=cls.dates)
+        cls.nd, cls.launcher = night_data, run_night_study
+        cls.folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.folder.cleanup)
+        cls.dates = pd.bdate_range("2017-06-01", "2020-06-30")
 
-    def book(self):
-        night, day = ns.night_day(self.open, self.close)
-        suspect = self.close.isna()
-        return night, day, self.launcher.portfolios(self.members, 2, self.open, self.close, day, None, suspect, self.risk_free)
-
-    def test_portfolios_and_verdict(self):
-        night, day, book = self.book()
+    def test_a_steady_market_gives_the_expected_capitals(self):
+        steps = np.arange(len(self.dates))
+        close = pd.DataFrame({"A#0": 100 * 1.001 ** steps, "B#0": 50 * 1.001 ** steps}, index=self.dates)
+        open_ = (close.shift(1) * 1.002).fillna(close)               # la nuit gagne 0,2 %, le jour perd 0,1 %
+        panel = self.nd.load_panel(*write_market(self.folder.name, close, open_), min_price=5.0, min_dollar_volume=1e6)
+        _, day = ns.night_day(panel.open, panel.close, panel.undetermined)
+        members = pd.DataFrame(True, index=self.dates, columns=close.columns)
+        book = self.launcher.portfolios(members, 2, panel, day, None, pd.Series(0.0, index=self.dates))
         sessions = book["panier_conserve"]["seances"]
         self.assertAlmostEqual(book["panier_conserve"]["capital_final"], 10_000 * 1.001 ** sessions, places=4)
-        self.assertAlmostEqual(book["nuit_seule"]["central"]["capital_final"],
-                               10_000 * (1.002 * (1 - 1e-4) / (1 + 1e-4)) ** sessions, places=4)
-        self.assertGreater(book["nuit_seule"]["plancher"]["capital_final"], book["nuit_seule"]["central"]["capital_final"])
+        night = 10_000 * (1.002 * (1 - 1e-4) / (1 + 1e-4)) ** sessions
+        self.assertAlmostEqual(book["nuit_seule"]["central"]["capital_final"], night, places=4)
+        self.assertAlmostEqual(book["nuit_seule_prudente"]["capital_final"], night, places=4)       # aucune alerte
+        self.assertEqual(book["nuits_a_ajustement_douteux"], 0)
+        self.assertAlmostEqual(book["nuit_seule_si_ces_nuits_perdent_tout"], night, places=4)
+        self.assertGreater(book["nuit_seule"]["plancher"]["capital_final"], night)
         self.assertLess(book["jour_seul_placebo"]["capital_final"], 10_000)
         self.assertAlmostEqual(book["cout_d_equilibre_pb"]["contre_zero"], 1e4 * 0.002 / 2.002, places=4)
         self.assertAlmostEqual(book["cout_d_equilibre_pb"]["contre_panier_conserve"], 1e4 * (1.002 - 1.001) / (1.002 + 1.001), places=4)
-        gap = (night - day).A
-        tests = self.launcher.halves(gap)
-        self.assertEqual(tests["tout"]["n"], tests["jusqu_a_2019"]["n"] + tests["2020_2024"]["n"])
-        verdict = self.launcher.verdict({"tout": {"t": 3.0}, "jusqu_a_2019": {"moyenne_pb": 30.0}, "2020_2024": {"moyenne_pb": 30.0}},
-                                   30.0, book)
-        self.assertTrue(verdict["passe_en_validation"])
-        refused = self.launcher.verdict({"tout": {"t": 3.0}, "jusqu_a_2019": {"moyenne_pb": -1.0}, "2020_2024": {"moyenne_pb": 30.0}},
-                                   30.0, book)
-        self.assertFalse(refused["existence"] or refused["passe_en_validation"])
-        self.assertFalse(self.launcher.verdict(tests, 3.9, book)["seuil_de_4_pb"])
 
-    def test_execution_prices_prefer_the_matched_auction(self):
-        from types import SimpleNamespace
-        data = SimpleNamespace(open=self.open * 2, close=self.close * 2, raw_close=self.close)   # facteur d'ajustement 2
-        day, next_day = self.dates[5], self.dates[6]
-        auctions = pd.DataFrame({"security_id": ["A", "B", "A"], "date": [day, day, next_day],
-                                 "open_price": [101.0, 51.0, 1.0], "close_price": [99.0, 49.0, NAN],
-                                 "matched": [True, False, True]})
-        open_, close, auction_open, auction_close = self.launcher.execution_prices(data, auctions)
-        from_auction = auction_open & auction_close
-        self.assertAlmostEqual(open_.loc[day, "A"], 202.0)                       # enchère, remise à l'échelle ajustée
-        self.assertAlmostEqual(close.loc[day, "A"], 198.0)
-        self.assertEqual(open_.loc[day, "B"], data.open.loc[day, "B"])           # symbole non rattaché : barre
-        self.assertEqual(close.loc[day, "B"], data.close.loc[day, "B"])
-        self.assertEqual(open_.loc[next_day, "A"], data.open.loc[next_day, "A"])    # prix aberrant : barre
-        self.assertEqual(close.loc[next_day, "A"], data.close.loc[next_day, "A"])   # pas d'enchère de clôture : barre
-        self.assertEqual(int(from_auction.sum().sum()), 1)
+    def test_the_verdict_needs_both_measures(self):
+        good = {"tout": {"t": 3.0}, "jusqu_a_2019": {"moyenne_pb": 30.0}, "2020_2024": {"moyenne_pb": 30.0}}
+        weak = {"tout": {"t": 1.0}, "jusqu_a_2019": {"moyenne_pb": 30.0}, "2020_2024": {"moyenne_pb": 30.0}}
+        flipped = {"tout": {"t": 3.0}, "jusqu_a_2019": {"moyenne_pb": -1.0}, "2020_2024": {"moyenne_pb": 30.0}}
+        book = {"panier_conserve": {"capital_final": 100.0}, "nuit_seule": {"central": {"capital_final": 120.0}},
+                "nuit_seule_prudente": {"capital_final": 110.0}, "nuit_seule_si_ces_nuits_perdent_tout": 105.0,
+                "nuits_a_ajustement_douteux": 0}
+        verdict = self.launcher.verdict
+        self.assertTrue(verdict(good, good, 30.0, book)["passe_en_validation"])
+        self.assertFalse(verdict(good, weak, 30.0, book)["existence"])                    # la mesure prudente doit suivre
+        self.assertFalse(verdict(flipped, good, 30.0, book)["existence"])
+        self.assertFalse(verdict(good, good, 3.9, book)["seuil_de_4_pb"])
+        self.assertFalse(verdict(good, good, 30.0, {**book, "nuit_seule_prudente": {"capital_final": 99.0}})["bat_le_panier_conserve"])
+        self.assertFalse(verdict(good, good, 30.0, {**book, "nuit_seule_si_ces_nuits_perdent_tout": 99.0})["passe_en_validation"])
+        self.assertFalse(verdict(good, good, 30.0, {**book, "nuits_a_ajustement_douteux": 6})["passe_en_validation"])
+
+    def test_the_whole_chain_runs_and_stays_consistent(self):
+        import json
+        rng = np.random.default_rng(1)
+        names = [f"S{i:02d}#0" for i in range(40)] + ["TSLA#0", "SPY#0"]
+        scale = rng.uniform(0.005, 0.04, len(names))
+        close = pd.DataFrame(50 * np.exp((rng.normal(0, 1, (len(self.dates), len(names))) * scale).cumsum(axis=0)),
+                             index=self.dates, columns=names)
+        open_ = (close.shift(1) * np.exp(rng.normal(0.0005, 0.01, close.shape))).fillna(close)
+        close.iloc[400:, 0] = NAN                                    # un titre disparaît
+        open_.iloc[400:, 0] = NAN
+        open_.iloc[100, 1] = NAN                                     # une ouverture manquante
+        alert = pd.DataFrame(False, index=self.dates, columns=names)
+        alert.iloc[300, 2:6] = True                                  # quelques alertes
+        paths = write_market(self.folder.name, close, open_, alert=alert, exits={"S00#0": (-1.0, -0.5, -1.0)},
+                             adr=names[30:40], drop_auctions=0.02, seed=2)
+        panel = self.nd.load_panel(*paths, min_price=5.0, min_dollar_volume=1e6)
+        close_utc = pd.DatetimeIndex(self.dates[self.dates >= "2018-01-02"]).tz_localize("America/New_York").tz_convert("UTC") + pd.Timedelta(hours=16)
+        stamps = pd.to_datetime(rng.choice(close_utc[:-1].asi8, 6000), utc=True) - pd.Timedelta(hours=3)
+        articles = pd.DataFrame({"id": np.arange(6000), "available_at": stamps})
+        links = pd.DataFrame({"id": np.arange(6000), "security_id": rng.choice(names, 6000), "conflict": False})
+
+        prep = self.launcher.prepare(panel, articles, links, close_utc)
+        funnel, listing = self.launcher.describe(prep)
+        hypotheses, universe = self.launcher.analyze(prep, pd.Series(0.0001, index=self.dates))
+        refs = self.nd.load_panel(*paths, symbols=["TSLA", "SPY"], min_price=0.0, min_dollar_volume=0.0)
+        singles = self.launcher.single_names(refs, pd.Series(0.0, index=self.dates))
+        json.dumps({"a": funnel, "b": hypotheses, "c": universe, "d": singles}, default=float)
+
+        self.assertEqual(set(hypotheses), {"H22a", "H22b", "H23"})
+        self.assertEqual(funnel["paniers"]["H22a"]["premier_achat"], "2018-02-01")       # vingt séances de news d'abord
+        self.assertEqual(funnel["seances_d_alerte_admissibles"], 4)
+        self.assertLessEqual(listing.groupby(["hypothese", "mois"]).size().max(), 10)
+        for key, result in hypotheses.items():
+            book = result["portefeuille_top10"]
+            capitals = [book["nuit_seule"][name]["capital_final"] for name in ("plancher", "central", "2pb", "5pb")]
+            self.assertEqual(capitals, sorted(capitals, reverse=True))
+            self.assertLessEqual(book["nuit_seule_prudente"]["capital_final"], book["nuit_seule"]["central"]["capital_final"] + 1e-6)
+            self.assertGreaterEqual(result["ecart_haut_moins_bas"]["p_holm"], result["ecart_haut_moins_bas"]["tout"]["p"] - 1e-12)
+            self.assertLessEqual(result["ecart_mesure_prudente"]["tout"]["n"], result["ecart_haut_moins_bas"]["tout"]["n"])
+            self.assertIn("passe_en_validation", result["verdict"])
+        self.assertIn("verdict", singles["TSLA"])
+        self.assertNotIn("verdict", singles["SPY"])
+        # Titre conservé seul : son capital est le rapport de ses clôtures d'exécution.
+        column = refs.close["TSLA#0"]
+        expected = 10_000 * column.loc[:self.launcher.END].iloc[-1] / column.loc[:self.launcher.START].iloc[-2]
+        self.assertAlmostEqual(singles["TSLA"]["portefeuille"]["panier_conserve"]["capital_final"] / expected, 1.0, places=9)
 
     def test_a_real_run_needs_a_frozen_protocol(self):
         import registry
@@ -377,61 +532,6 @@ class Launcher(unittest.TestCase):
         if not (statuses[list(self.launcher.HYPOTHESES)] == "protocole_fige").all():
             with self.assertRaises(RuntimeError):
                 self.launcher.main([])
-
-
-class EndToEnd(unittest.TestCase):
-    """Toutes les étapes du lanceur sur un marché tiré au hasard : rien ne doit s'arrêter en route."""
-
-    def test_the_whole_chain_runs_and_stays_consistent(self):
-        import json
-        from types import SimpleNamespace
-        sys.path.insert(0, str(ROOT / "reports"))
-        import run_night_study as launcher
-        rng = np.random.default_rng(1)
-        dates = pd.bdate_range("2017-06-01", "2020-06-30")
-        names = pd.Index([f"S{i:02d}#0" for i in range(40)], name="security_id")
-        scale = rng.uniform(0.005, 0.04, len(names))
-        close = pd.DataFrame(50 * np.exp((rng.normal(0, 1, (len(dates), len(names))) * scale).cumsum(axis=0)), index=dates, columns=names)
-        open_ = close.shift(1) * np.exp(rng.normal(0.0005, 0.01, close.shape))
-        close.iloc[400:, 0] = NAN                                    # un titre disparaît
-        open_.iloc[400:, 0] = NAN
-        open_.iloc[100, 1] = NAN                                     # une ouverture manquante
-        tradable = close.notna() & (np.arange(len(dates))[:, None] >= 30)
-        data = SimpleNamespace(open=open_, close=close, raw_close=close.copy(), traded=close.notna(), tradable=tradable)
-        exits = pd.DataFrame(NAN, index=names, columns=["base", "optimistic", "pessimistic"])
-        exits.iloc[0] = [-1.0, -0.5, -1.0]
-        securities = pd.DataFrame({"symbol": [n[:3] for n in names], "security_type": ["common"] * 30 + ["adr"] * 10}, index=names)
-        market = SimpleNamespace(data=data, exits=exits, securities=securities)
-        long = open_.stack().rename("open_price").reset_index().rename(columns={"level_0": "date"})
-        long["close_price"] = close.stack().reindex(pd.MultiIndex.from_frame(long[["date", "security_id"]])).to_numpy()
-        long["open_size"], long["matched"] = 1000, rng.random(len(long)) > 0.02
-        close_utc = pd.DatetimeIndex(dates[dates >= "2018-01-02"]).tz_localize("America/New_York").tz_convert("UTC") + pd.Timedelta(hours=16)
-        stamps = pd.to_datetime(rng.choice(close_utc[:-1].asi8, 6000), utc=True) - pd.Timedelta(hours=3)
-        articles = pd.DataFrame({"id": np.arange(6000), "available_at": stamps})
-        links = pd.DataFrame({"id": np.arange(6000), "security_id": rng.choice(names, 6000), "conflict": False})
-
-        prep = launcher.prepare(market, long, articles, links, close_utc)
-        funnel, listing = launcher.describe(prep, long, securities.symbol)
-        hypotheses, universe = launcher.analyze(prep, exits, securities.security_type, pd.Series(0.0001, index=dates))
-        singles = launcher.single_names(data, long, pd.Series({"S05#0": "TSLA", "S06#0": "SPY"}), pd.Series(0.0, index=dates))
-        json.dumps({"a": funnel, "b": hypotheses, "c": universe, "d": singles}, default=float)
-
-        self.assertEqual(set(hypotheses), {"H22a", "H22b", "H23"})
-        self.assertEqual(funnel["paniers"]["H22a"]["premier_achat"], "2018-02-01")       # vingt séances de news d'abord
-        self.assertEqual(set(listing.hypothese), {"H22a", "H22b", "H23"})
-        self.assertLessEqual(listing.groupby(["hypothese", "mois"]).size().max(), 10)
-        for key, result in hypotheses.items():
-            costs = result["portefeuille_top10"]["nuit_seule"]
-            capitals = [costs[name]["capital_final"] for name in ("plancher", "central", "2pb", "5pb")]
-            self.assertEqual(capitals, sorted(capitals, reverse=True))
-            self.assertGreaterEqual(result["ecart_haut_moins_bas"]["p_holm"], result["ecart_haut_moins_bas"]["tout"]["p"] - 1e-12)
-            self.assertIn("passe_en_validation", result["verdict"])
-        self.assertIn("verdict", singles["TSLA"])
-        self.assertNotIn("verdict", singles["SPY"])
-        # Titre conservé seul : son capital est le rapport des clôtures d'exécution, nuit × jour compris.
-        column = prep["close"]["S05#0"].loc[launcher.START:]
-        expected = 10_000 * column.iloc[-1] / prep["close"]["S05#0"].loc[:launcher.START].iloc[-2]
-        self.assertAlmostEqual(singles["TSLA"]["portefeuille"]["panier_conserve"]["capital_final"] / expected, 1.0, places=3)
 
 
 if __name__ == "__main__":

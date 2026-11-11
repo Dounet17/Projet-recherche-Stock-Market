@@ -25,18 +25,22 @@ CAPITAL = 10_000.0
 
 # --- Rendements ---------------------------------------------------------------------------------------------------
 
-def night_day(open_, close):
-    """Rendements de nuit et de jour ; manquants si un des deux prix manque ou si la veille n'a pas de clôture."""
-    return open_ / close.shift(1) - 1, close / open_ - 1
+def night_day(open_, close, undetermined=None):
+    """Rendements de nuit et de jour ; manquants si un des deux prix manque ou si la veille n'a pas de clôture.
+
+    `undetermined` : séances dont l'ajustement est douteux. La nuit qui y mène est alors inconnue ; le jour, calculé
+    entre deux prix de la même séance, reste connu.
+    """
+    night = open_ / close.shift(1) - 1
+    return (night if undetermined is None else night.mask(undetermined)), close / open_ - 1
 
 
-def executed_night(open_, close, exit_return=None, suspect=None):
+def executed_night(open_, close, exit_return=None):
     """Rendement d'un achat à chaque clôture jusqu'à sa vente, daté de la séance suivante.
 
     Ne sert qu'à une analyse de sensibilité du test d'existence : un portefeuille passe par `night_account`, qui
     immobilise l'argent jusqu'à la vente réelle. La vente se fait à l'ouverture suivante ; sans ouverture valide, au
-    premier prix valide ultérieur. Si le titre ne cote plus jamais, l'achat reçoit son rendement de sortie. Un gain
-    réalisé après avoir franchi une séance `suspect` est ramené à zéro, une perte est gardée.
+    premier prix valide ultérieur. Si le titre ne cote plus jamais, l'achat reçoit son rendement de sortie.
     """
     opens, closes = open_.to_numpy(dtype=float), close.to_numpy(dtype=float)
     steps = np.empty((2 * len(opens), opens.shape[1]))
@@ -45,16 +49,6 @@ def executed_night(open_, close, exit_return=None, suspect=None):
     sale = later[2::2]                                    # à partir de l'ouverture qui suit chaque clôture
     out = np.full(opens.shape, np.nan)
     out[1:] = sale / closes[:-1] - 1
-    if suspect is not None:
-        position = np.where(np.isfinite(steps), np.arange(len(steps))[:, None], np.nan)
-        sale_session = pd.DataFrame(position).bfill().to_numpy()[2::2] // 2        # séance de la vente
-        flags = np.vstack([np.zeros((1, opens.shape[1])), suspect.to_numpy(dtype=float).cumsum(axis=0)])
-        rows = np.arange(1, len(opens))[:, None]
-        columns = np.arange(opens.shape[1])[None, :]
-        known = np.isfinite(sale_session)
-        last = np.where(known, sale_session, rows).astype(int)
-        crossed = known & (flags[last, columns] - flags[rows, columns] > 0)        # séance suspecte avant la vente
-        out[1:] = np.where(crossed, np.minimum(out[1:], 0.0), out[1:])
     if exit_return is not None:
         gone = np.isnan(sale) & np.isfinite(closes[:-1])
         fallback = np.broadcast_to(exit_return.reindex(close.columns).to_numpy(dtype=float), gone.shape)
@@ -179,44 +173,49 @@ def _last_valid_step(opens, closes):
     return np.where(steps.any(axis=0), len(steps) - 1 - steps[::-1].argmax(axis=0), -1)
 
 
-def night_account(open_, close, members, exit_return=None, suspect=None, slots=None, buy_cost=0.0, sell_cost=0.0):
+def night_account(open_, close, members, exit_return=None, alert=None, slots=None, buy_cost=0.0, sell_cost=0.0):
     """Compte du portage de nuit, séance par séance, en argent : rendement quotidien du portefeuille.
 
-    Chaque soir, les titres du panier qui ont une clôture valide reçoivent 1/`slots` du capital (ou des parts égales
-    entre eux sans `slots`), dans la limite des liquidités. Chaque position est vendue à l'ouverture suivante ; sans
-    ouverture valide, à la clôture du jour, puis au premier prix valide. **Tant qu'elle n'est pas vendue, son argent
-    reste immobilisé** et ne finance aucun achat ; elle est comptée à son prix d'achat. Un titre qui ne cote plus
-    jamais est soldé à la séance suivante à son rendement de sortie, sans frais de vente ; sans rendement de sortie
-    connu, il reste immobilisé. Un gain réalisé après une séance `suspect` est ramené à zéro, une perte est gardée.
+    **Ordres.** Chaque soir, un achat pour chaque titre du panier, sans condition tirée de la séance : il est exécuté
+    si la clôture a un prix. Chaque titre reçoit 1/`slots` du capital (ou des parts égales sans `slots`), dans la
+    limite des liquidités. Chaque position est vendue à l'ouverture suivante ; sans ouverture valide, à la clôture
+    du jour, puis au premier prix valide. **Tant qu'elle n'est pas vendue, son argent reste immobilisé** et ne
+    finance aucun achat ; elle est comptée à son prix d'achat. Un titre qui ne cote plus jamais est soldé à la séance
+    suivante à son rendement de sortie, sans frais de vente ; sans rendement de sortie connu, il reste immobilisé.
+
+    **Mesure.** Sans `alert`, les rendements sont ceux des prix. Avec `alert` (séances jugées suspectes après coup),
+    c'est la mesure prudente : une position qui touche une telle séance (jour d'achat, jour de vente ou séance
+    intermédiaire) voit son gain ramené à zéro ; une perte est gardée. Les ordres, eux, ne changent pas.
+
     Le capital est relevé chaque jour après les ventes et avant les achats du soir. Aucun achat à la dernière séance.
     """
     columns = members.columns[members.any()]
     opens, closes = open_[columns].to_numpy(dtype=float), close[columns].to_numpy(dtype=float)
     wanted = members[columns].to_numpy()
-    flagged = np.zeros(opens.shape, dtype=bool) if suspect is None else suspect[columns].to_numpy()
+    flagged = np.zeros(opens.shape, dtype=bool) if alert is None else alert[columns].to_numpy()
     exits = np.full(len(columns), np.nan) if exit_return is None else exit_return.reindex(columns).to_numpy(dtype=float)
     last_step = _last_valid_step(opens, closes)
     cash, basis = 1.0, np.zeros(len(columns))          # argent placé dans chaque position, à son prix d'achat
-    entry, crossed = np.ones(len(columns)), np.zeros(len(columns), dtype=bool)
+    entry, touched = np.ones(len(columns)), np.zeros(len(columns), dtype=bool)
     equity = np.ones(len(opens))
     for t in range(len(opens)):
+        touched |= (basis > 0) & flagged[t]
         for prices in (opens[t], closes[t]):
             sold = (basis > 0) & np.isfinite(prices)
             gross = np.where(sold, prices / entry, 1.0)
-            gross = np.where(crossed, np.minimum(gross, 1.0), gross)
+            gross = np.where(touched, np.minimum(gross, 1.0), gross)
             cash += float((basis * gross)[sold].sum()) * (1 - sell_cost)
             basis[sold] = 0.0
         gone = (basis > 0) & (last_step < 2 * t) & np.isfinite(exits)
         cash += float((basis * (1 + exits))[gone].sum())
         basis[gone] = 0.0
-        crossed |= (basis > 0) & flagged[t]
         equity[t] = cash + basis.sum()
         buyable = wanted[t] & np.isfinite(closes[t]) & (basis == 0)
         if t < len(opens) - 1 and buyable.any():
             target = equity[t] / (slots if slots else int(buyable.sum()))
             spend = min(target, cash / int(buyable.sum()))
             cash -= spend * int(buyable.sum())
-            basis[buyable], entry[buyable], crossed[buyable] = spend / (1 + buy_cost), closes[t][buyable], False
+            basis[buyable], entry[buyable], touched[buyable] = spend / (1 + buy_cost), closes[t][buyable], flagged[t][buyable]
     return pd.Series(equity / np.r_[1.0, equity[:-1]] - 1, index=close.index)   # capital de départ : 1
 
 

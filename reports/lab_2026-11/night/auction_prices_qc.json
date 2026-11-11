@@ -18,9 +18,9 @@
   "titres_sous_90_pour_cent": 33,
   "titres_sous_50_pour_cent": 4,
   "enchere_ouverture_usd": {
-    "mediane": 578510.8,
-    "p5": 26335.243000000006,
-    "p1": 1695.1355840000003
+    "mediane": 578509.8,
+    "p5": 26334.994000000002,
+    "p1": 1695.1026
   },
   "ouverture_barre_contre_enchere": {
     "n": 3060827,
@@ -34,7 +34,7 @@
     "barre_au_dessous": 0.097
   },
   "cloture_barre_contre_enchere": {
-    "n": 3051571,
+    "n": 3051570,
     "identique": 0.995,
     "ecart_moyen_pb": 0.001,
     "ecart_absolu_moyen_pb": 0.197,
@@ -62,8 +62,8 @@
       "ecart_moyen_pb": -0.059,
       "ecart_absolu_moyen_pb": 5.096,
       "ecart_absolu_median_pb": 0.0,
-      "ecart_absolu_p90_pb": 13.376,
-      "ecart_absolu_p99_pb": 81.816,
+      "ecart_absolu_p90_pb": 13.375,
+      "ecart_absolu_p99_pb": 81.805,
       "barre_au_dessus": 0.1118,
       "barre_au_dessous": 0.1159
     },
@@ -158,7 +158,7 @@
       "barre_au_dessous": 0.0331
     },
     "N": {
-      "n": 1878607,
+      "n": 1878606,
       "identique": 0.9994,
       "ecart_moyen_pb": 0.003,
       "ecart_absolu_moyen_pb": 0.028,
@@ -180,7 +180,7 @@
       "barre_au_dessous": 0.1918
     },
     "Q": {
-      "n": 473078,
+      "n": 473077,
       "identique": 0.996,
       "ecart_moyen_pb": -0.012,
       "ecart_absolu_moyen_pb": 0.319,
@@ -191,7 +191,7 @@
       "barre_au_dessous": 0.0021
     },
     "T": {
-      "n": 680299,
+      "n": 680300,
       "identique": 0.9867,
       "ecart_moyen_pb": 0.004,
       "ecart_absolu_moyen_pb": 0.506,

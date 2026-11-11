@@ -124,3 +124,22 @@ Corrections demandées par l'audit de Codex et décrites dans le protocole (sect
 
 Deux mesures ajoutées par la correction, pour H23 : en comptant la nuit jusqu'à la vente réelle ou la sortie de cote quand l'ouverture manque, l'écart vaut +5,73 pb (t = 3,26) ; 484 séances-titres du quintile du haut et 362 du bas n'ont pas de prix et sortent du test principal, sur environ 250 000 chacune.
 
+## Version causale du 11/11/2026 : avant et après
+
+Amendement de méthode décrit au protocole (« décisions causales, deux mesures ») : aucune marque du nettoyage ne supprime plus un ordre, les prix ne sont plus rabaissés, la règle de passage est exigée avec les prix tels quels **et** avec la mesure prudente. Résultats : `night/summary_causal.json`, paniers `night/baskets_top10_causal.csv`.
+
+| 10 000 USD, 2018-2024, 1 pb par côté | Corrigé (audit) | Causal |
+|---|---:|---:|
+| H23, écart haut moins bas (pb, t) | +5,70 (3,24) | **+5,66 (3,22)** |
+| H23, même écart, mesure prudente | | +5,70 (3,24) |
+| H23, p de Holm | 0,0036 | 0,0039 |
+| H23, moitiés (jusqu'à 2019 / 2020-2024) | +4,31 / +6,80 | +4,32 / +6,70 |
+| H23, nuit seule (prix tels quels = prudente) | 25 987 | **25 987** |
+| H23, panier conservé | 21 430 | 21 430 |
+| H23, nuits à ajustement douteux | | 0 |
+| H22a, nuit seule / panier conservé | 17 449 / 9 109 | 17 404 / 9 209 |
+| H22b, nuit seule / panier conservé | 7 272 / 2 762 | 7 535 / 2 754 |
+| TSLA, SPY, QQQ, DIA | | inchangés |
+
+**Verdicts inchangés** : H21, H22a, H22b en échec ; H23 passe sous les deux mesures. Les paniers de H23 sont identiques ; 3 séances-titres de son quintile du haut et 1 du bas touchent une séance marquée.
+

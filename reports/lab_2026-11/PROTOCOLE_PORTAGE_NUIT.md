@@ -45,7 +45,7 @@ L'ouverture d'une barre est parfois une petite transaction d'une autre bourse, p
 |---|---|
 | `data/universe_clean/prices_dev.parquet` | `c5aedca65969b2867935fd2a6fe328f00462afd45a052f6383b3713cf3d5be15` |
 | `data/universe_clean/securities_dev.parquet` | `d2f01bd582c3687e8f5c67e4721e0fe478edf85215979cd6bf14dd38129f3161` |
-| `data/night/auction_prices.parquet` | `660e1d65abd6d2083bfede519e2104e5dc4f8441bb6f106af0e9b70cbff078ac` (depuis le 11/11/2026 ; au gel : `99be4121…7f88f3faf7d1b383`, voir les corrections) |
+| `data/night/auction_prices.parquet` | `a2e0f3edd7930318478b162564796ca4bdb074e40b53a466f7515e226a0739c2` (amendement du 11/11/2026 ; au gel : `99be4121…7f88f3faf7d1b383` ; après le premier audit : `660e1d65…0e9b70cbff078ac`) |
 | `data/news/news_scored.parquet` | `c0edb81e0d1750aed370f40267cb4c368fd8b3ee2f1528faab6107a12e357285` |
 | `data/news/news_links.parquet` | `4d7fe4152650453164a641ee2ebb0f190319857578a0b5ca78e600fd3c80f161` |
 | `data/calendar.parquet` | `87d0bbb94b61e3f5d48d45bf5065ba921f45c5506bf2b03ebf683bf80cc76f03` |
@@ -185,4 +185,28 @@ L'audit `night/AUDIT_CODE_CODEX.md` a reproduit les trois capitaux publiés par 
 **Ajouts descriptifs.** Test d'existence où la nuit va jusqu'à la vente réelle ou la sortie de cote quand l'ouverture manque ; nombre de séances-titres sans prix, donc hors du test.
 
 **Reste à faire avant la validation.** La chaîne de validation n'existe pas encore (B3) : données 2025-2026 préparées avec les mêmes règles, cache des enchères séparé par période, verdict final, famille de Holm, traitement des cours suspects. Elle fera l'objet d'un complément figé et relu **avant** toute lecture de rendement de 2025-2026.
+
+## Amendement de méthode du 11/11/2026 : décisions causales, deux mesures
+
+Sources : la seconde relecture (`night/AUDIT_CODE_CODEX_2.md`, réserve B2) et le débat de méthode (`night/DEBAT_VALIDATION_ASTRA.md`). **C'est un changement de règle**, décidé avant toute lecture de 2025-2026, et non une simple correction.
+
+**Le défaut.** Le nettoyage marque des séances `suspect_print`. Certaines marques dépendent du lendemain (hausse d'au moins 100 % effacée le jour suivant). La règle d'origine en faisait des séances manquantes : une information du lendemain pouvait donc supprimer un achat de la veille, ou retirer une observation du test. De plus, le chargeur rabaissait les prix après une séance marquée, ce qui pouvait fabriquer une perte.
+
+**Règle remplacée.** « Les séances `suspect_print` sont manquantes (pas d'achat ce soir-là) ; un gain à travers un cours suspect est annulé, une perte gardée. »
+
+**Nouvelle règle, en trois couches.**
+
+1. **Décision.** Aucune marque du nettoyage ne supprime un ordre ni ne change un panier. Chaque soir, un ordre d'achat part pour chaque titre du panier ; il est exécuté si la clôture a un prix. Les scores et l'admissibilité se calculent sur les prix tels quels. Seule exception : un **ajustement douteux** (séance marquée dont le rendement brut et le rendement ajusté diffèrent de plus de 0,5), qui se constate avec les données de la séance elle-même, donc avant la formation du panier ; la nuit qui y mène est alors inconnue et sort du score.
+2. **Prix d'exécution.** Prix de l'enchère rattachée, sinon de la barre, ajusté des seules opérations sur titres. Aucun prix n'est effacé ni rabaissé (`src/night_data.py`). Le garde-fou [1/3, 3] ne s'applique plus qu'à l'ouverture d'une barre : une enchère rattachée est une vraie transaction de grande taille.
+3. **Mesure, faite deux fois.** *Prix tels quels* : mesure principale. *Mesure prudente* : une position qui touche une séance marquée (jour d'achat, jour de vente ou entre les deux) voit son gain ramené à zéro, sa perte gardée ; dans le test d'existence, les observations qui touchent une séance marquée sont retirées. Les ordres sont les mêmes dans les deux mesures.
+
+**Nuits à ajustement douteux.** Hors du test d'existence. Dans le compte, elles sont comptées et le capital est redonné en supposant qu'elles perdent tout. **Au-delà de 5 pour un panier, les données sont jugées insuffisantes** et l'hypothèse ne peut pas passer.
+
+**Règle de passage.** Ses trois conditions ne changent pas, mais elles sont désormais exigées **sous les deux mesures** : existence avec les prix tels quels et avec la mesure prudente ; capital de nuit supérieur au panier conservé avec les prix tels quels, avec la mesure prudente et en supposant perdues les nuits à ajustement douteux. C'est plus strict qu'au gel. L'ancienne version ne peut pas sauver une hypothèse que la nouvelle écarte.
+
+**Constaté à blanc, sans rendement de stratégie.** Sur 2016-2024, 7 séances admissibles portent une marque et 5 un ajustement douteux, sur plus d'un million. Aucun achat des paniers de 10 titres ne tombe un jour marqué, aucune de leurs nuits ne mène à un ajustement douteux. Trois lignes de panier changent : H22a en mai 2020, H22b en février et mars 2021, où AMC entre parce que sa hausse réelle de 301 % du 27/01/2021 n'est plus effacée. **Les paniers de H23 sont identiques.**
+
+**Rattachement des enchères.** Entre symboles conformes, la clôture départage, puis l'ouverture ; parmi les lignes refusées, le symbole du titre reste prioritaire. Nouvelle empreinte du fichier ci-dessus.
+
+L'étude est relancée avec `--correction causal` ; l'avant et l'après sont au rapport. La règle de passage est réappliquée à cette version : si H23 ne passe plus, la validation n'est pas consommée.
 
