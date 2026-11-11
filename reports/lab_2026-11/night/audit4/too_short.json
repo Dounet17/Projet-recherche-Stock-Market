@@ -1,0 +1,11 @@
+{
+  "titres_common_adr_too_short": 67,
+  "jours_admissibles_sans_too_short": 32,
+  "titres_admissibles": [
+    "BMR#0",
+    "BRCM#0",
+    "DYAX#0",
+    "PCP#0"
+  ],
+  "max_traded_days": 19
+}

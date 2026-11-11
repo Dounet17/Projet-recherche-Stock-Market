@@ -1,0 +1,28 @@
+{
+  "capital": {
+    "principal": 26238.009949750518,
+    "prudent": 26238.009949750518,
+    "nuits_douteuses_perdues": 26238.009949750518
+  },
+  "lots_douteux": 0,
+  "achats": 22324,
+  "ventes": 22324,
+  "ventes_touchees": 0,
+  "ventes_douteuses": 0,
+  "ventes_par_type": {
+    "ouverture": 22311,
+    "sortie": 13
+  },
+  "ventes_marche_differees": 0,
+  "equity_ecart_prudent_max": 0.0,
+  "publie": {
+    "principal": 26238.00994975019,
+    "prudent": 26238.00994975019,
+    "nuits_douteuses_perdues": 26238.00994975019
+  },
+  "ecarts_USD": {
+    "principal": 3.2741809263825417e-10,
+    "prudent": 3.2741809263825417e-10,
+    "nuits_douteuses_perdues": 3.2741809263825417e-10
+  }
+}

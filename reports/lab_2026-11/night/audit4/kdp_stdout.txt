@@ -1,0 +1,60 @@
+{
+  "date": "2018-07-10",
+  "old_symbol": "DPS",
+  "new_symbol": "KDP",
+  "previous_raw_close": 123.66,
+  "raw_auction_open": 20.5,
+  "factor_previous": 0.13963091825334148,
+  "factor_ex_date": 0.8672535454462594,
+  "factor_ratio": 6.211042341444355,
+  "implied_dividend": 103.75029834254144,
+  "dividend_hypothesis": 103.75,
+  "night_adjusted": 0.029648778906754547,
+  "night_raw": -0.834222869157367,
+  "economic_night": 0.0047711466925441925,
+  "score_KDP": 0.10943790178160366,
+  "rank_KDP": 5,
+  "score_EDU": 0.09281430667098943,
+  "rank_EDU": 11,
+  "score_KDP_without_night": 0.0774915918023682,
+  "score_KDP_economic": 0.08263246224684025,
+  "rank_KDP_economic": 21,
+  "counterfactual_top10_added": [
+    "EDU#0"
+  ],
+  "counterfactual_top10_removed": [
+    "KDP#0"
+  ],
+  "alert": true,
+  "undetermined": true,
+  "operations_KDP_DPS_2018_archivees": 0,
+  "annonces_archivees_2018": [
+    {
+      "id": 11092548,
+      "created_at": "2018-01-29T12:31:14Z",
+      "url": "https://www.benzinga.com/node/11092548",
+      "headline": "Dr Pepper Snapple and Keurig Green Mountain to Merge, Dr. Pepper Snapple Shareholders To Receive $103.75/Share In A Special Cash Dividend And Retain 13% Of The Combined COmpany",
+      "symbols": [
+        "DPS"
+      ]
+    },
+    {
+      "id": 11938860,
+      "created_at": "2018-06-26T21:05:07Z",
+      "url": "https://www.benzinga.com/node/11938860",
+      "headline": "Dr Pepper Snapple Group Sets Conditional Date Of Jul. 6, 2018 As Record Date For Special Dividend Of $103.75/Share For Merger Deal; Will Trade Under Symbol 'KDP'",
+      "symbols": [
+        "DPS"
+      ]
+    },
+    {
+      "id": 11996821,
+      "created_at": "2018-07-10T10:22:51Z",
+      "url": "https://www.benzinga.com/node/11996821",
+      "headline": "Keurig Dr. Pepper (Formerly Dr. Pepper Snapple Group DPS) To Begin Trading Under Symbol KDP Today",
+      "symbols": [
+        "DPS"
+      ]
+    }
+  ]
+}
