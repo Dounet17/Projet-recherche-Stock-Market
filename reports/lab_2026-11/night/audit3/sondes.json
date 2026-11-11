@@ -1,0 +1,68 @@
+{
+  "montants_prudents_dependant_flag_futur": {
+    "equity_principal": [
+      1.0,
+      2.0,
+      4.0,
+      4.0
+    ],
+    "equity_prudent": [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "achat_B_principal": 2.0,
+    "achat_B_prudent": 1.0,
+    "note": "Le flag de la vente A le jour 1 change le montant de B acheté ce même soir."
+  },
+  "montant_dependant_cloture_du_meme_fixing": {
+    "vente_A_a_20_equity": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "vente_A_a_30_equity": [
+      1.0,
+      3.0,
+      6.0
+    ],
+    "achat_B_avec_cloture20": 2.0,
+    "achat_B_avec_cloture30": 3.0
+  },
+  "sortie_positive_touchee_non_plafonnee": {
+    "equity_observee": [
+      1.0,
+      1.5,
+      1.5
+    ],
+    "equity_prudente_attendue": [
+      1,
+      1,
+      1
+    ]
+  },
+  "seuil_prudent_non_transmis": {
+    "existence": true,
+    "seuil_de_4_pb": true,
+    "bat_le_panier_conserve": true,
+    "donnees_suffisantes": true,
+    "passe_en_validation": true
+  },
+  "ajustement_douteux_position_differee_oubliee": {
+    "compteur": 0,
+    "capital_normal": 19996.000399960005,
+    "capital_suppose_perte_totale": 19996.000399960005
+  },
+  "departage_encheres": {
+    "egalite_cloture": "OLD",
+    "tous_refuses": "OWN",
+    "refuse_matched": false
+  },
+  "chargeur_hausse_marquee_non_neutralisee": {
+    "close": 40.0,
+    "open": 40.0,
+    "eligible": true,
+    "douteux": false
+  }
+}

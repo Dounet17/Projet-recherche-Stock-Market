@@ -1,0 +1,181 @@
+{
+  "hashes": {
+    "prices": "c5aedca65969b2867935fd2a6fe328f00462afd45a052f6383b3713cf3d5be15",
+    "securities": "d2f01bd582c3687e8f5c67e4721e0fe478edf85215979cd6bf14dd38129f3161",
+    "auctions": "a2e0f3edd7930318478b162564796ca4bdb074e40b53a466f7515e226a0739c2"
+  },
+  "dates": [
+    "2016-01-04",
+    "2024-12-31"
+  ],
+  "seances": 2264,
+  "titres": 8119,
+  "score_ecart_max_produit_direct": 1.1368683772161603e-13,
+  "admissibilite": {
+    "seances_titres": 1261775,
+    "alerte": 7,
+    "ajustement_douteux": 5,
+    "douteux_total": 449
+  },
+  "principal": {
+    "n": 2244,
+    "moyenne_pb": 5.656699776105887,
+    "t": 3.21964553878018,
+    "p": 0.0013018274313249827,
+    "ecart_relatif_moyenne_pct": 0.0,
+    "ecart_relatif_t_pct": -1.1102230246251565e-14
+  },
+  "prudent": {
+    "n": 2244,
+    "moyenne_pb": 5.703774281996299,
+    "t": 3.24320996593672,
+    "p": 0.0011992581961521188,
+    "ecart_relatif_moyenne_pct": 0.0,
+    "ecart_relatif_t_pct": 2.220446049250313e-14
+  },
+  "haut_principal": {
+    "n": 2244,
+    "moyenne_pb": 7.298033525299587,
+    "t": 2.6763787476448098,
+    "p": 0.007496413751187917
+  },
+  "haut_prudent": {
+    "n": 2244,
+    "moyenne_pb": 7.34794312026974,
+    "t": 2.6958027571867738,
+    "p": 0.0070743730105151
+  },
+  "moities": {
+    "avant2020": {
+      "principal": {
+        "n": 986,
+        "moyenne_pb": 4.321013249323938,
+        "t": 2.7988880290451745,
+        "p": 0.005228007767231391
+      },
+      "prudent": {
+        "n": 986,
+        "moyenne_pb": 4.307812501033491,
+        "t": 2.79153062151893,
+        "p": 0.005347386057942102
+      }
+    },
+    "depuis2020": {
+      "principal": {
+        "n": 1258,
+        "moyenne_pb": 6.703589216016064,
+        "t": 2.320454108365074,
+        "p": 0.02047574510257444
+      },
+      "prudent": {
+        "n": 1258,
+        "moyenne_pb": 6.797906488696876,
+        "t": 2.35032528159539,
+        "p": 0.018910910522955494
+      }
+    }
+  },
+  "paniers": {
+    "lignes": 1070,
+    "mois": 107,
+    "absentes": [],
+    "supplementaires": []
+  },
+  "observations_prudentes_retirees": [
+    {
+      "groupe": "haut",
+      "date": "2016-07-05",
+      "security_id": "HRI#0",
+      "ecart_pb": 570.8525893121341
+    },
+    {
+      "groupe": "haut",
+      "date": "2022-10-04",
+      "security_id": "BHVN#0",
+      "ecart_pb": -11103.67914179084
+    },
+    {
+      "groupe": "haut",
+      "date": "2022-10-05",
+      "security_id": "BHVN#0",
+      "ecart_pb": -3740.1629639947087
+    },
+    {
+      "groupe": "bas",
+      "date": "2018-07-11",
+      "security_id": "KDP#0",
+      "ecart_pb": -795.0823111551175
+    }
+  ],
+  "effet_masque": {
+    "changements": {
+      "haut": {
+        "ajouts_seances_titres": 0,
+        "retraits_seances_titres": 0,
+        "difference_symetrique": 0
+      },
+      "bas": {
+        "ajouts_seances_titres": 21,
+        "retraits_seances_titres": 21,
+        "difference_symetrique": 42
+      },
+      "top10": {
+        "ajouts_seances_titres": 23,
+        "retraits_seances_titres": 23,
+        "difference_symetrique": 46
+      }
+    },
+    "sans_masque_score_et_mesure": {
+      "n": 2244,
+      "moyenne_pb": 5.679483675787351,
+      "t": 3.23252072013037,
+      "p": 0.0012448227519419703
+    },
+    "sans_masque_score_seul": {
+      "n": 2244,
+      "moyenne_pb": 5.677375026156329,
+      "t": 3.231322102704279,
+      "p": 0.0012500305842163468
+    }
+  },
+  "mediane_20_exigeant_20": {
+    "admissibilite_differente": 6315,
+    "changements": {
+      "haut": {
+        "ajouts_seances_titres": 213,
+        "retraits_seances_titres": 2294,
+        "difference_symetrique": 2507
+      },
+      "bas": {
+        "ajouts_seances_titres": 147,
+        "retraits_seances_titres": 2251,
+        "difference_symetrique": 2398
+      },
+      "top10": {
+        "ajouts_seances_titres": 129,
+        "retraits_seances_titres": 329,
+        "difference_symetrique": 458
+      }
+    },
+    "test": {
+      "n": 2224,
+      "moyenne_pb": 5.5609827792321145,
+      "t": 3.1364285251383293,
+      "p": 0.001732566502096149
+    }
+  },
+  "published": {
+    "principal": {
+      "n": 2244,
+      "moyenne_pb": 5.656699776105887,
+      "t": 3.2196455387801803,
+      "p": 0.0013018274313249805
+    },
+    "prudent": {
+      "n": 2244,
+      "moyenne_pb": 5.703774281996299,
+      "t": 3.2432099659367193,
+      "p": 0.001199258196152121
+    }
+  }
+}

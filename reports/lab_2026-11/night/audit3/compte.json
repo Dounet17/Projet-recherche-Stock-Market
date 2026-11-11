@@ -1,0 +1,18 @@
+{
+  "principal": {
+    "capital_final": 25986.960778819335,
+    "ventes_touchees": 0,
+    "ventes_differees_au_dela_de_la_seance_suivante": 0,
+    "sorties_definitives": 13
+  },
+  "prudent": {
+    "capital_final": 25986.960778819335,
+    "ventes_touchees": 0,
+    "ventes_differees_au_dela_de_la_seance_suivante": 0,
+    "sorties_definitives": 13
+  },
+  "montants_differents": 0,
+  "ordres": 22324,
+  "publie_principal": 25986.96077881921,
+  "publie_prudent": 25986.96077881921
+}
