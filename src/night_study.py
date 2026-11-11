@@ -30,12 +30,13 @@ def night_day(open_, close):
     return open_ / close.shift(1) - 1, close / open_ - 1
 
 
-def executed_night(open_, close, exit_return=None):
-    """Rendement réalisé par un achat à chaque clôture, daté de la séance suivante.
+def executed_night(open_, close, exit_return=None, suspect=None):
+    """Rendement d'un achat à chaque clôture jusqu'à sa vente, daté de la séance suivante.
 
-    La vente se fait à l'ouverture suivante. Sans ouverture valide, elle se fait au premier prix valide ultérieur
-    (clôture du jour, puis ouvertures et clôtures suivantes). Si le titre ne cote plus jamais, l'achat reçoit le
-    rendement de sortie du titre ; sans rendement de sortie (fin de l'échantillon), l'achat n'est pas compté.
+    Ne sert qu'à une analyse de sensibilité du test d'existence : un portefeuille passe par `night_account`, qui
+    immobilise l'argent jusqu'à la vente réelle. La vente se fait à l'ouverture suivante ; sans ouverture valide, au
+    premier prix valide ultérieur. Si le titre ne cote plus jamais, l'achat reçoit son rendement de sortie. Un gain
+    réalisé après avoir franchi une séance `suspect` est ramené à zéro, une perte est gardée.
     """
     opens, closes = open_.to_numpy(dtype=float), close.to_numpy(dtype=float)
     steps = np.empty((2 * len(opens), opens.shape[1]))
@@ -44,6 +45,16 @@ def executed_night(open_, close, exit_return=None):
     sale = later[2::2]                                    # à partir de l'ouverture qui suit chaque clôture
     out = np.full(opens.shape, np.nan)
     out[1:] = sale / closes[:-1] - 1
+    if suspect is not None:
+        position = np.where(np.isfinite(steps), np.arange(len(steps))[:, None], np.nan)
+        sale_session = pd.DataFrame(position).bfill().to_numpy()[2::2] // 2        # séance de la vente
+        flags = np.vstack([np.zeros((1, opens.shape[1])), suspect.to_numpy(dtype=float).cumsum(axis=0)])
+        rows = np.arange(1, len(opens))[:, None]
+        columns = np.arange(opens.shape[1])[None, :]
+        known = np.isfinite(sale_session)
+        last = np.where(known, sale_session, rows).astype(int)
+        crossed = known & (flags[last, columns] - flags[rows, columns] > 0)        # séance suspecte avant la vente
+        out[1:] = np.where(crossed, np.minimum(out[1:], 0.0), out[1:])
     if exit_return is not None:
         gone = np.isnan(sale) & np.isfinite(closes[:-1])
         fallback = np.broadcast_to(exit_return.reindex(close.columns).to_numpy(dtype=float), gone.shape)
@@ -161,26 +172,100 @@ def leg_returns(leg, members, slots=None, buy_cost=0.0, sell_cost=0.0):
     return (total / size).where(held.any(axis=1), 0.0)
 
 
-def buy_and_hold(total, members, purchasable, slots=None, cost=0.0):
-    """Panier conservé : parts égales à la clôture de chaque changement de panier, puis les poids dérivent.
+def _last_valid_step(opens, closes):
+    """Rang du dernier prix valide de chaque titre (ouverture 2t, clôture 2t + 1) ; -1 sans aucun prix."""
+    steps = np.empty((2 * len(opens), opens.shape[1]), dtype=bool)
+    steps[0::2], steps[1::2] = np.isfinite(opens), np.isfinite(closes)
+    return np.where(steps.any(axis=0), len(steps) - 1 - steps[::-1].argmax(axis=0), -1)
 
-    Les frais portent sur les montants échangés au changement. Un titre sans clôture valide ce jour-là n'est pas acheté.
+
+def night_account(open_, close, members, exit_return=None, suspect=None, slots=None, buy_cost=0.0, sell_cost=0.0):
+    """Compte du portage de nuit, séance par séance, en argent : rendement quotidien du portefeuille.
+
+    Chaque soir, les titres du panier qui ont une clôture valide reçoivent 1/`slots` du capital (ou des parts égales
+    entre eux sans `slots`), dans la limite des liquidités. Chaque position est vendue à l'ouverture suivante ; sans
+    ouverture valide, à la clôture du jour, puis au premier prix valide. **Tant qu'elle n'est pas vendue, son argent
+    reste immobilisé** et ne finance aucun achat ; elle est comptée à son prix d'achat. Un titre qui ne cote plus
+    jamais est soldé à la séance suivante à son rendement de sortie, sans frais de vente ; sans rendement de sortie
+    connu, il reste immobilisé. Un gain réalisé après une séance `suspect` est ramené à zéro, une perte est gardée.
+    Le capital est relevé chaque jour après les ventes et avant les achats du soir. Aucun achat à la dernière séance.
     """
     columns = members.columns[members.any()]
-    returns = total[columns].fillna(0.0).to_numpy()
-    wanted, can = members[columns].to_numpy(), purchasable[columns].to_numpy()
-    weights, previous = np.zeros(len(columns)), np.zeros(len(columns), dtype=bool)
-    out = np.zeros(len(total))
-    for t in range(len(total)):
-        growth = float(weights @ returns[t])
-        weights = weights * (1 + returns[t]) / (1 + growth)
+    opens, closes = open_[columns].to_numpy(dtype=float), close[columns].to_numpy(dtype=float)
+    wanted = members[columns].to_numpy()
+    flagged = np.zeros(opens.shape, dtype=bool) if suspect is None else suspect[columns].to_numpy()
+    exits = np.full(len(columns), np.nan) if exit_return is None else exit_return.reindex(columns).to_numpy(dtype=float)
+    last_step = _last_valid_step(opens, closes)
+    cash, basis = 1.0, np.zeros(len(columns))          # argent placé dans chaque position, à son prix d'achat
+    entry, crossed = np.ones(len(columns)), np.zeros(len(columns), dtype=bool)
+    equity = np.ones(len(opens))
+    for t in range(len(opens)):
+        for prices in (opens[t], closes[t]):
+            sold = (basis > 0) & np.isfinite(prices)
+            gross = np.where(sold, prices / entry, 1.0)
+            gross = np.where(crossed, np.minimum(gross, 1.0), gross)
+            cash += float((basis * gross)[sold].sum()) * (1 - sell_cost)
+            basis[sold] = 0.0
+        gone = (basis > 0) & (last_step < 2 * t) & np.isfinite(exits)
+        cash += float((basis * (1 + exits))[gone].sum())
+        basis[gone] = 0.0
+        crossed |= (basis > 0) & flagged[t]
+        equity[t] = cash + basis.sum()
+        buyable = wanted[t] & np.isfinite(closes[t]) & (basis == 0)
+        if t < len(opens) - 1 and buyable.any():
+            target = equity[t] / (slots if slots else int(buyable.sum()))
+            spend = min(target, cash / int(buyable.sum()))
+            cash -= spend * int(buyable.sum())
+            basis[buyable], entry[buyable], crossed[buyable] = spend / (1 + buy_cost), closes[t][buyable], False
+    return pd.Series(equity / np.r_[1.0, equity[:-1]] - 1, index=close.index)   # capital de départ : 1
+
+
+def basket_account(close, members, exit_return=None, slots=None, cost=0.0):
+    """Compte du panier conservé, en argent : rendement quotidien.
+
+    À la clôture de chaque changement de panier, les titres voulus qui ont une clôture valide sont ramenés à des
+    parts égales (1/`slots` du capital, ou parts égales entre eux), frais payés sur les montants échangés. **Un titre
+    sans clôture valide ne peut être ni acheté ni vendu ce jour-là** : une position à sortir est gardée, puis vendue
+    à sa première clôture valide, le produit restant en liquidités jusqu'au changement suivant. Un titre qui ne cote
+    plus jamais est soldé à la séance suivante à son rendement de sortie, sans frais.
+    """
+    columns = members.columns[members.any()]
+    closes = close[columns].to_numpy(dtype=float)
+    growth = 1 + close_to_close(close[columns]).fillna(0.0).to_numpy()
+    wanted, valid = members[columns].to_numpy(), np.isfinite(closes)
+    exits = np.full(len(columns), np.nan) if exit_return is None else exit_return.reindex(columns).to_numpy(dtype=float)
+    last = np.where(valid.any(axis=0), len(closes) - 1 - valid[::-1].argmax(axis=0), -1)
+    cash, value = 1.0, np.zeros(len(columns))
+    leaving, previous = np.zeros(len(columns), dtype=bool), np.zeros(len(columns), dtype=bool)
+    equity = np.ones(len(closes))
+    for t in range(len(closes)):
+        value = value * growth[t]
+        gone = (value > 0) & (last == t - 1) & np.isfinite(exits)
+        cash += float((value * (1 + exits))[gone].sum())
+        value[gone] = 0.0
+        late = leaving & valid[t]                         # sortie restée en attente d'un prix
+        cash += float(value[late].sum()) * (1 - cost)
+        value[late], leaving[late] = 0.0, False
         if not np.array_equal(wanted[t], previous):
-            buyable = wanted[t] & can[t]
-            target = buyable / (slots if slots else max(int(buyable.sum()), 1))
-            growth = (1 + growth) * (1 - cost * np.abs(target - weights).sum()) - 1
-            weights, previous = target.astype(float), wanted[t].copy()
-        out[t] = growth
-    return pd.Series(out, index=total.index)
+            total = cash + value.sum()
+            frozen = (value > 0) & ~valid[t]
+            buyable = wanted[t] & valid[t]
+            share = total / (slots if slots else max(int(buyable.sum()), 1))
+            free = total - value[frozen].sum()
+            aimed = share * int(buyable.sum())            # montant visé avant frais
+            ceiling = min(1.0, free / aimed) if aimed > 0 else 0.0
+            scale = ceiling
+            for _ in range(100):                          # parts réduites jusqu'à financer exactement les frais
+                target = np.where(buyable, share * scale, np.where(frozen, value, 0.0))
+                fees = cost * np.abs(target - value).sum()
+                refined = min(ceiling, (free - fees) / aimed) if aimed > 0 else 0.0
+                if abs(refined - scale) < 1e-15:
+                    break
+                scale = refined
+            cash = total - target.sum() - fees
+            value, leaving, previous = target, frozen & ~wanted[t], wanted[t].copy()
+        equity[t] = cash + value.sum()
+    return pd.Series(equity / np.r_[1.0, equity[:-1]] - 1, index=close.index)   # capital de départ : 1
 
 
 def group_mean(leg, members):
@@ -214,23 +299,22 @@ def performance(returns, risk_free, start, end):
             "rendement_annuel": float(wealth.iloc[-1] ** (1 / years) - 1),
             "volatilite_annuelle": float(window.std() * np.sqrt(252)),
             "sharpe": float(excess.mean() / excess.std() * np.sqrt(252)) if excess.std() > 0 else float("nan"),
-            "pire_chute": float((wealth / wealth.cummax() - 1).min()),
+            "pire_chute": float(min((wealth / wealth.cummax().clip(lower=1.0) - 1).min(), 0.0)),
             "seances": int(len(window))}
 
 
-def break_even_cost(leg, members, slots, target_wealth, start, end, upper=0.01):
+def break_even_cost(wealth_at, target_wealth, upper=0.01):
     """Coût par côté pour lequel le portefeuille de nuit finit au niveau de `target_wealth` (capital final / initial).
 
-    Renvoie 0 si le portefeuille est déjà dessous sans frais, `upper` s'il reste dessus à ce coût.
+    `wealth_at(cost)` rend ce rapport pour un coût donné, identique à l'achat et à la vente. Renvoie 0 si le
+    portefeuille est déjà dessous sans frais, `upper` s'il reste dessus à ce coût.
     """
-    def wealth(cost):
-        return float((1 + leg_returns(leg, members, slots, cost, cost).loc[start:end]).prod())
-    if wealth(0.0) <= target_wealth:
+    if wealth_at(0.0) <= target_wealth:
         return 0.0
-    if wealth(upper) >= target_wealth:
+    if wealth_at(upper) >= target_wealth:
         return upper
     low, high = 0.0, upper
-    for _ in range(40):
+    for _ in range(25):                                   # précision de 3e-10, soit bien moins de 0,01 pb
         middle = (low + high) / 2
-        low, high = (middle, high) if wealth(middle) > target_wealth else (low, middle)
+        low, high = (middle, high) if wealth_at(middle) > target_wealth else (low, middle)
     return (low + high) / 2

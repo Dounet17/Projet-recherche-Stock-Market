@@ -57,6 +57,17 @@ class Returns(unittest.TestCase):
         self.assertAlmostEqual(executed.iloc[3, 1], 0.0)
         self.assertTrue(np.isnan(ns.executed_night(open_, close).iloc[2, 0]))   # sans rendement de sortie : non compté
 
+    def test_a_deferred_gain_across_a_suspect_session_is_cancelled(self):
+        open_ = frame([[10.0, 10.0], [NAN, NAN], [20.0, 5.0]])
+        close = frame([[10.0, 10.0], [NAN, NAN], [10.0, 5.0]])
+        suspect = pd.DataFrame([[False, False], [True, True], [False, False]], index=open_.index, columns=["A", "B"])
+        self.assertAlmostEqual(ns.executed_night(open_, close).iloc[1, 0], 1.0)             # sans le flag : +100 %
+        capped = ns.executed_night(open_, close, suspect=suspect)
+        self.assertEqual(capped.iloc[1, 0], 0.0)                                             # gain annulé
+        self.assertAlmostEqual(capped.iloc[1, 1], -0.5)                                      # perte gardée
+        quiet = ns.executed_night(open_, close, suspect=suspect & False)
+        self.assertAlmostEqual(quiet.iloc[1, 0], 1.0)                                        # simple trou : gain gardé
+
     def test_close_to_close_handles_gaps_and_exits(self):
         close = frame([[10.0, 10.0], [11.0, NAN], [NAN, 12.0], [NAN, 12.0]])
         total = ns.close_to_close(close, pd.Series({"A": -0.5, "B": NAN}))
@@ -154,20 +165,87 @@ class Portfolios(unittest.TestCase):
         net = ns.leg_returns(leg, members, buy_cost=0.0002, sell_cost=0.0001).iloc[1]
         self.assertAlmostEqual(net, 1.01 * (1 - 0.0001) / (1 + 0.0002) - 1)
 
-    def test_buy_and_hold_drifts_then_rebalances(self):
-        total = frame([[0.0, 0.0], [0.10, 0.0], [0.0, 0.0], [0.20, 0.0]])
-        members = pd.DataFrame([[True, True], [True, True], [True, False], [True, False]], index=total.index, columns=["A", "B"])
-        can = pd.DataFrame(True, index=total.index, columns=["A", "B"])
-        held = ns.buy_and_hold(total, members, can, cost=0.001)
-        drifted = np.array([0.55, 0.50]) / 1.05
-        traded = abs(1 - drifted[0]) + drifted[1]
-        np.testing.assert_allclose(held.to_numpy(), [-0.001, 0.05, -0.001 * traded, 0.20])
+    def test_night_account_matches_the_simple_formula_when_every_sale_is_at_the_open(self):
+        rng = np.random.default_rng(3)
+        dates = pd.bdate_range("2023-01-02", periods=120)
+        close = pd.DataFrame(50 * np.exp(rng.normal(0, 0.02, (120, 5)).cumsum(axis=0)), index=dates, columns=list("ABCDE"))
+        open_ = close.shift(1) * np.exp(rng.normal(0, 0.01, (120, 5)))
+        open_.iloc[40, 2] = NAN                                         # vente à la clôture du jour : même date
+        close.iloc[59:61, 3] = NAN                                      # deux soirs sans achat possible
+        open_.iloc[60, 3] = NAN
+        members = ns.monthly_members(ns.volatility_score(close.ffill()), close.notna() | True, ns.top_n(3))
+        members.iloc[:25, :3] = True
+        for slots in (3, None):
+            simple = ns.leg_returns(ns.executed_night(open_, close), members, slots, 0.0002, 0.0001)
+            account = ns.night_account(open_, close, members, slots=slots, buy_cost=0.0002, sell_cost=0.0001)
+            np.testing.assert_allclose(account.to_numpy()[:-1], simple.to_numpy()[:-1], atol=1e-12)
 
-    def test_buy_and_hold_skips_a_security_without_close(self):
-        total = frame([[0.0, 0.0], [0.10, 0.30]])
-        members = pd.DataFrame(True, index=total.index, columns=["A", "B"])
-        can = pd.DataFrame([[True, False], [True, True]], index=total.index, columns=["A", "B"])
-        self.assertAlmostEqual(ns.buy_and_hold(total, members, can, slots=2).iloc[1], 0.05)
+    def test_a_blocked_position_keeps_its_money_until_it_is_sold(self):
+        # A achetée à 10, deux séances sans aucun prix, reprise à 20 ; le panier passe à B dès la deuxième séance.
+        open_ = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0], [20.0, 12.0], [20.0, 12.0]])
+        close = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 12.0], [20.0, 12.0], [20.0, 12.0]])
+        members = pd.DataFrame([[True, False], [False, True], [False, True], [False, True], [False, False]],
+                               index=open_.index, columns=["A", "B"])
+        account = ns.night_account(open_, close, members, slots=1)
+        # Séances 1 et 2 : rien n'est vendu, donc aucun gain et aucun achat de B ; A se vend à 20 à la séance 3.
+        np.testing.assert_allclose(account.to_numpy(), [0.0, 0.0, 0.0, 1.0, 0.0])
+        down = ns.night_account(open_.replace(20.0, 5.0), close.replace(20.0, 5.0), members, slots=1)
+        np.testing.assert_allclose(down.to_numpy(), [0.0, 0.0, 0.0, -0.5, 0.0])
+        self.assertAlmostEqual(ns.executed_night(open_, close).iloc[1, 0], 1.0)   # l'ancienne formule datait le gain trop tôt
+
+    def test_night_account_buys_only_with_available_cash(self):
+        open_ = frame([[10.0, 10.0], [NAN, 11.0], [10.0, 11.0]])
+        close = frame([[10.0, 10.0], [NAN, 10.0], [10.0, 10.0]])
+        members = pd.DataFrame(True, index=open_.index, columns=["A", "B"])
+        account = ns.night_account(open_, close, members, slots=2)
+        # Séance 1 : A bloquée (moitié du capital), B gagne 10 % sur l'autre moitié. Le soir, B reçoit la moitié du
+        # capital (1,05 / 2), que les liquidités couvrent ; séance 2 : B gagne 10 % sur 0,525, A se vend à son prix.
+        np.testing.assert_allclose(account.to_numpy(), [0.0, 0.05, 0.525 * 0.10 / 1.05])
+
+    def test_night_account_cancels_a_gain_across_a_suspect_session(self):
+        open_ = frame([[10.0, 10.0], [NAN, NAN], [20.0, 5.0]])
+        close = frame([[10.0, 10.0], [NAN, NAN], [10.0, 5.0]])
+        suspect = pd.DataFrame([[False, False], [True, True], [False, False]], index=open_.index, columns=["A", "B"])
+        members = pd.DataFrame([[True, True], [False, False], [False, False]], index=open_.index, columns=["A", "B"])
+        account = ns.night_account(open_, close, members, suspect=suspect, slots=2)
+        np.testing.assert_allclose(account.to_numpy(), [0.0, 0.0, 0.5 * 0.0 + 0.5 * -0.5])   # gain de A annulé, perte de B gardée
+        free = ns.night_account(open_, close, members, slots=2)
+        np.testing.assert_allclose(free.to_numpy(), [0.0, 0.0, 0.5 * 1.0 + 0.5 * -0.5])
+
+    def test_night_account_settles_a_delisted_security_at_its_exit_return(self):
+        open_ = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0]])
+        close = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0]])
+        members = pd.DataFrame(True, index=open_.index, columns=["A", "B"])
+        account = ns.night_account(open_, close, members, exit_return=pd.Series({"A": -1.0, "B": NAN}), slots=2,
+                                   buy_cost=0.001, sell_cost=0.001)
+        self.assertAlmostEqual(account.iloc[1], 0.5 * -1.0 + 0.5 * (0.999 / 1.001 - 1))      # A perdue, sans frais de vente
+        unknown = ns.night_account(open_, close, members, slots=2)
+        self.assertAlmostEqual(unknown.iloc[1], 0.0)                                         # sortie inconnue : immobilisée
+
+    def test_basket_account_drifts_then_rebalances_with_exact_fees(self):
+        close = frame([[10.0, 10.0], [11.0, 10.0], [11.0, 10.0], [13.2, 10.0]])
+        members = pd.DataFrame([[True, True], [True, True], [True, False], [True, False]], index=close.index, columns=["A", "B"])
+        held = ns.basket_account(close, members, cost=0.001)
+        first = 1 / 1.001                                               # tout est investi, frais payés sur les achats
+        value = first * np.array([0.55, 0.50])                          # après +10 % sur A
+        wealth = value.sum()
+        target = (wealth + 0.001 * (value[0] - value[1])) / 1.001       # vendre B, racheter A, frais des deux côtés
+        self.assertAlmostEqual(target + 0.001 * ((target - value[0]) + value[1]), wealth)
+        np.testing.assert_allclose(held.to_numpy(), [first - 1, 0.05, target / wealth - 1, 0.20], atol=1e-12)
+
+    def test_basket_account_cannot_sell_without_a_price(self):
+        close = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 12.0], [20.0, 12.0], [20.0, 12.0]])
+        members = pd.DataFrame([[True, False], [False, True], [False, True], [False, True], [False, False]],
+                               index=close.index, columns=["A", "B"])
+        held = ns.basket_account(close, members, slots=1)
+        # A ne peut pas être vendue à la séance 1 : elle est gardée, B n'est pas achetée, la reprise à 20 est encaissée.
+        np.testing.assert_allclose(held.to_numpy(), [0.0, 0.0, 0.0, 1.0, 0.0])
+
+    def test_basket_account_settles_a_delisted_security(self):
+        close = frame([[10.0, 10.0], [NAN, 11.0], [NAN, 11.0]])
+        members = pd.DataFrame(True, index=close.index, columns=["A", "B"])
+        held = ns.basket_account(close, members, exit_return=pd.Series({"A": -0.4, "B": NAN}))
+        np.testing.assert_allclose(held.to_numpy(), [0.0, 0.5 * -0.4 + 0.5 * 0.10, 0.0])
 
     def test_group_spread(self):
         night = frame([[0.0, 0.0], [0.02, 0.00], [0.01, NAN]])
@@ -187,12 +265,17 @@ class Measures(unittest.TestCase):
         self.assertAlmostEqual(result["capital_final"], 10_000 * 1.01 ** 10)
         self.assertEqual(result["pire_chute"], 0.0)
 
+    def test_the_worst_drawdown_counts_a_loss_on_the_first_session(self):
+        dates = pd.bdate_range("2024-01-01", periods=3)
+        result = ns.performance(pd.Series([-0.5, 0.0, 0.0], index=dates), pd.Series(0.0, index=dates), dates[0], dates[-1])
+        self.assertAlmostEqual(result["pire_chute"], -0.5)
+
     def test_break_even_cost(self):
-        leg = frame([[0.0]] + [[0.002]] * 20, columns=("A",))
-        members = pd.DataFrame(True, index=leg.index, columns=["A"])
-        cost = ns.break_even_cost(leg, members, 1, 1.0, leg.index[0], leg.index[-1])
-        self.assertAlmostEqual(cost, 0.002 / 2.002, places=9)
-        self.assertEqual(ns.break_even_cost(-leg, members, 1, 1.0, leg.index[0], leg.index[-1]), 0.0)
+        def wealth_at(cost):
+            return (1.002 * (1 - cost) / (1 + cost)) ** 20
+        self.assertAlmostEqual(ns.break_even_cost(wealth_at, 1.0), 0.002 / 2.002, places=9)
+        self.assertEqual(ns.break_even_cost(lambda cost: 0.9, 1.0), 0.0)
+        self.assertEqual(ns.break_even_cost(lambda cost: 2.0, 1.0), 0.01)
 
     def test_mean_test(self):
         result = ns.mean_test(pd.Series([0.001, 0.003, NAN, 0.002, 0.002]))
@@ -214,15 +297,20 @@ class Auctions(unittest.TestCase):
     def test_sessions_are_matched_to_the_symbol_with_the_same_prices(self):
         import auction
         day = pd.Timestamp("2024-01-02")
-        auctions = pd.DataFrame({"symbol": ["NEW", "OLD", "ZZ", "BAD"], "date": [day] * 4,
-                                 "open_price": [10.0, 50.0, 7.0, 3.0], "close_price": [10.1, 50.5, NAN, 3.0]})
-        bars = pd.DataFrame({"security_id": ["X#0", "Y#0", "W#0"], "date": [day] * 3,
-                             "bar_open": [50.2, 7.05, 20.0], "bar_close": [50.4, 7.3, 21.0]})
-        candidates = pd.DataFrame({"security_id": ["X#0", "X#0", "Y#0", "W#0"], "symbol": ["NEW", "OLD", "ZZ", "BAD"],
-                                   "own_symbol": [True, False, True, True]})
+        auctions = pd.DataFrame({"symbol": ["NEW", "OLD", "ZZ", "BAD", "NOW", "WAS"], "date": [day] * 6,
+                                 "open_price": [10.0, 50.0, 7.0, 3.0, 16.86, 16.80],
+                                 "close_price": [10.1, 50.5, NAN, 3.0, 16.23, 16.28]})
+        bars = pd.DataFrame({"security_id": ["X#0", "Y#0", "W#0", "V#0"], "date": [day] * 4,
+                             "bar_open": [50.2, 7.05, 20.0, 16.80], "bar_close": [50.4, 7.3, 21.0, 16.28]})
+        candidates = pd.DataFrame({"security_id": ["X#0", "X#0", "Y#0", "W#0", "V#0", "V#0"],
+                                   "symbol": ["NEW", "OLD", "ZZ", "BAD", "NOW", "WAS"],
+                                   "own_symbol": [True, False, True, True, True, False]})
         out = auction.match_to_bars(auctions, bars, candidates).set_index("security_id")
-        self.assertEqual(out.symbol.to_dict(), {"X#0": "OLD", "Y#0": "ZZ", "W#0": "BAD"})   # ancien symbole retenu pour X
-        self.assertEqual(out.matched.to_dict(), {"X#0": True, "Y#0": True, "W#0": False})   # Y par l'ouverture, W refusé
+        # X : seul l'ancien symbole convient. V : les deux passent à 2 %, l'ancien reproduit la barre et l'emporte.
+        self.assertEqual(out.symbol.to_dict(), {"X#0": "OLD", "Y#0": "ZZ", "W#0": "BAD", "V#0": "WAS"})
+        self.assertEqual(out.matched.to_dict(), {"X#0": True, "Y#0": True, "W#0": False, "V#0": True})   # Y par l'ouverture
+        self.assertEqual(out.n_matched.to_dict(), {"X#0": 1, "Y#0": 1, "W#0": 0, "V#0": 2})
+        self.assertNotIn("distance", out.columns)
 
 
 class Launcher(unittest.TestCase):
@@ -242,8 +330,8 @@ class Launcher(unittest.TestCase):
 
     def book(self):
         night, day = ns.night_day(self.open, self.close)
-        executed, total = ns.executed_night(self.open, self.close), ns.close_to_close(self.close)
-        return night, day, self.launcher.portfolios(self.members, 2, executed, day, total, self.close.notna(), self.risk_free)
+        suspect = self.close.isna()
+        return night, day, self.launcher.portfolios(self.members, 2, self.open, self.close, day, None, suspect, self.risk_free)
 
     def test_portfolios_and_verdict(self):
         night, day, book = self.book()
@@ -273,7 +361,8 @@ class Launcher(unittest.TestCase):
         auctions = pd.DataFrame({"security_id": ["A", "B", "A"], "date": [day, day, next_day],
                                  "open_price": [101.0, 51.0, 1.0], "close_price": [99.0, 49.0, NAN],
                                  "matched": [True, False, True]})
-        open_, close, from_auction = self.launcher.execution_prices(data, auctions)
+        open_, close, auction_open, auction_close = self.launcher.execution_prices(data, auctions)
+        from_auction = auction_open & auction_close
         self.assertAlmostEqual(open_.loc[day, "A"], 202.0)                       # enchère, remise à l'échelle ajustée
         self.assertAlmostEqual(close.loc[day, "A"], 198.0)
         self.assertEqual(open_.loc[day, "B"], data.open.loc[day, "B"])           # symbole non rattaché : barre

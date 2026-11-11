@@ -45,7 +45,7 @@ L'ouverture d'une barre est parfois une petite transaction d'une autre bourse, p
 |---|---|
 | `data/universe_clean/prices_dev.parquet` | `c5aedca65969b2867935fd2a6fe328f00462afd45a052f6383b3713cf3d5be15` |
 | `data/universe_clean/securities_dev.parquet` | `d2f01bd582c3687e8f5c67e4721e0fe478edf85215979cd6bf14dd38129f3161` |
-| `data/night/auction_prices.parquet` | `99be412194ceb6554823443e76c959f11c5f4d038b07790e7f88f3faf7d1b383` |
+| `data/night/auction_prices.parquet` | `660e1d65abd6d2083bfede519e2104e5dc4f8441bb6f106af0e9b70cbff078ac` (depuis le 11/11/2026 ; au gel : `99be4121…7f88f3faf7d1b383`, voir les corrections) |
 | `data/news/news_scored.parquet` | `c0edb81e0d1750aed370f40267cb4c368fd8b3ee2f1528faab6107a12e357285` |
 | `data/news/news_links.parquet` | `4d7fe4152650453164a641ee2ebb0f190319857578a0b5ca78e600fd3c80f161` |
 | `data/calendar.parquet` | `87d0bbb94b61e3f5d48d45bf5065ba921f45c5506bf2b03ebf683bf80cc76f03` |
@@ -161,3 +161,28 @@ Sinon l'hypothèse est en `echec` dès la conception. Tous les résultats sont p
 4. **Deux définitions de l'attention** (H22a et H22b), une seule pour la persistance.
 5. **Règle de passage** à trois conditions, verdict sur le capital au coût central.
 6. **2025-2026 utilisée une fois** pour ces hypothèses, sans l'avis du professeur.
+
+## Corrections après l'audit de Codex (11/11/2026)
+
+L'audit `night/AUDIT_CODE_CODEX.md` a reproduit les trois capitaux publiés par un calcul indépendant, puis demandé des corrections avant toute validation. **Aucune règle de H21, H22 ou H23 ne change** : ni les scores, ni les paniers, ni les coûts, ni la règle de passage. Ce sont des corrections d'erreurs du moteur et des données. L'étude est relancée avec `--correction audit_codex` ; les chiffres d'origine restent dans `night/summary.json`, les nouveaux dans `night/summary_audit_codex.json`, et le rapport donne l'avant et l'après.
+
+**Corrections d'erreurs.**
+
+1. **Argent immobilisé jusqu'à la vente réelle (B1).** Le portefeuille de nuit est désormais un compte tenu séance par séance (`night_account`). Une position qui ne peut pas être vendue garde son argent : il ne finance aucun nouvel achat avant la vente. Avant, le gain d'une vente différée était crédité dès la séance suivant l'achat. Le panier conservé (`basket_account`) ne peut plus vendre un titre sans prix : il le garde, puis le vend à sa première clôture valide.
+2. **Gain à travers un cours suspect (B2).** Un gain réalisé après avoir franchi une séance `suspect_print` est ramené à zéro au moment de la vente ; une perte est gardée. Avant, la neutralisation ne portait que sur les clôtures.
+3. **Rattachement des enchères (I3).** Quand plusieurs symboles d'un titre passent le contrôle à 2 %, le plus proche de la barre l'emporte, et non plus le symbole actuel du titre. 286 séances de 7 titres étaient concernées (AXON, COR, DD, DOC, HR, NKLA, PSTG) : un symbole porté autrefois par une autre société avait un prix voisin par hasard. Le fichier des enchères change donc d'empreinte. Effet sur les paniers : une ligne sur 1 070 pour H23 (mars 2018), aucune pour H22.
+4. **Pire chute (M1).** Le capital de départ compte comme premier sommet.
+5. **Part des nuits au prix d'enchère (M2).** Mesurée sur la clôture de la veille et l'ouverture du jour, les deux prix réellement utilisés.
+6. **Frais du panier conservé (M3).** Financés exactement, au lieu d'une approximation au premier ordre.
+7. **Sortie de cote.** Soldée à la séance suivante au rendement de sortie, sans frais de vente : aucun ordre n'est passé. Avant, les frais de vente étaient comptés.
+
+**Précisions, sans changement de calcul.**
+
+- **Coût d'équilibre contre le panier conservé** : coût par côté de la nuit pour lequel elle finit au niveau du panier conservé **facturé 1 pb**.
+- **Convention de fenêtre (I2).** Les portefeuilles tournent depuis leur premier panier. Le capital de 10 000 USD est la composition des rendements datés dans la fenêtre : le premier achat mesuré est celui de la dernière clôture avant la fenêtre, et il n'y a ni frais d'entrée ni liquidation propres à la fenêtre. Pour TSLA conservée, des frais d'entrée de 1 pb changeraient 194 528 en 194 508 USD.
+- **Cours suspects non causaux (I1).** 75 flags `suspect_print` d'actions dépendent du retournement du lendemain. Aucun n'a modifié un panier à sa formation, et aucun achat des paniers de 10 titres n'est écarté par un cours suspect. La limite reste : elle est publiée avec le nombre d'achats écartés.
+
+**Ajouts descriptifs.** Test d'existence où la nuit va jusqu'à la vente réelle ou la sortie de cote quand l'ouverture manque ; nombre de séances-titres sans prix, donc hors du test.
+
+**Reste à faire avant la validation.** La chaîne de validation n'existe pas encore (B3) : données 2025-2026 préparées avec les mêmes règles, cache des enchères séparé par période, verdict final, famille de Holm, traitement des cours suspects. Elle fera l'objet d'un complément figé et relu **avant** toute lecture de rendement de 2025-2026.
+

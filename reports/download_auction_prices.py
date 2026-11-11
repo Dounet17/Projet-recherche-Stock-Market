@@ -106,6 +106,8 @@ def main():
     summary = {"titres": int(candidates.security_id.nunique()), "symboles_interroges": int(candidates.symbol.nunique()),
                "seances_avec_barre": int(len(covered)),
                "part_rattachee": round(float(covered.matched.mean()), 4),
+               "seances_a_plusieurs_symboles_conformes": int((matched.n_matched > 1).sum()),
+               "titres_a_plusieurs_symboles_conformes": sorted(matched.security_id[matched.n_matched > 1].unique()),
                "part_sans_enchere_de_cloture": round(float(covered.close_price.isna().mean()), 4),
                "part_sans_enchere_d_ouverture": round(float(covered.open_price.isna().mean()), 4),
                "titres_sous_90_pour_cent": int((per_security < 0.9).sum()),

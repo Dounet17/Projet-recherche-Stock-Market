@@ -55,12 +55,18 @@ def match_to_bars(auctions, bars, candidates, tolerance=0.02):
     `candidates` : lignes (security_id, symbol, own_symbol), le symbole du titre et ses anciens symboles. Le contrôle
     porte sur l'identité du titre, pas sur l'égalité des prix : une ligne est `matched` si son enchère de clôture est
     à moins de `tolerance` de la clôture brute de la barre (ou son enchère d'ouverture de l'ouverture de la barre,
-    faute d'enchère de clôture). Un mauvais symbole donne des prix sans rapport. À défaut de ligne conforme, celle du
-    symbole du titre est gardée avec `matched = False`. `bars` : security_id, date, bar_open, bar_close.
+    faute d'enchère de clôture). Un mauvais symbole donne en général des prix sans rapport. Si plusieurs symboles
+    passent le contrôle (`n_matched` > 1), **le plus proche de la barre l'emporte** : un symbole porté autrefois par
+    une autre société peut avoir un prix voisin par hasard, alors que le bon reproduit la barre. À distance égale, le
+    symbole du titre passe d'abord. Sans ligne conforme, celle du symbole du titre est gardée avec `matched = False`.
+    `bars` : security_id, date, bar_open, bar_close.
     """
     table = candidates.merge(auctions, on="symbol").merge(bars, on=["security_id", "date"])
-    by_close = (table.close_price / table.bar_close - 1).abs() <= tolerance
-    by_open = table.close_price.isna() & ((table.open_price / table.bar_open - 1).abs() <= tolerance)
-    table["matched"] = by_close | by_open
-    table = table.sort_values(["security_id", "date", "matched", "own_symbol"], ascending=[True, True, False, False])
-    return table.drop_duplicates(["security_id", "date"]).reset_index(drop=True)
+    by_close = (table.close_price / table.bar_close - 1).abs()
+    by_open = (table.open_price / table.bar_open - 1).abs()
+    table["matched"] = (by_close <= tolerance) | (table.close_price.isna() & (by_open <= tolerance))
+    table["distance"] = by_close.fillna(by_open)
+    table["n_matched"] = table.groupby(["security_id", "date"]).matched.transform("sum").astype(int)
+    table = table.sort_values(["security_id", "date", "matched", "distance", "own_symbol"],
+                              ascending=[True, True, False, True, False])
+    return table.drop_duplicates(["security_id", "date"]).drop(columns="distance").reset_index(drop=True)
