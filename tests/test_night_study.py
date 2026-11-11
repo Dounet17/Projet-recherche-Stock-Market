@@ -174,7 +174,7 @@ class Portfolios(unittest.TestCase):
         members.iloc[:25, :3] = True
         for slots in (3, None):
             simple = ns.leg_returns(ns.executed_night(open_, close), members, slots, 0.0002, 0.0001)
-            account = ns.night_account(open_, close, members, slots=slots, buy_cost=0.0002, sell_cost=0.0001)
+            account = ns.night_account(open_, close, members, slots=slots, buy_cost=0.0002, sell_cost=0.0001).returns
             np.testing.assert_allclose(account.to_numpy()[:-1], simple.to_numpy()[:-1], atol=1e-12)
 
     def test_a_blocked_position_keeps_its_money_until_it_is_sold(self):
@@ -183,10 +183,10 @@ class Portfolios(unittest.TestCase):
         close = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 12.0], [20.0, 12.0], [20.0, 12.0]])
         members = pd.DataFrame([[True, False], [False, True], [False, True], [False, True], [False, False]],
                                index=open_.index, columns=["A", "B"])
-        account = ns.night_account(open_, close, members, slots=1)
+        account = ns.night_account(open_, close, members, slots=1).returns
         # Séances 1 et 2 : rien n'est vendu, donc aucun gain et aucun achat de B ; A se vend à 20 à la séance 3.
         np.testing.assert_allclose(account.to_numpy(), [0.0, 0.0, 0.0, 1.0, 0.0])
-        down = ns.night_account(open_.replace(20.0, 5.0), close.replace(20.0, 5.0), members, slots=1)
+        down = ns.night_account(open_.replace(20.0, 5.0), close.replace(20.0, 5.0), members, slots=1).returns
         np.testing.assert_allclose(down.to_numpy(), [0.0, 0.0, 0.0, -0.5, 0.0])
         self.assertAlmostEqual(ns.executed_night(open_, close).iloc[1, 0], 1.0)   # l'ancienne formule datait le gain trop tôt
 
@@ -194,7 +194,7 @@ class Portfolios(unittest.TestCase):
         open_ = frame([[10.0, 10.0], [NAN, 11.0], [10.0, 11.0]])
         close = frame([[10.0, 10.0], [NAN, 10.0], [10.0, 10.0]])
         members = pd.DataFrame(True, index=open_.index, columns=["A", "B"])
-        account = ns.night_account(open_, close, members, slots=2)
+        account = ns.night_account(open_, close, members, slots=2).returns
         # Séance 1 : A bloquée (moitié du capital), B gagne 10 % sur l'autre moitié. Le soir, B reçoit la moitié du
         # capital (1,05 / 2), que les liquidités couvrent ; séance 2 : B gagne 10 % sur 0,525, A se vend à son prix.
         np.testing.assert_allclose(account.to_numpy(), [0.0, 0.05, 0.525 * 0.10 / 1.05])
@@ -210,23 +210,66 @@ class Portfolios(unittest.TestCase):
             open_, close = frame(opens), frame(closes)
             alert = pd.DataFrame(False, index=open_.index, columns=["A", "B"])
             alert.iloc[flagged_row] = True
-            plain = ns.night_account(open_, close, members, slots=2)
-            prudent = ns.night_account(open_, close, members, alert=alert, slots=2)
-            self.assertAlmostEqual(plain.iloc[sale_row], 0.5 * 0.5 + 0.5 * -0.5, msg=name)       # prix tels quels
-            self.assertAlmostEqual(prudent.iloc[sale_row], 0.5 * 0.0 + 0.5 * -0.5, msg=name)     # gain annulé, perte gardée
+            book = ns.night_account(open_, close, members, alert=alert, slots=2)
+            self.assertAlmostEqual(book.returns.iloc[sale_row], 0.5 * 0.5 + 0.5 * -0.5, msg=name)    # prix tels quels
+            self.assertAlmostEqual(book.prudent.iloc[sale_row], 0.5 * 0.0 + 0.5 * -0.5, msg=name)    # gain retiré, perte gardée
         # Une alerte après la vente ne change rien : elle ne remonte pas le temps.
         late = pd.DataFrame([[False, False], [False, False], [True, True]], index=open_.index, columns=["A", "B"])
         open_, close = frame(cases["vente"][0]), frame(cases["vente"][1])
-        self.assertAlmostEqual(ns.night_account(open_, close, members, alert=late, slots=2).iloc[1], 0.0)
+        self.assertAlmostEqual(ns.night_account(open_, close, members, alert=late, slots=2).prudent.iloc[1], 0.0)
+
+    def test_a_late_alert_never_changes_the_amount_of_an_order(self):
+        # Sonde de la troisième relecture : A achetée puis vendue à 20 ; B achetée le soir même. Une alerte sur A ne
+        # doit changer ni le montant de B ni le compte qui décide.
+        dates = pd.bdate_range("2024-01-29", periods=3)
+        open_, close = frame([[10.0, 10.0], [20.0, 10.0], [20.0, 20.0]]), frame([[10.0, 10.0], [20.0, 10.0], [20.0, 20.0]])
+        members = pd.DataFrame([[True, False], [False, True], [False, False]], index=dates, columns=["A", "B"])
+        alert = pd.DataFrame([[False, False], [True, False], [False, False]], index=dates, columns=["A", "B"])
+        plain = ns.night_account(open_, close, members, slots=1)
+        flagged = ns.night_account(open_, close, members, alert=alert, slots=1)
+        pd.testing.assert_series_equal(plain.returns, flagged.returns)
+        self.assertAlmostEqual((1 + flagged.returns).prod(), 4.0)
+        self.assertAlmostEqual((1 + flagged.prudent).prod(), 3.0)            # le seul gain de A est retiré, B garde 2 unités
+
+    def test_a_sale_at_the_close_does_not_fund_that_evening(self):
+        # Sonde de la troisième relecture : A, sans ouverture, se vend à la clôture ; le budget de B est fixé avant.
+        dates = pd.bdate_range("2024-01-29", periods=3)
+        members = pd.DataFrame([[True, False], [False, True], [False, False]], index=dates, columns=["A", "B"])
+        results = []
+        for price in (20.0, 30.0):
+            open_ = frame([[10.0, 10.0], [NAN, 10.0], [price, 20.0]])
+            close = frame([[10.0, 10.0], [price, 10.0], [price, 20.0]])
+            results.append(ns.night_account(open_, close, members, slots=1).returns)
+        self.assertAlmostEqual(results[0].iloc[1], 1.0)                      # A vendue à 20 ce soir-là
+        self.assertAlmostEqual(results[0].iloc[2], 0.0)                      # B non financée : liquidités nulles avant la clôture
+        self.assertAlmostEqual(results[1].iloc[2], 0.0)
+
+    def test_an_exit_gain_is_capped_and_doubtful_nights_are_counted_on_real_lots(self):
+        dates = pd.bdate_range("2024-01-29", periods=4)
+        open_ = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0], [20.0, 10.0]])
+        close = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0], [20.0, 10.0]])
+        alert = pd.DataFrame([[True, False]] + [[False, False]] * 3, index=dates, columns=["A", "B"])
+        members = pd.DataFrame([[True, False], [False, True], [False, False], [False, False]], index=dates, columns=["A", "B"])
+        exits = pd.Series({"A": 0.5, "B": NAN})
+        after = pd.DataFrame(np.array(dates < dates[1])[:, None].repeat(2, axis=1), index=dates, columns=["A", "B"])
+        gone = ns.night_account(open_.where(after), close.where(after), members, exits, alert, slots=1)
+        self.assertAlmostEqual((1 + gone.returns).prod(), 1.5)                # sortie de cote à +50 %
+        self.assertAlmostEqual((1 + gone.prudent).prod(), 1.0)                # gain de sortie retiré aussi
+        # A détenue (sans prix) quand le panier passe à B, puis rouvre après un ajustement douteux.
+        doubtful = pd.DataFrame([[False, False]] * 3 + [[True, False]], index=dates, columns=["A", "B"])
+        book = ns.night_account(open_, close, members, doubtful=doubtful, slots=1)
+        self.assertEqual(book.doubtful_lots, 1)
+        self.assertAlmostEqual((1 + book.returns).prod(), 2.0)
+        self.assertAlmostEqual((1 + book.doubtful_lost).prod(), 0.0)
 
     def test_night_account_settles_a_delisted_security_at_its_exit_return(self):
         open_ = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0]])
         close = frame([[10.0, 10.0], [NAN, 10.0], [NAN, 10.0]])
         members = pd.DataFrame(True, index=open_.index, columns=["A", "B"])
         account = ns.night_account(open_, close, members, exit_return=pd.Series({"A": -1.0, "B": NAN}), slots=2,
-                                   buy_cost=0.001, sell_cost=0.001)
+                                   buy_cost=0.001, sell_cost=0.001).returns
         self.assertAlmostEqual(account.iloc[1], 0.5 * -1.0 + 0.5 * (0.999 / 1.001 - 1))      # A perdue, sans frais de vente
-        unknown = ns.night_account(open_, close, members, slots=2)
+        unknown = ns.night_account(open_, close, members, slots=2).returns
         self.assertAlmostEqual(unknown.iloc[1], 0.0)                                         # sortie inconnue : immobilisée
 
     def test_basket_account_drifts_then_rebalances_with_exact_fees(self):
@@ -471,13 +514,14 @@ class Chain(unittest.TestCase):
                 "nuit_seule_prudente": {"capital_final": 110.0}, "nuit_seule_si_ces_nuits_perdent_tout": 105.0,
                 "nuits_a_ajustement_douteux": 0}
         verdict = self.launcher.verdict
-        self.assertTrue(verdict(good, good, 30.0, book)["passe_en_validation"])
-        self.assertFalse(verdict(good, weak, 30.0, book)["existence"])                    # la mesure prudente doit suivre
-        self.assertFalse(verdict(flipped, good, 30.0, book)["existence"])
-        self.assertFalse(verdict(good, good, 3.9, book)["seuil_de_4_pb"])
-        self.assertFalse(verdict(good, good, 30.0, {**book, "nuit_seule_prudente": {"capital_final": 99.0}})["bat_le_panier_conserve"])
-        self.assertFalse(verdict(good, good, 30.0, {**book, "nuit_seule_si_ces_nuits_perdent_tout": 99.0})["passe_en_validation"])
-        self.assertFalse(verdict(good, good, 30.0, {**book, "nuits_a_ajustement_douteux": 6})["passe_en_validation"])
+        self.assertTrue(verdict(good, good, 30.0, 30.0, book)["passe_en_validation"])
+        self.assertFalse(verdict(good, weak, 30.0, 30.0, book)["existence"])                    # la mesure prudente doit suivre
+        self.assertFalse(verdict(flipped, good, 30.0, 30.0, book)["existence"])
+        self.assertFalse(verdict(good, good, 3.9, 30.0, book)["seuil_de_4_pb"])
+        self.assertFalse(verdict(good, good, 30.0, 3.9, book)["seuil_de_4_pb"])                 # seuil sous la mesure prudente aussi
+        self.assertFalse(verdict(good, good, 30.0, 30.0, {**book, "nuit_seule_prudente": {"capital_final": 99.0}})["bat_le_panier_conserve"])
+        self.assertFalse(verdict(good, good, 30.0, 30.0, {**book, "nuit_seule_si_ces_nuits_perdent_tout": 99.0})["passe_en_validation"])
+        self.assertFalse(verdict(good, good, 30.0, 30.0, {**book, "nuits_a_ajustement_douteux": 6})["passe_en_validation"])
 
     def test_the_whole_chain_runs_and_stays_consistent(self):
         import json

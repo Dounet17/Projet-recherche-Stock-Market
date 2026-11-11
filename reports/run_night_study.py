@@ -65,51 +65,50 @@ def halves(series):
 def portfolios(members, slots, panel, day, exits, risk_free, alternatives=None):
     """Compte de nuit, panier conservé et jambe de jour sur le même panier ; capital sur 2018-2024.
 
-    Deux mesures du compte de nuit : aux prix tels quels, puis prudente (gain annulé pour une position qui touche
-    une séance d'alerte). Les nuits qui mènent à un ajustement douteux sont comptées, et le capital est redonné en
-    supposant qu'elles perdent tout. Le coût d'équilibre contre le panier conservé compare la nuit, à un coût
-    variable, au panier facturé 1 pb.
+    Trois mesures du même journal d'ordres de nuit : prix tels quels, prudente, nuits douteuses perdues. Le coût
+    d'équilibre contre le panier conservé compare la nuit, à un coût variable, au panier facturé 1 pb.
     """
     columns = members.columns[members.any()]            # mêmes résultats, calcul plus court
     members, open_, close, day = (frame[columns] for frame in (members, panel.open, panel.close, day))
-    alert, undetermined = panel.alert[columns], panel.undetermined[columns]
+    alert, doubtful = panel.alert[columns], panel.undetermined[columns]
 
-    def night(buy, sell, exit_return=exits, opens=open_, flags=None):
-        return ns.night_account(opens, close, members, exit_return, flags, slots, buy, sell)
+    def night(buy, sell, exit_return=exits):
+        return ns.night_account(open_, close, members, exit_return, alert, doubtful, slots, buy, sell)
 
     def measure(returns):
         return ns.performance(returns, risk_free, START, END)
 
-    out = {"nuit_seule": {name: measure(night(buy, sell)) for name, (buy, sell) in COSTS.items()}}
+    books = {name: night(buy, sell) for name, (buy, sell) in COSTS.items()}
+    out = {"nuit_seule": {name: measure(book.returns) for name, book in books.items()}}
     buy, sell = COSTS["central"]
+    central = books["central"]
     held = ns.basket_account(close, members, exits, slots, buy)
     out["panier_conserve"] = measure(held)
     out["jour_seul_placebo"] = measure(ns.leg_returns(day, members, slots, buy, sell))
-    out["nuit_seule_prudente"] = measure(night(buy, sell, flags=alert))
-    doubtful = members.shift(1, fill_value=False) & undetermined
-    out["nuits_a_ajustement_douteux"] = int(doubtful.sum().sum())
-    out["nuit_seule_si_ces_nuits_perdent_tout"] = measure(night(buy, sell, opens=open_.mask(doubtful, 0.0)))["capital_final"]
+    out["nuit_seule_prudente"] = measure(central.prudent)
+    out["nuits_a_ajustement_douteux"] = central.doubtful_lots
+    out["nuit_seule_si_ces_nuits_perdent_tout"] = measure(central.doubtful_lost)["capital_final"]
 
     def wealth_at(cost):
-        return float((1 + night(cost, cost).loc[START:END]).prod())
+        return float((1 + night(cost, cost).returns.loc[START:END]).prod())
     out["cout_d_equilibre_pb"] = {
         "contre_panier_conserve": 1e4 * ns.break_even_cost(wealth_at, out["panier_conserve"]["capital_final"] / ns.CAPITAL),
         "contre_zero": 1e4 * ns.break_even_cost(wealth_at, 1.0)}
-    out["nuit_moins_panier_par_seance"] = ns.mean_test((night(buy, sell) - held).loc[START:END])
+    out["nuit_moins_panier_par_seance"] = ns.mean_test((central.returns - held).loc[START:END])
     for label, alternative in (alternatives or {}).items():
-        out[f"sorties_{label}"] = {"nuit_seule": measure(night(buy, sell, alternative))["capital_final"],
+        out[f"sorties_{label}"] = {"nuit_seule": measure(night(buy, sell, alternative).returns)["capital_final"],
                                    "panier_conserve": measure(ns.basket_account(close, members, alternative, slots, buy))["capital_final"]}
     return out
 
 
-def verdict(tests, prudent, top_gap_bps, book):
+def verdict(tests, prudent, top_gap_bps, prudent_top_gap_bps, book):
     """Règle de passage, exigée sous les deux mesures : prix tels quels et mesure prudente."""
     def exists(result):
         both = result["jusqu_a_2019"]["moyenne_pb"] > 0 and result["2020_2024"]["moyenne_pb"] > 0
         return bool(both and result["tout"]["t"] >= 2)
     basket = book["panier_conserve"]["capital_final"]
     existence = exists(tests) and exists(prudent)
-    threshold = bool(top_gap_bps >= THRESHOLD_BPS)
+    threshold = bool(min(top_gap_bps, prudent_top_gap_bps) >= THRESHOLD_BPS)
     beats = bool(min(book["nuit_seule"]["central"]["capital_final"], book["nuit_seule_prudente"]["capital_final"],
                      book["nuit_seule_si_ces_nuits_perdent_tout"]) > basket)
     enough = bool(book["nuits_a_ajustement_douteux"] <= MAX_UNDETERMINED)
@@ -120,14 +119,15 @@ def verdict(tests, prudent, top_gap_bps, book):
 def prepare(panel, articles, links, close_utc):
     """Rendements, scores et paniers : tout ce qui est connu avant de regarder un rendement de stratégie.
 
-    Aucune décision ne lit une alerte du nettoyage : seul l'ajustement douteux, connu à la clôture de sa séance,
-    masque un rendement dans les scores.
+    Aucune décision ne lit un diagnostic du nettoyage : les scores utilisent les prix tels quels. Les nuits à
+    ajustement douteux ne sortent que des mesures (`night` et `day` rendus ici servent au test d'existence).
     """
+    signal_night, _ = ns.night_day(panel.open, panel.close)
     night, day = ns.night_day(panel.open, panel.close, panel.undetermined)
     eligible = panel.eligible
-    volatility = ns.volatility_score(panel.close.mask(panel.undetermined))
+    volatility = ns.volatility_score(panel.close)
     news = ns.news_score(ns.news_counts(articles, links, close_utc, panel.close.index, panel.close.columns))
-    scores = {"H22a": ns.attention_score(volatility, news, eligible), "H22b": volatility, "H23": ns.past_night_score(night)}
+    scores = {"H22a": ns.attention_score(volatility, news, eligible), "H22b": volatility, "H23": ns.past_night_score(signal_night)}
     groups = {key: {"haut": ns.monthly_members(score, eligible, ns.quantile(1 - ns.QUINTILE, 1.0)),
                     "bas": ns.monthly_members(score, eligible, ns.quantile(0.0, ns.QUINTILE)),
                     "top10": ns.monthly_members(score, eligible, ns.top_n(ns.TOP_N))} for key, score in scores.items()}
@@ -187,8 +187,10 @@ def analyze(prep, risk_free):
         common_top = ns.monthly_members(prep["scores"][key], common_only, ns.quantile(1 - ns.QUINTILE, 1.0))
         common_bottom = ns.monthly_members(prep["scores"][key], common_only, ns.quantile(0.0, ns.QUINTILE))
         top_gap = ns.group_mean(gap, parts["haut"])
+        top_prudent = ns.group_mean(prudent_gap, parts["haut"])
         book = portfolios(parts["top10"], ns.TOP_N, panel, day, exits["base"], risk_free, alternatives)
-        bars = ns.night_account(panel.bar_open, panel.bar_close, parts["top10"], exits["base"], None, ns.TOP_N, *COSTS["central"])
+        bars = ns.night_account(panel.bar_open, panel.bar_close, parts["top10"], exits["base"], None, None, ns.TOP_N,
+                                *COSTS["central"]).returns
         tests = halves(ns.group_spread(gap, parts["haut"], parts["bas"]))
         prudent = halves(ns.group_spread(prudent_gap, parts["haut"], parts["bas"]))
         p_values[key] = tests["tout"]["p"]
@@ -205,7 +207,8 @@ def analyze(prep, risk_free):
             "nuit_moins_jour_du_quintile_haut": halves(top_gap),
             "portefeuille_top10": book,
             "nuit_seule_aux_prix_des_barres": ns.performance(bars, risk_free, START, END)["capital_final"],
-            "verdict": verdict(tests, prudent, ns.mean_test(top_gap)["moyenne_pb"], book)}
+            "nuit_moins_jour_du_quintile_haut_prudente": ns.mean_test(top_prudent),
+            "verdict": verdict(tests, prudent, ns.mean_test(top_gap)["moyenne_pb"], ns.mean_test(top_prudent)["moyenne_pb"], book)}
     for key, value in zip(p_values, holm(list(p_values.values()))):
         hypotheses[key]["ecart_haut_moins_bas"]["p_holm"] = float(value)
     universe = {"nuit_moins_jour": halves(ns.group_mean(gap, everyone)),
@@ -226,8 +229,9 @@ def single_names(panel, risk_free):
         out[symbol] = {"nuit_moins_jour": halves(gap), "nuit": halves(night[column]), "jour": halves(day[column]),
                        "part_au_prix_d_enchere": float(night_at_auction[column].loc[START:END].mean()), "portefeuille": book}
         if symbol == "TSLA":
-            prudent = halves(gap.mask(touching[column]))
-            out[symbol]["verdict"] = verdict(halves(gap), prudent, ns.mean_test(gap)["moyenne_pb"], book)
+            prudent_gap = gap.mask(touching[column])
+            out[symbol]["verdict"] = verdict(halves(gap), halves(prudent_gap), ns.mean_test(gap)["moyenne_pb"],
+                                             ns.mean_test(prudent_gap)["moyenne_pb"], book)
     return out
 
 

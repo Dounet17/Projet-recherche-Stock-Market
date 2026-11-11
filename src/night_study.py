@@ -8,6 +8,8 @@ donc que des données d'une séance terminée. Les matrices sont indexées par s
 en cours ajustés, manquants quand le prix n'est pas valide.
 """
 
+from dataclasses import dataclass
+
 import numpy as np
 import pandas as pd
 
@@ -173,50 +175,90 @@ def _last_valid_step(opens, closes):
     return np.where(steps.any(axis=0), len(steps) - 1 - steps[::-1].argmax(axis=0), -1)
 
 
-def night_account(open_, close, members, exit_return=None, alert=None, slots=None, buy_cost=0.0, sell_cost=0.0):
-    """Compte du portage de nuit, séance par séance, en argent : rendement quotidien du portefeuille.
+@dataclass(frozen=True)
+class NightBook:
+    """Résultat de `night_account` : rendements quotidiens des trois mesures d'un même journal d'ordres."""
 
-    **Ordres.** Chaque soir, un achat pour chaque titre du panier, sans condition tirée de la séance : il est exécuté
-    si la clôture a un prix. Chaque titre reçoit 1/`slots` du capital (ou des parts égales sans `slots`), dans la
-    limite des liquidités. Chaque position est vendue à l'ouverture suivante ; sans ouverture valide, à la clôture
-    du jour, puis au premier prix valide. **Tant qu'elle n'est pas vendue, son argent reste immobilisé** et ne
-    finance aucun achat ; elle est comptée à son prix d'achat. Un titre qui ne cote plus jamais est soldé à la séance
-    suivante à son rendement de sortie, sans frais de vente ; sans rendement de sortie connu, il reste immobilisé.
+    returns: pd.Series          # prix tels quels : le compte qui décide
+    prudent: pd.Series          # mêmes ordres, gain annulé pour un lot qui touche une séance d'alerte
+    doubtful_lost: pd.Series    # mêmes ordres, lot qui traverse un ajustement douteux supposé perdu
+    doubtful_lots: int          # lots effectivement détenus pendant une nuit à ajustement douteux
 
-    **Mesure.** Sans `alert`, les rendements sont ceux des prix. Avec `alert` (séances jugées suspectes après coup),
-    c'est la mesure prudente : une position qui touche une telle séance (jour d'achat, jour de vente ou séance
-    intermédiaire) voit son gain ramené à zéro ; une perte est gardée. Les ordres, eux, ne changent pas.
 
-    Le capital est relevé chaque jour après les ventes et avant les achats du soir. Aucun achat à la dernière séance.
+def night_account(open_, close, members, exit_return=None, alert=None, doubtful=None, slots=None,
+                  buy_cost=0.0, sell_cost=0.0):
+    """Compte du portage de nuit, séance par séance, en argent.
+
+    **Ordres, décidés avant 15 h 50 sans aucune information tardive.** Chaque soir, un achat pour chaque titre du
+    panier qui n'est pas déjà détenu ; il est exécuté si la clôture a un prix. Le budget se calcule avant la clôture :
+    liquidités après les ventes du matin et les sorties de cote, plus les positions encore détenues à leur prix
+    d'achat. Chaque titre reçoit 1/`slots` de ce capital (ou des parts égales sans `slots`), dans la limite des
+    liquidités. Chaque position est vendue à l'ouverture suivante ; sans ouverture valide, à la clôture (dont le
+    produit n'arrive qu'après les achats du soir), puis au premier prix valide. **Tant qu'elle n'est pas vendue, son
+    argent reste immobilisé.** Un titre qui ne cote plus jamais est soldé à la séance suivante à son rendement de
+    sortie, sans frais de vente ; sans rendement de sortie connu, il reste immobilisé.
+
+    **Mesures, appliquées au même journal d'ordres** (mêmes titres, mêmes montants) :
+    - prix tels quels : le compte lui-même ;
+    - prudente : pour un lot qui touche une séance d'`alert` (achat, vente ou entre les deux), le gain réalisé, sortie
+      de cote comprise, est retiré du capital ; une perte est gardée ;
+    - nuits douteuses perdues : un lot détenu à l'ouverture d'une séance `doubtful` est supposé perdre sa mise.
+
+    Le capital est relevé chaque jour après toutes les ventes et avant les achats du soir : les frais d'achat
+    tombent dans le rendement du lendemain. Aucun achat à la dernière séance.
     """
     columns = members.columns[members.any()]
     opens, closes = open_[columns].to_numpy(dtype=float), close[columns].to_numpy(dtype=float)
     wanted = members[columns].to_numpy()
-    flagged = np.zeros(opens.shape, dtype=bool) if alert is None else alert[columns].to_numpy()
+    zero = np.zeros(opens.shape, dtype=bool)
+    flagged = zero if alert is None else alert[columns].to_numpy()
+    doubt = zero if doubtful is None else doubtful[columns].to_numpy()
     exits = np.full(len(columns), np.nan) if exit_return is None else exit_return.reindex(columns).to_numpy(dtype=float)
     last_step = _last_valid_step(opens, closes)
     cash, basis = 1.0, np.zeros(len(columns))          # argent placé dans chaque position, à son prix d'achat
-    entry, touched = np.ones(len(columns)), np.zeros(len(columns), dtype=bool)
-    equity = np.ones(len(opens))
+    entry = np.ones(len(columns))
+    touched, crossed = np.zeros(len(columns), dtype=bool), np.zeros(len(columns), dtype=bool)
+    removed_prudent = removed_doubt = 0.0
+    lots = 0
+    equity, prudent, lost = (np.ones(len(opens)) for _ in range(3))
+
+    def sell(sold, gross, fee):
+        nonlocal cash, removed_prudent, removed_doubt
+        proceeds = basis * gross * (1 - fee)
+        cash += float(proceeds[sold].sum())
+        removed_prudent += float((basis * np.maximum(gross - 1.0, 0.0) * (1 - fee))[sold & touched].sum())
+        removed_doubt += float(proceeds[sold & crossed].sum())
+        basis[sold] = 0.0
+
     for t in range(len(opens)):
-        touched |= (basis > 0) & flagged[t]
-        for prices in (opens[t], closes[t]):
-            sold = (basis > 0) & np.isfinite(prices)
-            gross = np.where(sold, prices / entry, 1.0)
-            gross = np.where(touched, np.minimum(gross, 1.0), gross)
-            cash += float((basis * gross)[sold].sum()) * (1 - sell_cost)
-            basis[sold] = 0.0
+        held = basis > 0
+        new_cross = held & doubt[t] & ~crossed
+        lots += int(new_cross.sum())
+        crossed |= new_cross
+        touched |= held & flagged[t]
+        sold = held & np.isfinite(opens[t])
+        sell(sold, np.where(sold, opens[t] / entry, 1.0), sell_cost)
         gone = (basis > 0) & (last_step < 2 * t) & np.isfinite(exits)
-        cash += float((basis * (1 + exits))[gone].sum())
-        basis[gone] = 0.0
-        equity[t] = cash + basis.sum()
-        buyable = wanted[t] & np.isfinite(closes[t]) & (basis == 0)
-        if t < len(opens) - 1 and buyable.any():
-            target = equity[t] / (slots if slots else int(buyable.sum()))
+        sell(gone, np.where(gone, 1 + exits, 1.0), 0.0)
+        budget = cash + basis.sum()                      # connu avant la clôture
+        at_close = (basis > 0) & np.isfinite(closes[t])  # vendues à la clôture : produit après les achats
+        buyable = wanted[t] & np.isfinite(closes[t]) & (basis == 0) & (t < len(opens) - 1)   # pas de rachat d'un titre détenu
+        spend = 0.0
+        if buyable.any():
+            target = budget / (slots if slots else int(buyable.sum()))
             spend = min(target, cash / int(buyable.sum()))
+        sell(at_close, np.where(at_close, closes[t] / entry, 1.0), sell_cost)
+        equity[t] = cash + basis.sum()
+        prudent[t] = equity[t] - removed_prudent
+        lost[t] = equity[t] - removed_doubt
+        if spend > 0:
             cash -= spend * int(buyable.sum())
-            basis[buyable], entry[buyable], touched[buyable] = spend / (1 + buy_cost), closes[t][buyable], flagged[t][buyable]
-    return pd.Series(equity / np.r_[1.0, equity[:-1]] - 1, index=close.index)   # capital de départ : 1
+            basis[buyable], entry[buyable] = spend / (1 + buy_cost), closes[t][buyable]
+            touched[buyable], crossed[buyable] = flagged[t][buyable], False
+
+    def daily(values):
+        return pd.Series(values / np.r_[1.0, values[:-1]] - 1, index=close.index)   # capital de départ : 1
+    return NightBook(daily(equity), daily(prudent), daily(lost), lots)
 
 
 def basket_account(close, members, exit_return=None, slots=None, cost=0.0):

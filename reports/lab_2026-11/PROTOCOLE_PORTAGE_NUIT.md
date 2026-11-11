@@ -210,3 +210,17 @@ Sources : la seconde relecture (`night/AUDIT_CODE_CODEX_2.md`, réserve B2) et l
 
 L'étude est relancée avec `--correction causal` ; l'avant et l'après sont au rapport. La règle de passage est réappliquée à cette version : si H23 ne passe plus, la validation n'est pas consommée.
 
+## Second amendement du 11/11/2026 : journal d'ordres causal
+
+Source : la troisième relecture (`night/AUDIT_CODE_CODEX_3.md`), qui reproduit indépendamment l'écart de H23 (+5,6567 pb, t = 3,2196) et ses 1 070 lignes de paniers, mais montre que des informations tardives entrent encore dans des décisions. **Changement de règle**, décidé avant toute lecture de 2025-2026.
+
+1. **Scores sans aucun diagnostic du nettoyage (B1).** Le masque d'ajustement douteux, en partie non causal, ne touche plus les scores ni la volatilité : ils lisent les prix tels quels. Les nuits à ajustement douteux ne sortent plus que des mesures (test d'existence et compte).
+2. **Un seul journal d'ordres (B2).** Les ordres et leurs montants sont fixés par le compte aux prix tels quels. La mesure prudente et la mesure « nuits douteuses perdues » s'appliquent à ce même journal : elles retirent du capital, respectivement, le gain réalisé d'un lot qui touche une séance d'alerte et la totalité du produit d'un lot détenu pendant une nuit à ajustement douteux. Elles ne dimensionnent plus aucun achat.
+3. **Budget fixé avant 15 h 50 (I6).** Le budget du soir comprend les liquidités après les ventes du matin et les sorties de cote, plus les positions encore détenues à leur prix d'achat. Une position vendue à la clôture faute d'ouverture rapporte son produit après les achats du soir. Un titre encore détenu n'est pas racheté.
+4. **Sortie de cote en mesure prudente (I3).** Son gain est retiré comme celui d'une vente.
+5. **Nuits douteuses rattachées aux lots réellement détenus (I2)**, non plus aux paniers demandés.
+6. **Seuil de 4 pb exigé sous les deux mesures (I1).**
+7. **Précisions sans changement de calcul.** La médiane du montant échangé « sur 20 séances » demande au moins 10 séances (I4 ; la lecture stricte de 20 donnerait +5,56 pb, t = 3,14, selon l'audit). Le filtre `too_short`, le type de titre et les sorties de cote restent des métadonnées lues sur toute la période (I5) : limite publiée, à traiter dans le complément de validation.
+
+L'étude est relancée avec `--correction causal2`. La règle de passage est réappliquée à cette version ; l'ancienne ne peut pas sauver une hypothèse que la nouvelle écarte.
+
