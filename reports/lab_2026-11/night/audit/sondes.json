@@ -1,0 +1,18 @@
+{
+  "delayed_return_dated_t1": 1.0,
+  "buy_and_hold_missing_sale_returns": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "gain_across_suspect_night": 1.0,
+  "mean_test_three_observations": {
+    "n": 3,
+    "moyenne_pb": 200.0,
+    "t": 7.348469228349536,
+    "p": 0.018019493938034276
+  },
+  "mean_test_three_error": null,
+  "drawdown_first_loss": 0.0
+}

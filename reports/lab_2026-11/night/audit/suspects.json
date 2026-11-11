@@ -1,0 +1,386 @@
+{
+  "forward_only_flags": 572,
+  "forward_only_common_adr_flags": 75,
+  "month_end_forward_flags": [
+    {
+      "security_id": "ACABW#0",
+      "date": "2023-01-31",
+      "next_date": "2023-02-01",
+      "ret_adj": "-0.5910780669144982",
+      "next_ret": "1.727272727272727",
+      "close": "0.033",
+      "volume": "6928",
+      "type": "unknown"
+    },
+    {
+      "security_id": "ADRT#0",
+      "date": "2024-05-31",
+      "next_date": "2024-06-03",
+      "ret_adj": "2.3333333333333335",
+      "next_ret": "-0.5135555555555555",
+      "close": "45.0",
+      "volume": "329365",
+      "type": "unknown"
+    },
+    {
+      "security_id": "ANZUW#0",
+      "date": "2022-10-31",
+      "next_date": "2022-11-01",
+      "ret_adj": "-0.5474452554744527",
+      "next_ret": "1.6064516129032258",
+      "close": "0.031",
+      "volume": "48268",
+      "type": "unknown"
+    },
+    {
+      "security_id": "ATIP.WS#0",
+      "date": "2022-12-30",
+      "next_date": "2023-01-03",
+      "ret_adj": "-0.6223776223776223",
+      "next_ret": "2.555555555555555",
+      "close": "0.0054",
+      "volume": "154694",
+      "type": "derivative"
+    },
+    {
+      "security_id": "BRMK.WS#0",
+      "date": "2022-12-30",
+      "next_date": "2023-01-03",
+      "ret_adj": "-0.8285714285714286",
+      "next_ret": "18.333333333333332",
+      "close": "0.0012",
+      "volume": "1116759",
+      "type": "derivative"
+    },
+    {
+      "security_id": "CMAXW#0",
+      "date": "2024-05-31",
+      "next_date": "2024-06-03",
+      "ret_adj": "-0.5698924731182795",
+      "next_ret": "1.35",
+      "close": "0.004",
+      "volume": "10300",
+      "type": "unknown"
+    },
+    {
+      "security_id": "DTOCW#0",
+      "date": "2022-06-30",
+      "next_date": "2022-07-01",
+      "ret_adj": "1.6689320388349516",
+      "next_ret": "-0.7333575845762095",
+      "close": "0.2749",
+      "volume": "2800",
+      "type": "unknown"
+    },
+    {
+      "security_id": "FIACW#0",
+      "date": "2023-11-30",
+      "next_date": "2023-12-01",
+      "ret_adj": "-0.5588235294117647",
+      "next_ret": "1.3333333333333335",
+      "close": "0.015",
+      "volume": "106971",
+      "type": "unknown"
+    },
+    {
+      "security_id": "GSDWW#0",
+      "date": "2022-11-30",
+      "next_date": "2022-12-01",
+      "ret_adj": "-0.7777777777777778",
+      "next_ret": "5.05",
+      "close": "0.01",
+      "volume": "30686",
+      "type": "unknown"
+    },
+    {
+      "security_id": "GSMGW#0",
+      "date": "2023-02-28",
+      "next_date": "2023-03-01",
+      "ret_adj": "-0.6363636363636364",
+      "next_ret": "1.0999999999999996",
+      "close": "0.004",
+      "volume": "247327",
+      "type": "unknown"
+    },
+    {
+      "security_id": "HOFVW#0",
+      "date": "2023-11-30",
+      "next_date": "2023-12-01",
+      "ret_adj": "1.4024390243902434",
+      "next_ret": "-0.5939086294416243",
+      "close": "0.0197",
+      "volume": "31059",
+      "type": "unknown"
+    },
+    {
+      "security_id": "IMACW#0",
+      "date": "2022-10-31",
+      "next_date": "2022-11-01",
+      "ret_adj": "1.3277870216306153",
+      "next_ret": "-0.5711222301644032",
+      "close": "0.1399",
+      "volume": "255",
+      "type": "unknown"
+    },
+    {
+      "security_id": "IMACW#0",
+      "date": "2023-07-31",
+      "next_date": "2023-08-01",
+      "ret_adj": "-0.75",
+      "next_ret": "3.0",
+      "close": "0.0025",
+      "volume": "7105",
+      "type": "unknown"
+    },
+    {
+      "security_id": "LCFYW#0",
+      "date": "2023-05-31",
+      "next_date": "2023-06-01",
+      "ret_adj": "-0.859504132231405",
+      "next_ret": "2.9396078431372548",
+      "close": "1.02",
+      "volume": "315",
+      "type": "derivative"
+    },
+    {
+      "security_id": "MPRAW#0",
+      "date": "2022-09-30",
+      "next_date": "2022-10-03",
+      "ret_adj": "-0.8936363636363637",
+      "next_ret": "1.1282051282051282",
+      "close": "0.0117",
+      "volume": "6426",
+      "type": "unknown"
+    },
+    {
+      "security_id": "NSPR.WSB#0",
+      "date": "2018-11-30",
+      "next_date": "2018-12-03",
+      "ret_adj": "1.1999999999999997",
+      "next_ret": "-0.5454545454545454",
+      "close": "0.0033",
+      "volume": "80400",
+      "type": "derivative"
+    },
+    {
+      "security_id": "NSPR.WSB#0",
+      "date": "2019-12-31",
+      "next_date": "2020-01-02",
+      "ret_adj": "-0.5733333333333333",
+      "next_ret": "1.5625",
+      "close": "0.0032",
+      "volume": "2300",
+      "type": "derivative"
+    },
+    {
+      "security_id": "NVNOW#0",
+      "date": "2023-02-28",
+      "next_date": "2023-03-01",
+      "ret_adj": "-0.539568345323741",
+      "next_ret": "1.4078125",
+      "close": "0.032",
+      "volume": "200",
+      "type": "unknown"
+    },
+    {
+      "security_id": "ONYXW#0",
+      "date": "2024-10-31",
+      "next_date": "2024-11-01",
+      "ret_adj": "1.5",
+      "next_ret": "-0.6",
+      "close": "0.0025",
+      "volume": "3789",
+      "type": "unknown"
+    },
+    {
+      "security_id": "OPFI.WS#0",
+      "date": "2022-10-31",
+      "next_date": "2022-11-01",
+      "ret_adj": "1.468778280542986",
+      "next_ret": "-0.5234604105571847",
+      "close": "0.2728",
+      "volume": "21507",
+      "type": "derivative"
+    },
+    {
+      "security_id": "OXBRW#0",
+      "date": "2018-12-31",
+      "next_date": "2019-01-02",
+      "ret_adj": "-0.7457627118644068",
+      "next_ret": "4.999999999999999",
+      "close": "0.0015",
+      "volume": "11999",
+      "type": "derivative"
+    },
+    {
+      "security_id": "PLM.RT#1",
+      "date": "2023-03-31",
+      "next_date": "2023-04-03",
+      "ret_adj": "-0.5846153846153845",
+      "next_ret": "1.407407407407407",
+      "close": "0.0027",
+      "volume": "540489",
+      "type": "derivative"
+    },
+    {
+      "security_id": "RCLFW#0",
+      "date": "2022-10-31",
+      "next_date": "2022-11-01",
+      "ret_adj": "-0.5075376884422111",
+      "next_ret": "1.0408163265306123",
+      "close": "0.0098",
+      "volume": "200",
+      "type": "unknown"
+    },
+    {
+      "security_id": "ROCGW#0",
+      "date": "2022-09-30",
+      "next_date": "2022-10-03",
+      "ret_adj": "1.5558408215661106",
+      "next_ret": "-0.6253139126067303",
+      "close": "0.1991",
+      "volume": "466",
+      "type": "unknown"
+    },
+    {
+      "security_id": "ROCGW#0",
+      "date": "2022-10-31",
+      "next_date": "2022-11-01",
+      "ret_adj": "1.1392857142857142",
+      "next_ret": "-0.5342237061769616",
+      "close": "0.0599",
+      "volume": "980",
+      "type": "unknown"
+    },
+    {
+      "security_id": "RVSNW#0",
+      "date": "2023-03-31",
+      "next_date": "2023-04-03",
+      "ret_adj": "-0.6167425000471991",
+      "next_ret": "1.4367816091954024",
+      "close": "0.0609",
+      "volume": "2412",
+      "type": "derivative"
+    },
+    {
+      "security_id": "SHPWW#0",
+      "date": "2023-11-30",
+      "next_date": "2023-12-01",
+      "ret_adj": "1.2647058823529416",
+      "next_ret": "-0.5584415584415585",
+      "close": "0.0077",
+      "volume": "188047",
+      "type": "unknown"
+    },
+    {
+      "security_id": "SLNOW#0",
+      "date": "2017-10-31",
+      "next_date": "2017-11-01",
+      "ret_adj": "2.3333333333333335",
+      "next_ret": "-0.6",
+      "close": "0.3",
+      "volume": "6234",
+      "type": "unknown"
+    },
+    {
+      "security_id": "SRZNW#0",
+      "date": "2024-05-31",
+      "next_date": "2024-06-03",
+      "ret_adj": "-0.5827586206896552",
+      "next_ret": "1.231404958677686",
+      "close": "0.0121",
+      "volume": "10386",
+      "type": "unknown"
+    },
+    {
+      "security_id": "SWSSW#0",
+      "date": "2023-07-31",
+      "next_date": "2023-08-01",
+      "ret_adj": "1.0408163265306123",
+      "next_ret": "-0.5733333333333333",
+      "close": "0.03",
+      "volume": "7358",
+      "type": "unknown"
+    },
+    {
+      "security_id": "TOTAW#0",
+      "date": "2019-09-30",
+      "next_date": "2019-10-01",
+      "ret_adj": "1.125",
+      "next_ret": "-0.5588235294117647",
+      "close": "0.17",
+      "volume": "100",
+      "type": "unknown"
+    },
+    {
+      "security_id": "VRAX#0",
+      "date": "2022-07-29",
+      "next_date": "2022-08-01",
+      "ret_adj": "-0.7403846153846154",
+      "next_ret": "1.1944444444444446",
+      "close": "5.4",
+      "volume": "9969783",
+      "type": "adr"
+    },
+    {
+      "security_id": "VSACW#0",
+      "date": "2023-11-30",
+      "next_date": "2023-12-01",
+      "ret_adj": "-0.7159090909090909",
+      "next_ret": "6.64",
+      "close": "0.0025",
+      "volume": "611",
+      "type": "unknown"
+    },
+    {
+      "security_id": "VTIQW#1",
+      "date": "2022-11-30",
+      "next_date": "2022-12-01",
+      "ret_adj": "-0.5849056603773585",
+      "next_ret": "1.3818181818181818",
+      "close": "0.0022",
+      "volume": "34955",
+      "type": "unknown"
+    },
+    {
+      "security_id": "VVUS#0",
+      "date": "2020-03-31",
+      "next_date": "2020-04-01",
+      "ret_adj": "2.770028275212064",
+      "next_ret": "-0.5916666666666667",
+      "close": "3.6",
+      "volume": "55510788",
+      "type": "common"
+    },
+    {
+      "security_id": "WEJOW#0",
+      "date": "2023-05-31",
+      "next_date": "2023-06-01",
+      "ret_adj": "-0.624113475177305",
+      "next_ret": "2.5849056603773586",
+      "close": "0.0053",
+      "volume": "786342",
+      "type": "unknown"
+    },
+    {
+      "security_id": "XFINW#0",
+      "date": "2024-09-30",
+      "next_date": "2024-10-01",
+      "ret_adj": "1.1314285714285712",
+      "next_ret": "-0.5308310991957104",
+      "close": "0.1492",
+      "volume": "27299",
+      "type": "unknown"
+    },
+    {
+      "security_id": "ZBZX#2",
+      "date": "2017-11-30",
+      "next_date": "2017-12-01",
+      "ret_adj": "1.0",
+      "next_ret": "-0.5",
+      "close": "0.02",
+      "volume": "246200",
+      "type": "unknown"
+    }
+  ]
+}
