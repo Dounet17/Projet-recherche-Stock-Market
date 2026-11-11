@@ -70,7 +70,7 @@ def portfolios(members, slots, panel, day, exits, risk_free, alternatives=None):
     """
     columns = members.columns[members.any()]            # mêmes résultats, calcul plus court
     members, open_, close, day = (frame[columns] for frame in (members, panel.open, panel.close, day))
-    alert, doubtful = panel.alert[columns], panel.undetermined[columns]
+    alert, doubtful = (panel.alert | panel.factor_jump)[columns], panel.undetermined[columns]
 
     def night(buy, sell, exit_return=exits):
         return ns.night_account(open_, close, members, exit_return, alert, doubtful, slots, buy, sell)
@@ -121,13 +121,14 @@ def verdict(tests, prudent, top_gap_bps, prudent_top_gap_bps, book):
 def prepare(panel, articles, links, close_utc):
     """Rendements, scores et paniers : tout ce qui est connu avant de regarder un rendement de stratégie.
 
-    Aucune décision ne lit un diagnostic du nettoyage : les scores utilisent les prix tels quels. Les nuits à
-    ajustement douteux ne sortent que des mesures (`night` et `day` rendus ici servent au test d'existence).
+    Aucune décision ne lit un diagnostic du nettoyage. Les scores écartent seulement les nuits d'opération sur titres,
+    connues à leur date d'effet. Les nuits à ajustement douteux ne sortent que des mesures (`night` et `day` rendus
+    ici servent au test d'existence).
     """
-    signal_night, _ = ns.night_day(panel.open, panel.close)
+    signal_night, _ = ns.night_day(panel.open, panel.close, panel.factor_jump)
     night, day = ns.night_day(panel.open, panel.close, panel.undetermined)
     eligible = panel.eligible
-    volatility = ns.volatility_score(panel.close)
+    volatility = ns.volatility_score(panel.close, panel.factor_jump)
     news = ns.news_score(ns.news_counts(articles, links, close_utc, panel.close.index, panel.close.columns))
     scores = {"H22a": ns.attention_score(volatility, news, eligible), "H22b": volatility, "H23": ns.past_night_score(signal_night)}
     groups = {key: {"haut": ns.monthly_members(score, eligible, ns.quantile(1 - ns.QUINTILE, 1.0)),
@@ -147,7 +148,8 @@ def describe(prep):
     funnel = {"seances": int(len(dates)), "premiere": str(dates.min().date()), "derniere": str(dates.max().date()),
               "admissibles_par_mois": prep["everyone"][month_starts].sum(axis=1).describe()[["min", "50%", "max"]].to_dict(),
               "seances_d_alerte_admissibles": int((panel.alert & eligible).sum().sum()),
-              "seances_a_ajustement_douteux_admissibles": int((panel.undetermined & eligible).sum().sum()), "paniers": {}}
+              "seances_a_ajustement_douteux_admissibles": int((panel.undetermined & eligible).sum().sum()),
+              "nuits_d_operation_admissibles": int((panel.factor_jump & eligible.shift(1, fill_value=False)).sum().sum()), "paniers": {}}
     listing = []
     for key, parts in prep["groups"].items():
         first = parts["top10"].any(axis=1).idxmax()
@@ -176,7 +178,7 @@ def analyze(prep, risk_free):
     eligible, everyone, exits = prep["eligible"], prep["everyone"], panel.exits
     alternatives = {"optimistes": exits["optimistic"], "pessimistes": exits["pessimistic"]}
     gap = night - day
-    touching = panel.alert | panel.alert.shift(1, fill_value=False)      # la nuit part de la clôture de la veille
+    touching = panel.alert | panel.alert.shift(1, fill_value=False) | panel.factor_jump   # la nuit part de la veille
     prudent_gap = gap.mask(touching)
     bar_night, bar_day = ns.night_day(panel.bar_open, panel.bar_close, panel.undetermined)
     # Sensibilité du test : la nuit va jusqu'à la vente réelle (ou la sortie de cote) quand l'ouverture manque.
@@ -222,7 +224,7 @@ def single_names(panel, risk_free):
     """Chaque titre de référence seul : TSLA (H21) et les trois indices cotés."""
     night_at_auction = panel.auction_close.shift(1, fill_value=False) & panel.auction_open
     night, day = ns.night_day(panel.open, panel.close, panel.undetermined)
-    touching = panel.alert | panel.alert.shift(1, fill_value=False)
+    touching = panel.alert | panel.alert.shift(1, fill_value=False) | panel.factor_jump
     out = {}
     for column, symbol in panel.securities.symbol.items():
         alone = pd.DataFrame(True, index=panel.close.index, columns=[column])

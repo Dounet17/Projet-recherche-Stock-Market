@@ -224,3 +224,17 @@ Source : la troisième relecture (`night/AUDIT_CODE_CODEX_3.md`), qui reproduit 
 
 L'étude est relancée avec `--correction causal2`. La règle de passage est réappliquée à cette version ; l'ancienne ne peut pas sauver une hypothèse que la nouvelle écarte.
 
+## Troisième amendement du 11/11/2026 : opérations sur titres et dividendes exceptionnels
+
+Source : la quatrième relecture (`night/AUDIT_CODE_CODEX_4.md`) : B4 et B5 corrigés (montants fixés sur les ordres envoyés, mesures prudentes en niveaux de capital, une valeur non finie fait échouer le verdict), et cas KDP (I7). **Changement de règle**, décidé avant toute lecture de 2025-2026. Le débat prévu avec Astra n'a pas pu avoir lieu (quota Codex épuisé) : la règle ci-dessous est celle de Claude, à soumettre à la prochaine relecture.
+
+**Le problème.** Le facteur d'ajustement du fournisseur donne, la nuit d'un dividende D, P1 / (P0 − D) − 1 au lieu du rendement de l'actionnaire (P1 + D) / P0 − 1. L'écart est négligeable pour un dividende courant, énorme pour un dividende exceptionnel : KDP en juillet 2018 affiche +2,96 % au lieu de +0,48 %, ce qui le fait entrer dans le panier H23 d'août 2018. Le fichier des opérations Alpaca ne contient **aucun dividende en numéraire** (fractionnements, fusions, scissions seulement) : on ne peut donc pas recalculer le rendement économique ni distinguer un dividende d'un fractionnement non documenté.
+
+**Règle.** Une **nuit d'opération** est une nuit où le facteur d'ajustement (`adj_close / close`) varie de plus de 2 % par rapport à la séance échangée précédente. Le rapport entre deux facteurs voisins ne dépend pas des opérations ultérieures, et la date d'effet d'une opération est annoncée d'avance : l'information est disponible à la formation du panier.
+
+1. **Scores** : les nuits d'opération sortent du score H23 et de la volatilité de H22, comme une observation manquante.
+2. **Mesure principale** : inchangée, convention du fournisseur.
+3. **Mesure prudente** : une nuit d'opération compte comme une alerte (gain retiré pour un lot détenu, observation retirée du test prudent). La règle de passage, exigée sous les deux mesures, couvre donc le biais.
+
+Sur 2016-2024, 468 nuits admissibles dépassent 2 % de variation du facteur, dont 108 plus de 25 % (surtout des fractionnements). L'étude est relancée avec `--correction causal3`.
+

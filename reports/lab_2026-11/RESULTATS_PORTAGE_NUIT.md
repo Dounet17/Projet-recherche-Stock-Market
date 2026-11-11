@@ -1,10 +1,10 @@
 # Portage de nuit : résultats de conception (H21, H22, H23)
 
-Lancement unique du 10/11/2026, code du commit `c97563d`, protocole figé `PROTOCOLE_PORTAGE_NUIT.md`. Empreintes des données conformes. **Le code n'a pas été relu par Codex avant le lancement** (écart à la règle 4 du registre, décidé par DavidTom). Il l'a été après : `night/AUDIT_CODE_CODEX.md` reproduit les trois capitaux clés par un calcul indépendant et demande des corrections, faites le 11/11/2026. **Les chiffres de référence sont ceux de la version « journal d'ordres causal »** (dernière section) ; les tableaux du corps du rapport sont ceux du lancement d'origine, qui en diffèrent d'au plus 1,1 %. Résultats bruts : `night/summary.json` (origine) et `night/summary_audit_codex.json` (corrigé).
+Lancement unique du 10/11/2026, code du commit `c97563d`, protocole figé `PROTOCOLE_PORTAGE_NUIT.md`. Empreintes des données conformes. **Le code n'a pas été relu par Codex avant le lancement** (écart à la règle 4 du registre, décidé par DavidTom). Il l'a été après : `night/AUDIT_CODE_CODEX.md` reproduit les trois capitaux clés par un calcul indépendant et demande des corrections, faites le 11/11/2026. **Les chiffres de référence sont ceux de la version « opérations sur titres »** (dernière section) ; les tableaux du corps du rapport sont ceux du lancement d'origine, qui en diffèrent d'au plus 1,1 %. Résultats bruts : `night/summary.json` (origine) et `night/summary_audit_codex.json` (corrigé).
 
 ```bash
-venv/bin/python tests/test_night_study.py                               # 39 tests
-venv/bin/python reports/run_night_study.py --correction NOM            # nouvelle relance ; causal et audit_codex sont déjà pris
+venv/bin/python tests/test_night_study.py                               # 45 tests
+venv/bin/python reports/run_night_study.py --correction NOM            # nouvelle relance ; audit_codex, causal, causal2 et causal3 sont déjà pris
 ```
 
 **Ces résultats portent sur 2016-2024, période de conception : ils ne prouvent rien.** Les hypothèses sont nées de résultats déjà vus.
@@ -162,4 +162,25 @@ Après la troisième relecture (`night/AUDIT_CODE_CODEX_3.md`) : scores sans auc
 | TSLA, SPY, QQQ, DIA, univers admissible | | inchangés |
 
 **Verdicts inchangés** : H21, H22a, H22b en échec ; H23 passe sous les deux mesures. Retirer le masque des scores change les paniers de H23 (voir le fichier des paniers) ; aucun lot de ses paniers ne traverse une nuit à ajustement douteux.
+
+## Opérations sur titres (troisième amendement du 11/11/2026) : avant et après
+
+Après la quatrième relecture (`night/AUDIT_CODE_CODEX_4.md`) : montants fixés sur les ordres envoyés, mesures prudentes en niveaux de capital, et **nuits d'opération sur titres** (facteur d'ajustement qui varie de plus de 2 %, 467 nuits admissibles sur 2016-2024) retirées des scores et traitées comme des alertes en mesure prudente. Résultats : `night/summary_causal3.json`, paniers `night/baskets_top10_causal3.csv`.
+
+| 10 000 USD, 2018-2024, 1 pb par côté | Journal causal | Opérations sur titres |
+|---|---:|---:|
+| H23, écart haut moins bas (pb, t) | +5,68 (3,23) | **+5,68 (3,24)** |
+| H23, même écart, mesure prudente | +5,72 (3,26) | +5,73 (3,26) |
+| H23, p de Holm | 0,0038 | 0,0037 |
+| H23, nuit seule | 26 238 | **26 341** |
+| H23, nuit seule, mesure prudente | 26 238 | 26 021 |
+| H23, panier conservé | 21 568 | **22 880** |
+| H23, nuit seule à 2 pb / 5 pb | 18 488 / 6 468 | 18 560 / 6 493 |
+| H23, coût d'équilibre contre le panier à 1 pb | 1,56 pb | **1,40 pb** |
+| H23, sorties pessimistes, nuit / panier | 23 229 / 19 250 | 23 320 / 20 420 |
+| H22a, nuit seule / panier conservé | 17 404 / 9 209 | 17 046 / 8 633 |
+| H22b, nuit seule / panier conservé | 7 518 / 2 696 | 7 293 / 2 679 |
+| TSLA, nuit seule / prudente / conservée | 77 328 / 77 328 / 194 528 | 77 328 / 75 512 / 194 528 |
+
+**Verdicts inchangés** : H21, H22a, H22b en échec ; H23 passe sous les deux mesures. 26 lignes de paniers changent, dont 7 pour H23 : sortent KDP (août 2018), ZIM (avril 2022), FANG (juin 2022), PBR (mai 2023), titres à gros dividendes exceptionnels. **La marge de H23 sur son panier conservé se réduit** : 3 461 USD au lieu de 4 670, coût d'équilibre 1,40 pb par côté. SPY conservé : 24 486.
 

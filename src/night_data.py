@@ -9,6 +9,11 @@ qui les suivent : cette neutralisation mêle la décision et la mesure. Ici troi
   être une transaction isolée, est écartée hors de [1/3, 3] fois la clôture brute.
 - **Alerte** (`alert`) : séance `suspect_print` du nettoyage. Certaines alertes dépendent du lendemain : elles ne
   servent donc **jamais** à une décision, seulement à une seconde mesure prudente du résultat.
+- **Opération sur titres** (`factor_jump`) : la nuit change le facteur d'ajustement de plus de 2 %. Pour un
+  dividende D, le facteur du fournisseur donne P1 / (P0 - D) au lieu du rendement de l'actionnaire (P1 + D) / P0,
+  très différent pour un dividende exceptionnel (KDP, juillet 2018). Le fichier des opérations ne contient aucun
+  dividende en numéraire : on ne peut pas les distinguer d'un fractionnement. Ces nuits sortent donc des scores,
+  et la mesure prudente les traite comme des alertes. Connu à la date d'effet, annoncée d'avance.
 - **Ajustement douteux** (`undetermined`) : alerte dont le rendement brut et le rendement ajusté diffèrent de plus
   de 0,5 sans opération connue. Il dépend lui aussi d'informations tardives (opérations jusqu'à 7 jours après, ou
   lendemain) : il ne sert qu'aux mesures, jamais aux scores ni aux ordres.
@@ -21,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 MISMATCH = 0.5                    # écart entre rendement brut et ajusté qui rend l'ajustement douteux
+FACTOR_JUMP = 0.02                # variation du facteur d'ajustement d'une séance à l'autre qui signale une opération
 OPEN_GUARD = (1 / 3, 3.0)         # une ouverture de barre hors de cet intervalle autour de la clôture n'est pas un prix
 LIQUIDITY_WINDOW, LIQUIDITY_MIN = 20, 10
 
@@ -40,6 +46,7 @@ class NightPanel:
     traded: pd.DataFrame
     alert: pd.DataFrame
     undetermined: pd.DataFrame
+    factor_jump: pd.DataFrame       # la nuit qui mène à cette séance change le facteur de plus de 2 % (opération)
     eligible: pd.DataFrame
     exits: pd.DataFrame             # rendements de sortie des titres disparus : base, optimistic, pessimistic
     securities: pd.DataFrame
@@ -94,6 +101,10 @@ def load_panel(prices_path, securities_path, auctions_path, types=("common", "ad
     previous = frame(raw_close).ffill().shift(1).to_numpy()          # dernière clôture brute échangée avant la séance
     raw_return = raw_close / previous - 1
     undetermined = alert & (np.abs(raw_return - adjusted_return) > MISMATCH)
+    # Une opération sur titres (dividende, fractionnement, scission) change le facteur à sa date d'effet, annoncée
+    # d'avance. Le rapport entre deux facteurs voisins ne dépend pas des opérations ultérieures.
+    last_factor = frame(factor).ffill().shift(1).to_numpy()
+    factor_jump = traded & (np.abs(factor / last_factor - 1) > FACTOR_JUMP)
 
     ratio = raw_open / raw_close
     bar_open = np.where(traded & (ratio >= OPEN_GUARD[0]) & (ratio <= OPEN_GUARD[1]), raw_open * factor, np.nan)
@@ -120,5 +131,5 @@ def load_panel(prices_path, securities_path, auctions_path, types=("common", "ad
     return NightPanel(open=frame(execution["open"]), close=frame(execution["close"]), bar_open=frame(bar_open),
                       bar_close=frame(bar_close), raw_close=frame(raw_close), auction_open=frame(known["open"]),
                       auction_close=frame(known["close"]), auction_usd=usd.reindex(index=dates, columns=columns),
-                      traded=frame(traded), alert=frame(alert), undetermined=frame(undetermined),
+                      traded=frame(traded), alert=frame(alert), undetermined=frame(undetermined), factor_jump=frame(factor_jump),
                       eligible=frame(eligible), exits=exits, securities=retained)

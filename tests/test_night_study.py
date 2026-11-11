@@ -455,6 +455,26 @@ class Data(unittest.TestCase):
         self.assertTrue(panel.eligible.iloc[15:].all().all())
         self.assertFalse(panel.eligible.iloc[:9].any().any())        # dix séances de liquidité au moins
 
+    def test_a_special_dividend_is_flagged_and_left_out_of_the_score(self):
+        # Cas KDP : clôture 123,66, dividende de 103,75, ouverture suivante 20,50. Le facteur saute de ×6,21.
+        close = pd.DataFrame({"A#0": 123.66}, index=self.dates)
+        close.iloc[20:, 0] = 20.50
+        factor = pd.DataFrame(1.0, index=self.dates, columns=close.columns)
+        factor.iloc[:20, 0] = (123.66 - 103.75) / 123.66
+        panel = self.nd.load_panel(*write_market(self.folder.name, close, close.copy(), factor=factor),
+                                   min_price=5.0, min_dollar_volume=1e6)
+        self.assertEqual(int(panel.factor_jump.sum().sum()), 1)
+        self.assertTrue(panel.factor_jump.iloc[20, 0])
+        plain, _ = ns.night_day(panel.open, panel.close)
+        self.assertAlmostEqual(plain.iloc[20, 0], 20.50 / (123.66 - 103.75) - 1, places=6)     # convention du fournisseur
+        score_night, _ = ns.night_day(panel.open, panel.close, panel.factor_jump)
+        self.assertTrue(np.isnan(score_night.iloc[20, 0]))                                     # hors du score
+        long = pd.DataFrame({"A": [100.0] * 30 + [10.0] * 40}, index=pd.bdate_range("2024-01-02", periods=70))
+        jump = pd.DataFrame(False, index=long.index, columns=["A"])
+        jump.iloc[30] = True
+        self.assertGreater(ns.volatility_score(long).iloc[-1, 0], 0.1)                          # la chute compte
+        self.assertEqual(ns.volatility_score(long, jump).iloc[-1, 0], 0.0)                      # écartée du score
+
     def test_a_doubtful_adjustment_is_flagged_on_its_own_session(self):
         close = pd.DataFrame({"A#0": 100.0}, index=self.dates)
         factor = pd.DataFrame(1.0, index=self.dates, columns=close.columns)

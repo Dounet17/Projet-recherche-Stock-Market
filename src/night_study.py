@@ -73,9 +73,12 @@ def close_to_close(close, exit_return=None):
 
 # --- Scores, connus à la clôture de la séance ---------------------------------------------------------------------
 
-def volatility_score(close):
-    """Écart-type des rendements de clôture à clôture sur 60 séances."""
-    return (close / close.shift(1) - 1).rolling(VOLATILITY_WINDOW, min_periods=VOLATILITY_MIN).std()
+def volatility_score(close, exclude=None):
+    """Écart-type des rendements de clôture à clôture sur 60 séances ; `exclude` retire certaines séances du calcul."""
+    returns = close / close.shift(1) - 1
+    if exclude is not None:
+        returns = returns.mask(exclude)
+    return returns.rolling(VOLATILITY_WINDOW, min_periods=VOLATILITY_MIN).std()
 
 
 def past_night_score(night):
