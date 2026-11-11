@@ -1,0 +1,34 @@
+{
+  "recalculated": {
+    "night": 25986.960778819182,
+    "basket": 21430.32245112722
+  },
+  "full_precision_published": {
+    "night": 25986.960778819444,
+    "basket": 21430.322451127136
+  },
+  "official_tests": "35 tests OK",
+  "dry_run": "seven hashes OK; baskets identical to committed current CSV",
+  "synthetic_probes": {
+    "total": 37,
+    "with_expected_rule": 35,
+    "consistent": 29,
+    "B2_counterexamples": 6
+  },
+  "auction_check": {
+    "ambiguous_sessions": 286,
+    "by_security": {
+      "AXON#0": 16,
+      "COR#0": 101,
+      "DD#0": 18,
+      "DOC#0": 10,
+      "HR#0": 96,
+      "NKLA#0": 20,
+      "PSTG#0": 25
+    },
+    "actually_changed": 222,
+    "chosen_identical_to_file": true,
+    "selected_close_distance_max": 0.0,
+    "chosen_open_distance_max": 0.01517597675169513
+  }
+}

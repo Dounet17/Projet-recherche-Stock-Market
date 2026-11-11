@@ -1,0 +1,16 @@
+{
+  "ambiguous_sessions": 286,
+  "by_security": {
+    "AXON#0": 16,
+    "COR#0": 101,
+    "DD#0": 18,
+    "DOC#0": 10,
+    "HR#0": 96,
+    "NKLA#0": 20,
+    "PSTG#0": 25
+  },
+  "actually_changed": 222,
+  "chosen_identical_to_file": true,
+  "selected_close_distance_max": 0.0,
+  "chosen_open_distance_max": 0.01517597675169513
+}

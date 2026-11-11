@@ -1,0 +1,482 @@
+{
+  "night_month_change_blocked": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "matches": true
+  },
+  "basket_month_change_blocked": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "matches": true
+  },
+  "night_month_change_blocked_loss": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0,
+      -0.5,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0,
+      -0.5,
+      0
+    ],
+    "matches": true
+  },
+  "basket_month_change_blocked_loss": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0,
+      -0.5,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0,
+      -0.5,
+      0
+    ],
+    "matches": true
+  },
+  "night_truncated_unresolved": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "basket_truncated_unresolved": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "night_repurchase_after_release": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.5
+    ],
+    "expected": [
+      0,
+      0,
+      0,
+      1,
+      0.5
+    ],
+    "matches": true
+  },
+  "night_cash_slots": {
+    "actual": [
+      0.0,
+      0.050000000000000044,
+      0.050000000000000044
+    ],
+    "expected": [
+      0,
+      0.05,
+      0.05
+    ],
+    "matches": true
+  },
+  "night_cash_equal_free": {
+    "actual": [
+      0.0,
+      0.050000000000000044,
+      0.05238095238095242
+    ],
+    "expected": [
+      0,
+      0.05,
+      0.05238095238095238
+    ],
+    "matches": true
+  },
+  "night_empty_slot": {
+    "actual": [
+      0.0,
+      0.050000000000000044,
+      0.0
+    ],
+    "expected": [
+      0,
+      0.05,
+      0
+    ],
+    "matches": true
+  },
+  "night_equal_available": {
+    "actual": [
+      0.0,
+      0.10000000000000009,
+      0.0
+    ],
+    "expected": [
+      0,
+      0.1,
+      0
+    ],
+    "matches": true
+  },
+  "basket_empty_slot": {
+    "actual": [
+      0.0,
+      0.050000000000000044,
+      0.0
+    ],
+    "expected": [
+      0,
+      0.05,
+      0
+    ],
+    "matches": true
+  },
+  "basket_equal_available": {
+    "actual": [
+      0.0,
+      0.10000000000000009,
+      0.0
+    ],
+    "expected": [
+      0,
+      0.1,
+      0
+    ],
+    "matches": true
+  },
+  "night_equity_time": {
+    "actual": [
+      0.0,
+      -0.02970297029702973,
+      -0.02970297029702973
+    ],
+    "expected": [
+      0,
+      -0.02970297029702973,
+      -0.02970297029702973
+    ],
+    "matches": true
+  },
+  "night_exit_no_sale_fee": {
+    "actual": [
+      0.0,
+      -0.40594059405940597,
+      0.0
+    ],
+    "expected": [
+      0,
+      -0.40594059405940597,
+      0
+    ],
+    "matches": true
+  },
+  "basket_exit_no_sale_fee": {
+    "actual": [
+      -0.00990099009900991,
+      -0.4,
+      0.0
+    ],
+    "expected": [
+      -0.00990099009900991,
+      -0.4,
+      0
+    ],
+    "matches": true
+  },
+  "night_unknown_exit": {
+    "actual": [
+      0.0,
+      -0.00990099009900991,
+      0.0
+    ],
+    "expected": [
+      0,
+      -0.00990099009900991,
+      0
+    ],
+    "matches": true
+  },
+  "basket_unknown_exit": {
+    "actual": [
+      -0.00990099009900991,
+      0.0,
+      0.0
+    ],
+    "expected": [
+      -0.00990099009900991,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "night_suspect_gain_loss": {
+    "actual": [
+      0.0,
+      0.0,
+      -0.25
+    ],
+    "expected": [
+      0,
+      0,
+      -0.25
+    ],
+    "matches": true
+  },
+  "executed_suspect_gain_loss": {
+    "actual": [
+      0.0,
+      -0.5
+    ],
+    "expected": [
+      0,
+      -0.5
+    ],
+    "matches": true
+  },
+  "loader_plus_night_open_5.0_close_5.0": {
+    "actual": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "expected": [
+      0,
+      0,
+      -0.5
+    ],
+    "matches": true
+  },
+  "loader_plus_executed_open_5.0_close_5.0": {
+    "actual": [
+      -0.5,
+      -0.5
+    ],
+    "expected": [
+      -0.5,
+      -0.5
+    ],
+    "matches": true
+  },
+  "loader_auction_night_open_5.0_close_5.0": {
+    "actual": [
+      0.0,
+      0.0,
+      -0.5
+    ],
+    "expected": [
+      0,
+      0,
+      -0.5
+    ],
+    "matches": true
+  },
+  "loader_plus_night_open_15.0_close_5.0": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "loader_plus_executed_open_15.0_close_5.0": {
+    "actual": [
+      0.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "loader_auction_night_open_15.0_close_5.0": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "loader_plus_night_open_5.0_close_20.0": {
+    "actual": [
+      0.0,
+      0.0,
+      -0.75
+    ],
+    "expected": [
+      0,
+      0,
+      -0.5
+    ],
+    "matches": false
+  },
+  "loader_plus_executed_open_5.0_close_20.0": {
+    "actual": [
+      -0.75,
+      -0.75
+    ],
+    "expected": [
+      -0.5,
+      -0.5
+    ],
+    "matches": false
+  },
+  "loader_auction_night_open_5.0_close_20.0": {
+    "actual": [
+      0.0,
+      0.0,
+      -0.75
+    ],
+    "expected": [
+      0,
+      0,
+      -0.5
+    ],
+    "matches": false
+  },
+  "loader_plus_night_open_15.0_close_20.0": {
+    "actual": [
+      0.0,
+      0.0,
+      -0.25
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "matches": false
+  },
+  "loader_plus_executed_open_15.0_close_20.0": {
+    "actual": [
+      -0.25,
+      -0.25
+    ],
+    "expected": [
+      0,
+      0
+    ],
+    "matches": false
+  },
+  "loader_auction_night_open_15.0_close_20.0": {
+    "actual": [
+      0.0,
+      0.0,
+      -0.25
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "matches": false
+  },
+  "loader_plus_night_open_30.0_close_20.0": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "loader_plus_executed_open_30.0_close_20.0": {
+    "actual": [
+      0.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "loader_auction_night_open_30.0_close_20.0": {
+    "actual": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "expected": [
+      0,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  "closest_close_wrong_open": {
+    "actual": [
+      {
+        "symbol": "OWN",
+        "open_price": 20.0,
+        "n_matched": 2
+      }
+    ]
+  },
+  "unmatched_documented_fallback": {
+    "actual": [
+      {
+        "symbol": "OLD",
+        "matched": false
+      }
+    ]
+  }
+}
