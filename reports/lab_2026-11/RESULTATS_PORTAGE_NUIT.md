@@ -1,10 +1,10 @@
 # Portage de nuit : résultats de conception (H21, H22, H23)
 
-Lancement unique du 10/11/2026, code du commit `c97563d`, protocole figé `PROTOCOLE_PORTAGE_NUIT.md`. Empreintes des données conformes. **Le code n'a pas été relu par Codex avant le lancement** (écart à la règle 4 du registre, décidé par DavidTom). Il l'a été après : `night/AUDIT_CODE_CODEX.md` reproduit les trois capitaux clés par un calcul indépendant et demande des corrections, faites le 11/11/2026. **Les chiffres de référence sont ceux d'après correction** (dernière section) ; les tableaux du corps du rapport sont ceux du lancement d'origine, qui en diffèrent d'au plus 1,1 %. Résultats bruts : `night/summary.json` (origine) et `night/summary_audit_codex.json` (corrigé).
+Lancement unique du 10/11/2026, code du commit `c97563d`, protocole figé `PROTOCOLE_PORTAGE_NUIT.md`. Empreintes des données conformes. **Le code n'a pas été relu par Codex avant le lancement** (écart à la règle 4 du registre, décidé par DavidTom). Il l'a été après : `night/AUDIT_CODE_CODEX.md` reproduit les trois capitaux clés par un calcul indépendant et demande des corrections, faites le 11/11/2026. **Les chiffres de référence sont ceux de la version causale** (dernière section) ; les tableaux du corps du rapport sont ceux du lancement d'origine, qui en diffèrent d'au plus 1,1 %. Résultats bruts : `night/summary.json` (origine) et `night/summary_audit_codex.json` (corrigé).
 
 ```bash
-venv/bin/python tests/test_night_study.py                               # 35 tests
-venv/bin/python reports/run_night_study.py --correction audit_codex    # environ 3 minutes
+venv/bin/python tests/test_night_study.py                               # 39 tests
+venv/bin/python reports/run_night_study.py --correction NOM            # nouvelle relance ; causal et audit_codex sont déjà pris
 ```
 
 **Ces résultats portent sur 2016-2024, période de conception : ils ne prouvent rien.** Les hypothèses sont nées de résultats déjà vus.
