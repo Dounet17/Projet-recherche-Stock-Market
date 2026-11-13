@@ -126,3 +126,43 @@ L'essai à blanc retrouve 2 264 séances, du 04/01/2016 au 31/12/2024, et une m�
 - `audit5/tests.log` : 48 tests réussis.
 
 **Avant relance : résoudre B6 et I8, ajouter leurs régressions et vérifier les observations des quintiles, puis revoir les corrections.** I9 doit être corrigé pour publier une sensibilité fidèle aux ventes différées ; M1 demande une convention explicite et M2 un durcissement de lecture. L'impact sur le verdict de H23 reste volontairement inconnu : les résultats déjà publiés ne permettent pas d'affirmer celui de la version corrigée.
+
+## Contre-relecture de a7c4f48
+
+**Verdict du 13/11/2026 : relance de `--correction dividendes` autorisée pour l'étude de conception 2016-2024 au commit `a7c4f489aeaacaf07f1ecac910463ec2c83d5bf4`.** B6 et I8 sont corrigés. Aucun autre défaut bloquant n'a été trouvé dans le chemin alimenté par le chargeur actuel. Cet avis remplace le refus formulé plus haut pour `ceb1e3a` ; la relance n'a pas été effectuée par l'auditeur et son verdict statistique reste inconnu.
+
+Lecture du diff complet depuis `ceb1e3a`, des fonctions modifiées et de la section « Corrections après la cinquième relecture » du protocole. **52 tests réussis**, en **21,616 secondes**. Les nouvelles sondes et l'essai à blanc protégé sont dans `audit5/counter_a7c4f48.py`, `audit5/counter_a7c4f48.log`, `audit5/counter_a7c4f48/checks.json`, `audit5/counter_a7c4f48/dry_run.log` et `audit5/tests_a7c4f48.log`. Les pièces de la première passe sont conservées. Aucun rendement de stratégie réel, lancement complet, téléchargement, accès aux données de validation, changement de code source ou du protocole, ni commit.
+
+### B6 et équivalence de la règle de prix : corrigés
+
+`src/night_data.py:204` lève `undetermined` sur les seuls dividendes confirmés. `src/night_data.py:205` conserve alors l'alerte uniquement si la règle indépendante des cours aberrants la justifie ; les opérations non résolues gardent leurs diagnostics. La hausse ajustée extrême testée reste bien signalée : la correction ne retire pas toute alerte indistinctement.
+
+**`_price_rule` reproduit `universe_clean.flag_suspect_prints` avec ses paramètres par défaut.** Les comparaisons sont inclusives aux mêmes seuils : +100 % suivi d'au plus -50 %, ou l'inverse, +300 %, -90 %. Le pointeur de `src/night_data.py:89` vise la ligne suivante effectivement présente du même titre, et non simplement le prochain rendement non manquant. Une séance présente sans échange et à rendement NaN interrompt donc le test de retournement, comme le `groupby(...).shift(-1)` du nettoyage (`src/universe_clean.py:196`). Une absence de ligne est sautée ; la fin du titre ne fournit pas de rendement suivant.
+
+Comparaison différentielle en appelant réellement la fonction du nettoyage : **0 différence sur 10 700 lignes synthétiques**, avec seuils, NaN, lignes absentes et fins de série, puis **0 différence sur 11 452 607 lignes présentes de développement retenues par le chargeur**. Ce contrôle dépasse le seul exemple KDP.
+
+Sur les **70 469 nuits résolues**, **0** reste douteuse et **2** conservent une alerte indépendante : MXPT le 26/04/2016 et BCRH le 18/03/2020. **KDP le 10/07/2018 n'est ni en alerte, ni douteux, ni `factor_jump`**. Il est toujours dans le quintile du bas de H23 et son rendement transmis au test est désormais **0,0047711466925441925**. Le montant `cash` de **103,67955485776649** est dans les unités ajustées du panneau ; il correspond au montant brut documenté de **103,75 USD**, sans changement du rendement économique.
+
+### I8, journal d'ordres et paniers : corrigés
+
+Le lanceur transmet séparément `alert`, `doubtful` et `operation` (`reports/run_night_study.py:77`, `reports/run_night_study.py:81`). `src/night_study.py:265` applique l'opération aux seuls lots déjà détenus ; l'initialisation d'un achat à `src/night_study.py:286` ne reprend que l'alerte de séance.
+
+Les sondes retrouvent **1,10** de capital prudent pour un achat après opération, **1,00** pour un lot gagnant qui la traverse, et **1,00** pour un lot immobilisé qui la traverse avant sa vente différée. L'ajout du diagnostic d'opération laisse les rendements principaux identiques sur la même sonde. Les opérations ne changent ni le budget, ni les achats, ni leurs montants ; les mécanismes B4 et B5 ne sont pas modifiés par ce commit.
+
+L'essai à blanc donne **exactement les mêmes listes mensuelles que la première passe de l'audit 5**, et toujours **148 nuits d'opération admissibles**. Les calculs de facteurs, de dividendes normalisés et de scores n'ont pas été changés par ces corrections de mesure. Les limites déjà publiées sur les versions de données et les métadonnées restent celles du protocole.
+
+### I9 : ventes différées corrigées, limite résiduelle hors du chemin courant
+
+`src/night_study.py:61` à `src/night_study.py:71` cumule les droits depuis le lendemain de l'achat jusqu'à la séance de vente comprise, sans attribuer ceux acquis après la vente. L'exemple à 10, vente différée à 9 et D=1 donne désormais **0 %**. Un oracle à boucles, indépendant de cette vectorisation, retrouve le résultat sur **2 595 achats synthétiques**, avec ouvertures ou clôtures manquantes et disparitions finales, pour des dividendes compatibles avec le chargeur : **0 différence**.
+
+**Réserve non bloquante sur l'interface générique :** quand aucun prix de vente ne revient, `src/night_study.py:64` choisit encore la fin du fichier comme borne des dividendes, puis ajoute cette somme au rendement de sortie. Si un appelant fournit artificiellement un droit après le règlement de sortie, il est compté. Exemple : achat à 10, disparition, sortie de -50 % à la séance suivante, D=1 cette séance puis D=5 deux séances plus tard : rendement du helper **+10 %**, contre **-40 %** en arrêtant les droits au règlement. La correction générale serait de borner la branche de sortie à sa vraie séance de règlement.
+
+Ce scénario **ne peut pas être produit par `load_panel` actuellement** : un dividende résolu exige une clôture valide et un facteur fini au détachement (`src/night_data.py:183`, `src/night_data.py:196`). Un dividende après la dernière cotation ne peut donc pas apparaître dans `panel.cash` ; s'il y a une clôture valide ultérieure, la vente différée y arrive et la branche sans prix n'est pas utilisée. Cette réserve ne change aucun résultat du chemin actuel ni le verdict, qui n'utilise pas cette sensibilité descriptive. Elle devra être corrigée avant une extension à des droits acquis après la dernière cotation.
+
+### M1 et M2 : conventions et portée du filtrage
+
+**M1 résolu comme convention explicite**, à `PROTOCOLE_PORTAGE_NUIT.md:278` : le réinvestissement du panier est exempté de frais d'achat. Le code et le texte concordent désormais ; aucun changement de calcul n'était demandé sur ce point.
+
+**M2 corrigé pour les champs utiles des annexes avant conversion pandas** : `_read_until` projette symbole, date et champs nécessaires, filtre la date pertinente et le type d'opération, puis convertit les seules lignes retenues (`src/night_data.py:105`). Les sondes vérifient la borne inclusive, une date nulle et un champ absent. Les autres dates, par exemple la date de paiement, ne sont pas projetées pour résoudre un dividende.
+
+La portée exacte mérite d'être conservée dans la documentation : `pq.read_table` charge d'abord les colonnes dans Arrow, puis le filtrage est appliqué ; ce n'est pas un filtrage des lignes en amont de toute lecture Arrow. Le calendrier est également encore lu intégralement par le lanceur. Pour respecter le périmètre strict de cet audit, l'adaptateur protège **aussi `pq.read_table`**, en plus des lectures pandas et du calendrier, avant tout retour de données au code relu. Il n'a pas été nécessaire de consulter les valeurs exclues. Ce durcissement de lecture reste distinct de l'absence de fuite dans les décisions, et ne constitue pas un nouveau blocage économique de la relance autorisée ci-dessus.

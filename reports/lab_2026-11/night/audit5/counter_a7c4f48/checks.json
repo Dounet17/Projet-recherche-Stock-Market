@@ -1,0 +1,124 @@
+{
+  "price_rule_synthetique": {
+    "lignes_presentes": 10700,
+    "ecarts": 0,
+    "cas": "absences de lignes, lignes présentes avec NaN, seuils inclusifs et fins de série"
+  },
+  "I8": {
+    "achat_apres_operation_prudent": 1.1,
+    "lot_traversant_operation_prudent": 1.0,
+    "lot_bloque_prudent": 1.0,
+    "ordres_principaux": "identiques"
+  },
+  "I9_oracle_cash_chargeable": {
+    "achats_synthetiques_verifies": 2595,
+    "ecarts": 0
+  },
+  "I9_limite_cash_apres_sortie": {
+    "rendement_code": 0.09999999999999998,
+    "attendu_si_reglement_premiere_seance": -0.4,
+    "atteignable_par_load_panel": false,
+    "raison": "cash exige traded et facteur fini, donc une clôture valide ; une distribution après dernière cotation ne peut être résolue"
+  },
+  "M2_synthetique": "borne inclusive, date nulle et champ absent vérifiés",
+  "price_rule_developpement": {
+    "lignes": 11452607,
+    "ecarts": 0
+  },
+  "B6": {
+    "dividendes_resolus": 70469,
+    "resolus_douteux": 0,
+    "resolus_alertes": 2,
+    "alertes_conservees": [
+      {
+        "date": "2016-04-26",
+        "security_id": "MXPT#0"
+      },
+      {
+        "date": "2020-03-18",
+        "security_id": "BCRH#0"
+      }
+    ]
+  },
+  "KDP": {
+    "cash": 103.67955485776649,
+    "alert": false,
+    "undetermined": false,
+    "factor_jump": false,
+    "night_test": 0.0047711466925441925,
+    "bas_H23": true
+  },
+  "paniers_identiques_audit5": true,
+  "effectifs": {
+    "seances": 2264,
+    "premiere": "2016-01-04",
+    "derniere": "2024-12-31",
+    "admissibles_par_mois": {
+      "min": 0.0,
+      "50%": 555.0,
+      "max": 766.0
+    },
+    "seances_d_alerte_admissibles": 6,
+    "seances_a_ajustement_douteux_admissibles": 4,
+    "nuits_d_operation_admissibles": 148,
+    "nuits_de_dividende_documente_admissibles": 13593,
+    "dont_dividende_de_plus_de_2_pourcents": 305,
+    "paniers": {
+      "H22a": {
+        "score": "attention (rangs de la volatilité et du nombre de news)",
+        "premier_achat": "2018-02-01",
+        "taille_quintile_haut": {
+          "min": 91.0,
+          "50%": 117.0,
+          "max": 153.0
+        },
+        "titres_distincts_top10": 191,
+        "achats_top10_un_jour_d_alerte": 0,
+        "nuits_top10_a_ajustement_douteux": 0,
+        "part_des_nuits_top10_au_prix_d_enchere": 0.9960322024151811,
+        "enchere_d_ouverture_usd_top10": {
+          "mediane": 4657704.96,
+          "p5": 598140.585,
+          "p1": 296420.3874
+        }
+      },
+      "H22b": {
+        "score": "volatilité sur 60 séances",
+        "premier_achat": "2016-04-01",
+        "taille_quintile_haut": {
+          "min": 76.0,
+          "50%": 112.0,
+          "max": 153.0
+        },
+        "titres_distincts_top10": 310,
+        "achats_top10_un_jour_d_alerte": 0,
+        "nuits_top10_a_ajustement_douteux": 0,
+        "part_des_nuits_top10_au_prix_d_enchere": 0.9832879200726612,
+        "enchere_d_ouverture_usd_top10": {
+          "mediane": 1412834.72,
+          "p5": 303350.624,
+          "p1": 132703.0766
+        }
+      },
+      "H23": {
+        "score": "rendement de nuit des 20 dernières séances",
+        "premier_achat": "2016-02-01",
+        "taille_quintile_haut": {
+          "min": 76.0,
+          "50%": 112.0,
+          "max": 153.0
+        },
+        "titres_distincts_top10": 551,
+        "achats_top10_un_jour_d_alerte": 0,
+        "nuits_top10_a_ajustement_douteux": 0,
+        "part_des_nuits_top10_au_prix_d_enchere": 0.9896167557932264,
+        "enchere_d_ouverture_usd_top10": {
+          "mediane": 1788699.5,
+          "p5": 343274.5805,
+          "p1": 158758.3095
+        }
+      }
+    },
+    "part_des_seances_admissibles_au_prix_d_enchere": 0.9954096411800836
+  }
+}
