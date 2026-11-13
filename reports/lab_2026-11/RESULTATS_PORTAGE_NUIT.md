@@ -1,10 +1,10 @@
 # Portage de nuit : résultats de conception (H21, H22, H23)
 
-Lancement unique du 10/11/2026, code du commit `c97563d`, protocole figé `PROTOCOLE_PORTAGE_NUIT.md`. Empreintes des données conformes. **Le code n'a pas été relu par Codex avant le lancement** (écart à la règle 4 du registre, décidé par DavidTom). Il l'a été après : `night/AUDIT_CODE_CODEX.md` reproduit les trois capitaux clés par un calcul indépendant et demande des corrections, faites le 11/11/2026. **Les chiffres de référence sont ceux de la version « opérations sur titres »** (dernière section) ; les tableaux du corps du rapport sont ceux du lancement d'origine, qui en diffèrent d'au plus 1,1 %. Résultats bruts : `night/summary.json` (origine) et `night/summary_audit_codex.json` (corrigé).
+Lancement unique du 10/11/2026, code du commit `c97563d`, protocole figé `PROTOCOLE_PORTAGE_NUIT.md`. Empreintes des données conformes. **Le code n'a pas été relu par Codex avant le lancement** (écart à la règle 4 du registre, décidé par DavidTom). Il l'a été après : `night/AUDIT_CODE_CODEX.md` reproduit les trois capitaux clés par un calcul indépendant et demande des corrections, faites le 11/11/2026. **Les chiffres de référence sont ceux de la version « dividendes documentés »** (dernière section) ; les tableaux du corps du rapport sont ceux du lancement d'origine, qui en diffèrent d'au plus 1,1 %. Résultats bruts : `night/summary.json` (origine) et `night/summary_audit_codex.json` (corrigé).
 
 ```bash
-venv/bin/python tests/test_night_study.py                               # 45 tests
-venv/bin/python reports/run_night_study.py --correction NOM            # nouvelle relance ; audit_codex, causal, causal2 et causal3 sont déjà pris
+venv/bin/python tests/test_night_study.py                               # 52 tests
+venv/bin/python reports/run_night_study.py --correction NOM            # nouvelle relance ; audit_codex, causal, causal2, causal3 et dividendes sont déjà pris
 ```
 
 **Ces résultats portent sur 2016-2024, période de conception : ils ne prouvent rien.** Les hypothèses sont nées de résultats déjà vus.
@@ -184,3 +184,28 @@ Après la quatrième relecture (`night/AUDIT_CODE_CODEX_4.md`) : montants fixés
 
 **Verdicts inchangés** : H21, H22a, H22b en échec ; H23 passe sous les deux mesures. 26 lignes de paniers changent, dont 7 pour H23 : sortent KDP (août 2018), ZIM (avril 2022), FANG (juin 2022), PBR (mai 2023), titres à gros dividendes exceptionnels. **La marge de H23 sur son panier conservé se réduit** : 3 461 USD au lieu de 4 670, coût d'équilibre 1,40 pb par côté. SPY conservé : 24 486.
 
+
+## Dividendes documentés (quatrième amendement du 13/11/2026) : avant et après
+
+**Correction d'un constat faux de la section précédente** : le fichier d'opérations ne contenait aucun dividende en numéraire parce que son téléchargeur ne les demandait pas ; Alpaca les fournit (`data/universe/cash_dividends_dev.parquet`, 281 068 lignes sur 2016-2024). Une nuit de dividende documenté, rattaché au titre et confirmé par l'ajustement du fournisseur à 0,5 % près, compte désormais le rendement de l'actionnaire (prix du matin plus dividende, sur le prix de la veille), dans les scores, les deux portefeuilles et les tests. Restent hors des scores et en alerte prudente 148 nuits admissibles d'opérations non résolues (au lieu de 468). Code relu par Sol avant la relance (`night/AUDIT_CODE_CODEX_5.md`, refus puis autorisation après corrections), règle de passage appliquée telle quelle. Résultats : `night/summary_dividendes.json`, paniers `night/baskets_top10_dividendes.csv`, journal `night/run_dividendes.log`.
+
+| 10 000 USD, 2018-2024, 1 pb par côté | Opérations sur titres | Dividendes documentés |
+|---|---:|---:|
+| H23, écart haut moins bas (pb, t) | +5,68 (3,24) | **+5,71 (3,25)** |
+| H23, moitiés 2016-2019 / 2020-2024 (pb) | +4,31 / +6,75 | +4,45 / +6,71 |
+| H23, même écart, mesure prudente | +5,73 (3,26) | +5,73 (3,26) |
+| H23, p de Holm | 0,0037 | 0,0035 |
+| H23, nuit seule | 26 341 | **26 126** |
+| H23, nuit seule, mesure prudente | 26 021 | 25 984 |
+| H23, panier conservé | 22 880 | **21 575** |
+| H23, nuit seule à 2 pb / 5 pb | 18 560 / 6 493 | 18 409 / 6 440 |
+| H23, coût d'équilibre contre le panier à 1 pb | 1,40 pb | **1,55 pb** |
+| H23, Sharpe / pire chute | 0,581 / -44 % | 0,577 / -45 % |
+| H23, aux prix des barres | 37 292 | 37 129 |
+| H23, sorties pessimistes, nuit / panier | 23 320 / 20 420 | 23 130 / 19 256 |
+| H22a, nuit seule / panier conservé | 17 046 / 8 633 | 17 047 / 8 633 |
+| H22b, nuit seule / panier conservé | 7 293 / 2 679 | 7 217 / 2 665 |
+| TSLA, nuit seule / prudente / conservée | 77 328 / 75 512 / 194 528 | 77 328 / 76 056 / 194 528 |
+| SPY, nuit seule / conservé (Sharpe 0,64) | 14 035 / 24 486 | 14 034 / 24 505 |
+
+**Verdicts inchangés** : H21, H22a, H22b en échec ; H23 passe sous les deux mesures. Paniers H23 : 4 lignes sur 1 070 changent (ZIM, FANG, PBR et GEN entrent). Le panier conservé baisse de 1 305 USD : la version précédente gardait la convention du fournisseur sur les nuits de gros dividendes, qui gonfle le rendement. La marge de la nuit sur son panier conservé remonte à 4 551 USD, coût d'équilibre 1,55 pb par côté. La nuit de H23 finit au-dessus de SPY conservé (26 126 contre 24 505), mais avec un Sharpe plus bas (0,58 contre 0,64) et une pire chute plus forte (-45 % contre -34 %) ; l'écart quotidien moyen entre la nuit et le panier conservé reste non significatif (-1,1 pb, t = -0,2), le gain en capital vient de la volatilité bien plus faible du compte de nuit (25 % par an contre 41 % pour le panier conservé, Sharpe 0,58 contre 0,41). **Version de référence pour la suite.**
