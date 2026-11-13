@@ -267,3 +267,14 @@ Les autres nuits où le facteur varie encore de plus de 2 % restent des **opéra
 **Lancement.** Une seule relance, `--correction dividendes`, après relecture du code par Sol (règle 4), qui portera aussi sur les commits `dc3d678` et `973304b`. La règle de passage s'applique telle quelle : si H23 ne passe plus, c'est le résultat, et la règle n'est pas retouchée. L'essai à blanc change 4 lignes des paniers H23 sur 1 070 (ZIM, FANG et PBR entrent, WMB, EPAM, BEKE et LVS sortent ; GEN entre) et 1 de H22b.
 
 **Pour la validation 2025-2026** : le même téléchargement de dividendes devra être fait, dans le cache séparé de la validation, avec les mêmes règles.
+
+### Corrections après la cinquième relecture (13/11/2026)
+
+Source : `night/AUDIT_CODE_CODEX_5.md` (Sol), qui déconseillait la relance en l'état. Aucune ne change un score, un panier ni un montant d'ordre ; l'essai à blanc donne les mêmes paniers.
+
+- **B6** : un dividende confirmé gardait le diagnostic d'ajustement douteux (et l'alerte du nettoyage qui en venait) : KDP sortait encore des tests de H22b et H23 (quintile du bas). Les diagnostics sont désormais établis après résolution : à la nuit d'un dividende documenté, l'ajustement douteux est levé, et l'alerte ne reste que si la règle des cours aberrants du nettoyage (hausse de 100 % effacée, +300 %, −90 %) la donne d'elle-même. Sur 2016-2024 : plus aucune nuit résolue n'est douteuse, 2 gardent une alerte de cours aberrant.
+- **I8** : une opération non résolue porte sur la nuit qui mène à la séance ; elle ne marque plus, en mesure prudente, un lot acheté à la clôture de cette séance. Seuls les lots détenus pendant cette nuit sont concernés, comme dans le test prudent. Les alertes de séance gardent leur règle (achat, vente ou entre les deux).
+- **I9** : la sensibilité aux ventes différées compte tous les dividendes acquis jusqu'à la vente effective, ou jusqu'à la sortie de cote.
+- **M1, convention explicite** : dans le panier conservé, le dividende est réinvesti dans le titre sans frais d'achat (écart d'environ 0,10 USD pour 10 000 USD par dividende de 10 % au coût central, en faveur du panier).
+- **M2** : les fichiers d'opérations et de dividendes ne sont lus que jusqu'à la dernière séance des prix, filtrés avant conversion.
+- **Compteurs** : Sol retrouve 148 nuits d'opération admissibles non résolues, mais 6 550 sauts résolus sur 8 972 (et non 6 582) avec le rattachement final ; les comptes 71 092 et 6 582 de ce quatrième amendement viennent d'un contrôle préalable au périmètre un peu différent.

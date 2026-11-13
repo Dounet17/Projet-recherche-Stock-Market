@@ -74,11 +74,11 @@ def portfolios(members, slots, panel, day, exits, risk_free, alternatives=None):
     """
     columns = members.columns[members.any()]            # mêmes résultats, calcul plus court
     members, open_, close, day = (frame[columns] for frame in (members, panel.open, panel.close, day))
-    alert, doubtful = (panel.alert | panel.factor_jump)[columns], panel.undetermined[columns]
+    alert, doubtful, operation = panel.alert[columns], panel.undetermined[columns], panel.factor_jump[columns]
     cash = panel.cash[columns]
 
     def night(buy, sell, exit_return=exits):
-        return ns.night_account(open_, close, members, exit_return, alert, doubtful, slots, buy, sell, cash)
+        return ns.night_account(open_, close, members, exit_return, alert, doubtful, slots, buy, sell, cash, operation)
 
     def measure(returns):
         return ns.performance(returns, risk_free, START, END)

@@ -475,18 +475,21 @@ class Data(unittest.TestCase):
         self.assertGreater(ns.volatility_score(long).iloc[-1, 0], 0.1)                          # la chute compte
         self.assertEqual(ns.volatility_score(long, jump).iloc[-1, 0], 0.0)                      # écartée du score
 
-    def kdp(self, rate, quantity=False, symbol="A", alias=()):
+    def kdp(self, rate, quantity=False, symbol="A", alias=(), alert=False, after=20.50):
         """Cas KDP avec un dividende documenté de `rate` sous `symbol` ; rend le panneau chargé."""
         close = pd.DataFrame({"A#0": 123.66}, index=self.dates)
-        close.iloc[20:, 0] = 20.50
+        close.iloc[20:, 0] = after
         factor = pd.DataFrame(1.0, index=self.dates, columns=close.columns)
         factor.iloc[:20, 0] = (123.66 - 103.75) / 123.66
-        prices, securities, auctions = write_market(self.folder.name, close, close.copy(), factor=factor)
+        flags = pd.DataFrame(False, index=self.dates, columns=close.columns)
+        flags.iloc[20, 0] = alert                                          # le nettoyage l'a marqué (écart brut / ajusté)
+        prices, securities, auctions = write_market(self.folder.name, close, close.copy(), alert=flags, factor=factor)
         table = pd.read_parquet(securities)
         table["alias_symbols"] = [np.array(alias, dtype=object)]
         table.to_parquet(securities, index=False)
         folder = Path(self.folder.name)
-        pd.DataFrame({"symbol": [symbol], "ex_date": [self.dates[20]], "rate": [rate]}).to_parquet(folder / "div.parquet")
+        future = self.dates[-1] + pd.Timedelta(days=30)                    # ligne postérieure : jamais lue
+        pd.DataFrame({"symbol": [symbol, "A"], "ex_date": [self.dates[20], future], "rate": [rate, 1.0]}).to_parquet(folder / "div.parquet")
         actions = pd.DataFrame({"kind": ["forward_splits" if quantity else "name_changes"], "symbol": ["A"],
                                 "ex_date": [self.dates[20].date().isoformat()]})
         actions.to_parquet(folder / "actions.parquet")
@@ -509,6 +512,18 @@ class Data(unittest.TestCase):
         for panel in (self.kdp(50.0), self.kdp(103.75, quantity=True), self.kdp(103.75, symbol="ZZZ")):
             self.assertTrue(panel.factor_jump.iloc[20, 0])
             self.assertTrue(panel.cash.isna().all().all())
+
+    def test_a_confirmed_dividend_is_no_longer_doubtful(self):
+        panel = self.kdp(103.75, alert=True)                              # cas KDP réel : alerte et écart de -82 %
+        self.assertFalse(panel.undetermined.any().any())
+        self.assertFalse(panel.alert.any().any())
+        night, _ = ns.night_day(panel.open, panel.close, panel.undetermined, panel.cash)
+        self.assertAlmostEqual(night.iloc[20, 0], (20.50 + 103.75) / 123.66 - 1, places=9)
+        # Une anomalie de prix indépendante reste : ajusté × 5 dans la nuit du dividende.
+        spike = self.kdp(103.75, alert=True, after=102.50)
+        self.assertTrue(spike.alert.iloc[20, 0])
+        unresolved = self.kdp(50.0, alert=True)                           # montant non confirmé : rien n'est levé
+        self.assertTrue(unresolved.alert.iloc[20, 0] and unresolved.undetermined.iloc[20, 0])
 
     def test_the_accounts_collect_the_dividend(self):
         panel = self.kdp(103.75)
@@ -565,6 +580,48 @@ class Data(unittest.TestCase):
         for name in ("open", "close", "eligible", "undetermined", "alert"):
             pd.testing.assert_frame_equal(getattr(full, name).loc[:cut], getattr(short, name), check_freq=False)
 
+
+class AuditFive(unittest.TestCase):
+    """Régressions de la cinquième relecture : opération nocturne, ventes différées, lectures bornées."""
+
+    def test_an_operation_only_marks_lots_held_through_its_night(self):
+        open_, close = frame([[10.0], [10.0], [11.0], [11.0]]), frame([[10.0], [10.0], [11.0], [11.0]])
+        operation = frame([[0.0], [1.0], [0.0], [0.0]]).astype(bool)          # nuit menant à la séance 1
+        after = pd.DataFrame(False, index=close.index, columns=close.columns)
+        after.iloc[1] = True                                                  # achat à la clôture de la séance 1
+        book = ns.night_account(open_, close, after, slots=1, operation=operation)
+        self.assertAlmostEqual((1 + book.returns).prod(), 1.10)
+        self.assertAlmostEqual(book.prudent.iloc[-1], 1.10)                   # pas détenu pendant l'opération
+        through = pd.DataFrame(False, index=close.index, columns=close.columns)
+        through.iloc[0] = True                                                # détenu pendant la nuit d'opération
+        moved = ns.night_account(frame([[10.0], [12.0], [11.0], [11.0]]), close, through, slots=1, operation=operation)
+        self.assertAlmostEqual((1 + moved.returns).prod(), 1.20)
+        self.assertAlmostEqual(moved.prudent.iloc[-1], 1.0)                   # gain retiré
+
+    def test_a_deferred_sale_keeps_every_dividend(self):
+        open_ = frame([[10.0], [NAN], [9.0], [9.0]])
+        close = frame([[10.0], [NAN], [9.0], [9.0]])
+        cash = frame([[NAN], [NAN], [1.0], [NAN]])                            # détachement à la réouverture
+        executed = ns.executed_night(open_, close, cash=cash)
+        self.assertAlmostEqual(executed.iloc[1, 0], 0.0)                      # (9 + 1) / 10 - 1
+        members = pd.DataFrame(False, index=close.index, columns=close.columns)
+        members.iloc[0] = True
+        book = ns.night_account(open_, close, members, slots=1, cash=cash)
+        self.assertAlmostEqual((1 + book.returns).prod(), 1.0)
+        later = frame([[NAN], [1.0], [NAN], [NAN]])                           # dividende pendant l'attente
+        gone = ns.executed_night(frame([[10.0], [NAN], [NAN], [NAN]]), frame([[10.0], [NAN], [NAN], [NAN]]),
+                                 pd.Series({"A": -0.5}), later)
+        self.assertAlmostEqual(gone.iloc[1, 0], -0.5 + 0.1)                   # sortie de cote plus droit acquis
+
+    def test_annex_files_are_read_only_up_to_the_last_session(self):
+        import tempfile
+        import night_data
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "actions.parquet"
+            pd.DataFrame({"kind": ["forward_splits"] * 3, "symbol": ["A", "B", "C"],
+                          "ex_date": ["2024-12-30", "2024-12-31", "2025-01-02"]}).to_parquet(path)
+            read = night_data._read_until(path, "symbol", "ex_date", pd.Timestamp("2024-12-31"), kind="forward_splits")
+            self.assertEqual(read.symbol.tolist(), ["A", "B"])
 
 class Chain(unittest.TestCase):
     """Toutes les étapes du lanceur sur un marché inventé : rien ne doit s'arrêter en route."""

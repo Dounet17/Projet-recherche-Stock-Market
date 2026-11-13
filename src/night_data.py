@@ -8,7 +8,9 @@ qui les suivent : cette neutralisation mêle la décision et la mesure. Ici troi
   transaction de grande taille : son prix est gardé même loin de la clôture. Seule l'ouverture d'une barre, qui peut
   être une transaction isolée, est écartée hors de [1/3, 3] fois la clôture brute.
 - **Alerte** (`alert`) : séance `suspect_print` du nettoyage. Certaines alertes dépendent du lendemain : elles ne
-  servent donc **jamais** à une décision, seulement à une seconde mesure prudente du résultat.
+  servent donc **jamais** à une décision, seulement à une seconde mesure prudente du résultat. À la nuit d'un
+  dividende documenté, l'alerte due au seul écart entre brut et ajusté est levée ; celle de la règle des cours
+  aberrants reste.
 - **Dividende documenté** (`cash`) : le facteur du fournisseur traite un dividende D comme un détachement
   rétroactif, rapport des facteurs 1 / (1 - D / clôture de la veille) (vérifié à 0,1 % près sur 99 % des 71 092
   nuits à dividende documenté de 2016-2024). Le rendement de nuit qu'il donne vaut donc P1 / (P0 - D) au lieu du
@@ -23,7 +25,8 @@ qui les suivent : cette neutralisation mêle la décision et la mesure. Ici troi
   prudente les traite comme des alertes. Connu à la date d'effet, annoncée d'avance.
 - **Ajustement douteux** (`undetermined`) : alerte dont le rendement brut et le rendement ajusté diffèrent de plus
   de 0,5 sans opération connue. Il dépend lui aussi d'informations tardives (opérations jusqu'à 7 jours après, ou
-  lendemain) : il ne sert qu'aux mesures, jamais aux scores ni aux ordres.
+  lendemain) : il ne sert qu'aux mesures, jamais aux scores ni aux ordres. Il est levé à la nuit d'un dividende
+  documenté, dont l'écart est expliqué.
 """
 
 from dataclasses import dataclass
@@ -31,6 +34,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow as pa
+import pyarrow.compute as pc
+import pyarrow.parquet as pq
 
 MISMATCH = 0.5                    # écart entre rendement brut et ajusté qui rend l'ajustement douteux
 FACTOR_JUMP = 0.02                # variation du facteur d'ajustement d'une séance à l'autre qui signale une opération
@@ -73,6 +79,21 @@ def _matrix(values, rows, cols, shape, fill=np.nan, dtype=float):
     return out
 
 
+def _price_rule(returns, present):
+    """Règle des cours aberrants du nettoyage (`universe_clean.flag_suspect_prints`) sur les rendements ajustés.
+
+    La séance suivante est la suivante du même titre dans le fichier (une ligne sans échange a un rendement manquant).
+    """
+    n = len(returns)
+    rows = np.where(present, np.arange(n)[:, None], n)
+    following_row = np.vstack([np.minimum.accumulate(rows[::-1], axis=0)[::-1][1:], np.full((1, rows.shape[1]), n)])
+    padded = np.vstack([returns, np.full((1, returns.shape[1]), np.nan)])
+    following = np.take_along_axis(padded, following_row, axis=0)
+    with np.errstate(invalid="ignore"):
+        reverted = ((returns >= 1.0) & (following <= -0.5)) | ((returns <= -0.5) & (following >= 1.0))
+        return reverted | (returns >= 3.0) | (returns <= -0.9)
+
+
 def _symbol_owners(securities):
     """Symbole ou alias -> titre, pour les seuls symboles qui ne désignent qu'un titre."""
     aliases = securities[["security_id", "alias_symbols"]].explode("alias_symbols").dropna()
@@ -81,21 +102,37 @@ def _symbol_owners(securities):
     return names[~names.symbol.duplicated(keep=False)]
 
 
+def _read_until(path, symbol, date, last, extra=(), kind=None):
+    """Lit `symbol`, `date` (et `extra`) des seules lignes datées au plus tard `last`, filtrées avant conversion."""
+    names = pq.read_schema(path).names
+    if symbol not in names or date not in names:
+        return pd.DataFrame(columns=["symbol", "date", *extra])
+    table = pq.read_table(path, columns=list(dict.fromkeys([symbol, date, *extra, *(["kind"] if kind else [])])))
+    column = table[date]
+    stamps = pc.cast(column, pa.timestamp("s")) if pa.types.is_string(column.type) else pc.cast(column, pa.timestamp("ns"))
+    keep = pc.less_equal(stamps, pc.cast(pa.scalar(pd.Timestamp(last).to_pydatetime()), stamps.type))
+    if kind:
+        keep = pc.and_(keep, pc.equal(table["kind"], kind))
+    table = table.filter(pc.fill_null(keep, False))
+    frame = pd.DataFrame({"symbol": table[symbol].to_pandas(), "date": pd.to_datetime(stamps.filter(pc.fill_null(keep, False)).to_pandas())})
+    for column in extra:
+        frame[column] = table[column].to_pandas()
+    return frame
+
+
 def _documented(dividends_path, actions_path, securities, dates, columns):
     """Dividendes en numéraire (montant brut) et opérations de quantité, en matrices séance x titre.
 
     Une date où le titre reçoit des dividendes sous deux symboles différents reste non résolue (montant manquant).
+    Seules les lignes datées au plus tard à la dernière séance sont lues.
     """
     owners = _symbol_owners(securities)
-    dividends = pd.read_parquet(dividends_path, columns=["symbol", "ex_date", "rate"])
-    dividends = dividends.assign(date=pd.to_datetime(dividends.ex_date)).merge(owners, on="symbol")
+    last = dates.max()
+    dividends = _read_until(dividends_path, "symbol", "ex_date", last, extra=("rate",)).merge(owners, on="symbol")
     per_day = dividends.groupby(["security_id", "date"]).agg(rate=("rate", "sum"), symbols=("symbol", "nunique"))
     per_day = per_day[per_day.symbols == 1].rate.unstack("security_id")
     amount = per_day.reindex(index=dates, columns=columns).to_numpy(dtype=float)
-    actions = pd.read_parquet(actions_path)
-    events = [pd.DataFrame({"symbol": actions.loc[actions.kind == kind, symbol],
-                            "date": pd.to_datetime(actions.loc[actions.kind == kind, date])})
-              for kind, symbol, date in QUANTITY_ACTIONS if symbol in actions and date in actions]
+    events = [_read_until(actions_path, symbol, date, last, kind=kind) for kind, symbol, date in QUANTITY_ACTIONS]
     events = pd.concat(events).dropna().merge(owners, on="symbol").drop_duplicates(["security_id", "date"])
     quantity = pd.DataFrame(False, index=dates, columns=columns)
     for name, day in zip(events.security_id, events.date):
@@ -162,6 +199,10 @@ def load_panel(prices_path, securities_path, auctions_path, types=("common", "ad
         factor = factor * np.vstack([later[1:], np.ones((1, shape[1]))])   # sauts strictement postérieurs à t
         cash = np.where(resolved, amount * factor, np.nan)
         last_factor = frame(factor).ffill().shift(1).to_numpy()
+        # L'écart entre brut et ajusté d'un dividende confirmé est expliqué : il n'est plus un ajustement douteux, et
+        # son alerte ne reste que si la règle des cours aberrants du nettoyage la donne d'elle-même.
+        undetermined &= ~resolved
+        alert &= ~resolved | _price_rule(adjusted_return, present)
     factor_jump = traded & (np.abs(factor / last_factor - 1) > FACTOR_JUMP)
 
     ratio = raw_open / raw_close

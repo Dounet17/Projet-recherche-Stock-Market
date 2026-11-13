@@ -55,12 +55,20 @@ def executed_night(open_, close, exit_return=None, cash=None):
     later = pd.DataFrame(steps).bfill().to_numpy()       # premier prix valide à partir de chaque instant
     sale = later[2::2]                                    # à partir de l'ouverture qui suit chaque clôture
     out = np.full(opens.shape, np.nan)
+    # Dividendes acquis entre l'achat (clôture t) et la vente : séances t + 1 à celle de la vente, comprise.
+    n = len(opens)
     paid = np.zeros(opens.shape) if cash is None else _paid(cash, close).to_numpy(dtype=float)
-    out[1:] = (sale + paid[1:]) / closes[:-1] - 1          # dividende détaché à l'ouverture qui suit l'achat
+    accrued = np.vstack([np.zeros((1, opens.shape[1])), np.cumsum(paid, axis=0)])   # accrued[s] : séances < s
+    rank = np.where(np.isfinite(steps), np.arange(2 * n)[:, None], 2 * n)
+    first = np.minimum.accumulate(rank[::-1], axis=0)[::-1]                          # premier prix valide dès l'instant
+    session = np.where(first[2::2] < 2 * n, first[2::2] // 2, n - 1)                  # vente après la clôture t (ou dernière séance)
+    upto = np.take_along_axis(accrued, session + 1, axis=0)                           # jusqu'à cette séance comprise
+    dividends = (upto - accrued[1:n]) / closes[:-1]          # ligne t : achat à la clôture t
+    out[1:] = sale / closes[:-1] - 1 + dividends
     if exit_return is not None:
         gone = np.isnan(sale) & np.isfinite(closes[:-1])
         fallback = np.broadcast_to(exit_return.reindex(close.columns).to_numpy(dtype=float), gone.shape)
-        out[1:][gone] = fallback[gone]
+        out[1:][gone] = fallback[gone] + dividends[gone]
     return pd.DataFrame(out, index=close.index, columns=close.columns)
 
 
@@ -195,7 +203,7 @@ class NightBook:
 
 
 def night_account(open_, close, members, exit_return=None, alert=None, doubtful=None, slots=None,
-                  buy_cost=0.0, sell_cost=0.0, cash=None):
+                  buy_cost=0.0, sell_cost=0.0, cash=None, operation=None):
     """Compte du portage de nuit, séance par séance, en argent.
 
     **Ordres, décidés avant 15 h 50 sans aucune information tardive.** Chaque soir, un achat pour chaque titre du
@@ -211,8 +219,10 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
 
     **Mesures, appliquées au même journal d'ordres** (mêmes titres, mêmes montants) :
     - prix tels quels : le compte lui-même ;
-    - prudente : pour un lot qui touche une séance d'`alert` (achat, vente ou entre les deux), le gain réalisé, sortie
-      de cote comprise, est retiré du capital ; une perte est gardée ;
+    - prudente : pour un lot qui touche une séance d'`alert` (achat, vente ou entre les deux), ou qui est détenu
+      pendant une nuit d'`operation` (opération sur titres non résolue, qui porte sur la nuit menant à la séance et
+      non sur un achat fait à sa clôture), le gain réalisé, sortie de cote et dividendes compris, est retiré du
+      capital ; une perte est gardée ;
     - nuits douteuses perdues : un lot détenu à l'ouverture d'une séance `doubtful` est supposé perdre sa mise.
 
     Le montant de chaque ordre se fixe sur les ordres envoyés, pas sur ceux qui seront exécutés : la part d'un ordre
@@ -226,6 +236,7 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
     paid = np.zeros(opens.shape) if cash is None else _paid(cash, open_)[columns].to_numpy(dtype=float)
     zero = np.zeros(opens.shape, dtype=bool)
     flagged = zero if alert is None else alert[columns].to_numpy()
+    overnight = zero if operation is None else operation[columns].to_numpy()
     doubt = zero if doubtful is None else doubtful[columns].to_numpy()
     exits = np.full(len(columns), np.nan) if exit_return is None else exit_return.reindex(columns).to_numpy(dtype=float)
     last_step = _last_valid_step(opens, closes)
@@ -251,7 +262,7 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
         new_cross = held & doubt[t] & ~crossed
         lots += int(new_cross.sum())
         crossed |= new_cross
-        touched |= held & flagged[t]
+        touched |= held & (flagged[t] | overnight[t])
         received[held] += paid[t][held] / entry[held]
         sold = held & np.isfinite(opens[t])
         sell(sold, np.where(sold, opens[t] / entry, 1.0), sell_cost)
