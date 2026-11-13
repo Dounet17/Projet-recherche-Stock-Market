@@ -1,0 +1,687 @@
+{
+  "lectures_filtrees": [
+    {
+      "fichier": "securities_dev.parquet",
+      "lignes": 18745,
+      "filtre": "None"
+    },
+    {
+      "fichier": "prices_dev.parquet",
+      "lignes": 20934736,
+      "filtre": "((ts_utc >= 2016-01-01 00:00:00.000000Z) and (ts_utc < 2025-01-01 00:00:00.000000Z))"
+    },
+    {
+      "fichier": "cash_dividends_dev.parquet",
+      "lignes": 281068,
+      "filtre": "((ex_date >= 2016-01-01 00:00:00.000000) and (ex_date < 2025-01-01 00:00:00.000000))"
+    },
+    {
+      "fichier": "corporate_actions_dev.parquet",
+      "lignes": 12132,
+      "filtre": "((((((is_null(ex_date, {nan_is_null=false}) or ((ex_date >= \"2016-01-01\") and (ex_date < \"2025-01-01\"))) and (is_null(process_date, {nan_is_null=false}) or ((process_date >= \"2016-01-01\") and (process_date < \"2025-01-01\")))) and (is_null(effective_date, {nan_is_null=false}) or ((effective_date >= \"2"
+    },
+    {
+      "fichier": "auction_prices.parquet",
+      "lignes": 3071285,
+      "filtre": "((date >= 2016-01-01 00:00:00.000000) and (date < 2025-01-01 00:00:00.000000))"
+    },
+    {
+      "fichier": "news_links.parquet",
+      "lignes": 1350331,
+      "filtre": "is_in(id, {value_set=int64:[\n  10970872,\n  10970873,\n  10970877,\n  10970900,\n  10970948,\n  10970533,\n  10971221,\n  10971231,\n  10971239,\n  10971250,\n  ...\n  42751147,\n  42751313,\n  42751367,\n  42751455,\n  42751469,\n  42751499,\n  42751615,\n  42751851,\n  42752588,\n  42753363\n], null_matching_behavior="
+    },
+    {
+      "fichier": "news_scored.parquet",
+      "lignes": 949850,
+      "filtre": "((available_at >= 2016-01-01 00:00:00.000000Z) and (available_at < 2025-01-01 00:00:00.000000Z))"
+    },
+    {
+      "fichier": "calendar.parquet",
+      "lignes": 1761,
+      "filtre": "((date >= 2016-01-01 00:00:00.000000) and (date < 2025-01-01 00:00:00.000000))"
+    },
+    {
+      "fichier": "securities_dev.parquet",
+      "lignes": 18745,
+      "filtre": "None"
+    },
+    {
+      "fichier": "cash_dividends_dev.parquet",
+      "lignes": 281068,
+      "filtre": "((ex_date >= 2016-01-01 00:00:00.000000) and (ex_date < 2025-01-01 00:00:00.000000))"
+    },
+    {
+      "fichier": "prices_dev.parquet",
+      "lignes": 20934736,
+      "filtre": "((ts_utc >= 2016-01-01 00:00:00.000000Z) and (ts_utc < 2025-01-01 00:00:00.000000Z))"
+    },
+    {
+      "fichier": "corporate_actions_dev.parquet",
+      "lignes": 12132,
+      "filtre": "((((((is_null(ex_date, {nan_is_null=false}) or ((ex_date >= \"2016-01-01\") and (ex_date < \"2025-01-01\"))) and (is_null(process_date, {nan_is_null=false}) or ((process_date >= \"2016-01-01\") and (process_date < \"2025-01-01\")))) and (is_null(effective_date, {nan_is_null=false}) or ((effective_date >= \"2"
+    },
+    {
+      "fichier": "auction_prices.parquet",
+      "lignes": 3071285,
+      "filtre": "((date >= 2016-01-01 00:00:00.000000) and (date < 2025-01-01 00:00:00.000000))"
+    }
+  ],
+  "effectifs": {
+    "seances": 2264,
+    "premiere": "2016-01-04",
+    "derniere": "2024-12-31",
+    "admissibles_par_mois": {
+      "min": 0.0,
+      "50%": 555.0,
+      "max": 766.0
+    },
+    "seances_d_alerte_admissibles": 7,
+    "seances_a_ajustement_douteux_admissibles": 5,
+    "nuits_d_operation_admissibles": 148,
+    "nuits_de_dividende_documente_admissibles": 13593,
+    "dont_dividende_de_plus_de_2_pourcents": 305,
+    "paniers": {
+      "H22a": {
+        "score": "attention (rangs de la volatilité et du nombre de news)",
+        "premier_achat": "2018-02-01",
+        "taille_quintile_haut": {
+          "min": 91.0,
+          "50%": 117.0,
+          "max": 153.0
+        },
+        "titres_distincts_top10": 191,
+        "achats_top10_un_jour_d_alerte": 0,
+        "nuits_top10_a_ajustement_douteux": 0,
+        "part_des_nuits_top10_au_prix_d_enchere": 0.9960322024151811,
+        "enchere_d_ouverture_usd_top10": {
+          "mediane": 4657704.96,
+          "p5": 598140.585,
+          "p1": 296420.3874
+        }
+      },
+      "H22b": {
+        "score": "volatilité sur 60 séances",
+        "premier_achat": "2016-04-01",
+        "taille_quintile_haut": {
+          "min": 76.0,
+          "50%": 112.0,
+          "max": 153.0
+        },
+        "titres_distincts_top10": 310,
+        "achats_top10_un_jour_d_alerte": 0,
+        "nuits_top10_a_ajustement_douteux": 0,
+        "part_des_nuits_top10_au_prix_d_enchere": 0.9832879200726612,
+        "enchere_d_ouverture_usd_top10": {
+          "mediane": 1412834.72,
+          "p5": 303350.624,
+          "p1": 132703.0766
+        }
+      },
+      "H23": {
+        "score": "rendement de nuit des 20 dernières séances",
+        "premier_achat": "2016-02-01",
+        "taille_quintile_haut": {
+          "min": 76.0,
+          "50%": 112.0,
+          "max": 153.0
+        },
+        "titres_distincts_top10": 551,
+        "achats_top10_un_jour_d_alerte": 0,
+        "nuits_top10_a_ajustement_douteux": 0,
+        "part_des_nuits_top10_au_prix_d_enchere": 0.9896167557932264,
+        "enchere_d_ouverture_usd_top10": {
+          "mediane": 1788699.5,
+          "p5": 343274.5805,
+          "p1": 158758.3095
+        }
+      }
+    },
+    "part_des_seances_admissibles_au_prix_d_enchere": 0.9954096411800836
+  },
+  "lots_sans_rendements": {
+    "H22a": {
+      "achats_comptes_sans_montants": 17344,
+      "achats_apres_operation_penalises": 5,
+      "dividendes_apres_premiere_nuit_du_lot": 0,
+      "details_alertes": [
+        {
+          "date": "2022-07-22",
+          "security_id": "GME#0"
+        },
+        {
+          "date": "2022-08-22",
+          "security_id": "AMC#0"
+        },
+        {
+          "date": "2022-08-25",
+          "security_id": "TSLA#0"
+        },
+        {
+          "date": "2024-06-10",
+          "security_id": "NVDA#0"
+        },
+        {
+          "date": "2024-10-01",
+          "security_id": "SMCI#1"
+        }
+      ]
+    },
+    "H22b": {
+      "achats_comptes_sans_montants": 21720,
+      "achats_apres_operation_penalises": 0,
+      "dividendes_apres_premiere_nuit_du_lot": 0,
+      "details_alertes": []
+    },
+    "H23": {
+      "achats_comptes_sans_montants": 22324,
+      "achats_apres_operation_penalises": 5,
+      "dividendes_apres_premiere_nuit_du_lot": 0,
+      "details_alertes": [
+        {
+          "date": "2018-11-28",
+          "security_id": "ITUB#0"
+        },
+        {
+          "date": "2020-08-31",
+          "security_id": "TSLA#0"
+        },
+        {
+          "date": "2023-09-20",
+          "security_id": "NVO#0"
+        },
+        {
+          "date": "2024-07-15",
+          "security_id": "AVGO#0"
+        },
+        {
+          "date": "2024-08-08",
+          "security_id": "MSTR#0"
+        }
+      ]
+    }
+  },
+  "dividendes_resolus_mais_diagnostics_conserves": {
+    "alertes": 29,
+    "ajustements_douteux": 29,
+    "details_douteux": [
+      {
+        "date": "2016-04-26",
+        "security_id": "MXPT#0"
+      },
+      {
+        "date": "2016-12-12",
+        "security_id": "PN#0"
+      },
+      {
+        "date": "2017-01-05",
+        "security_id": "VATE#0"
+      },
+      {
+        "date": "2017-02-06",
+        "security_id": "ALT#0"
+      },
+      {
+        "date": "2017-05-25",
+        "security_id": "FBRC#0"
+      },
+      {
+        "date": "2017-09-12",
+        "security_id": "FWP#0"
+      },
+      {
+        "date": "2018-02-02",
+        "security_id": "ACTA#0"
+      },
+      {
+        "date": "2018-03-01",
+        "security_id": "ASFI#0"
+      },
+      {
+        "date": "2018-06-25",
+        "security_id": "ATV#0"
+      },
+      {
+        "date": "2018-07-10",
+        "security_id": "KDP#0"
+      },
+      {
+        "date": "2018-08-15",
+        "security_id": "SIGM#0"
+      },
+      {
+        "date": "2019-04-23",
+        "security_id": "TST#0"
+      },
+      {
+        "date": "2019-06-03",
+        "security_id": "CYOU#0"
+      },
+      {
+        "date": "2019-09-03",
+        "security_id": "CMCT#0"
+      },
+      {
+        "date": "2019-10-24",
+        "security_id": "SMTA#0"
+      },
+      {
+        "date": "2019-12-27",
+        "security_id": "SPRT#0"
+      },
+      {
+        "date": "2020-03-18",
+        "security_id": "BCRH#0"
+      },
+      {
+        "date": "2020-12-23",
+        "security_id": "FENG#0"
+      },
+      {
+        "date": "2021-10-08",
+        "security_id": "MIC#0"
+      },
+      {
+        "date": "2021-10-29",
+        "security_id": "RVI#0"
+      },
+      {
+        "date": "2022-01-19",
+        "security_id": "RVI#0"
+      },
+      {
+        "date": "2022-08-30",
+        "security_id": "RBCN#0"
+      },
+      {
+        "date": "2022-12-22",
+        "security_id": "MTBL#0"
+      },
+      {
+        "date": "2023-03-30",
+        "security_id": "HEPS#0"
+      },
+      {
+        "date": "2023-04-18",
+        "security_id": "VHC#0"
+      },
+      {
+        "date": "2023-12-26",
+        "security_id": "MBI#0"
+      },
+      {
+        "date": "2024-06-04",
+        "security_id": "LU#0"
+      },
+      {
+        "date": "2024-09-03",
+        "security_id": "DOYU#0"
+      },
+      {
+        "date": "2024-12-09",
+        "security_id": "EQC#0"
+      }
+    ],
+    "expositions_paniers": {
+      "H22a": {
+        "haut": {
+          "alertes": 0,
+          "douteux": 0,
+          "details": []
+        },
+        "bas": {
+          "alertes": 0,
+          "douteux": 0,
+          "details": []
+        },
+        "top10": {
+          "alertes": 0,
+          "douteux": 0,
+          "details": []
+        }
+      },
+      "H22b": {
+        "haut": {
+          "alertes": 0,
+          "douteux": 0,
+          "details": []
+        },
+        "bas": {
+          "alertes": 1,
+          "douteux": 1,
+          "details": [
+            {
+              "date": "2018-07-10",
+              "security_id": "KDP#0"
+            }
+          ]
+        },
+        "top10": {
+          "alertes": 0,
+          "douteux": 0,
+          "details": []
+        }
+      },
+      "H23": {
+        "haut": {
+          "alertes": 0,
+          "douteux": 0,
+          "details": []
+        },
+        "bas": {
+          "alertes": 1,
+          "douteux": 1,
+          "details": [
+            {
+              "date": "2018-07-10",
+              "security_id": "KDP#0"
+            }
+          ]
+        },
+        "top10": {
+          "alertes": 0,
+          "douteux": 0,
+          "details": []
+        }
+      }
+    }
+  },
+  "ecarts_rattachement": {
+    "matrice_seule": [],
+    "recalcul_seul": []
+  },
+  "recalcul_independant": {
+    "dividendes_telecharges_dev": 281068,
+    "operations_dev_toutes_dates_filtrees": 12132,
+    "nuits_documentees_sans_quantite": 70737,
+    "nuits_resolues": 70469,
+    "nuits_resolues_differentes_de_la_matrice": 0,
+    "sauts_plus_2pct_avant": 8972,
+    "sauts_plus_2pct_resolus": 6550,
+    "sauts_plus_2pct_apres": 2422,
+    "nuits_documentees_sans_quantite_erreur_moins_01pct": 70141,
+    "nuits_avec_deux_encheres_verifiees": 24995,
+    "erreur_max_rendement_actionnaire": 6.661338147750939e-16,
+    "cas_KDP": [
+      {
+        "date": "2016-03-11 00:00:00",
+        "amount": 0.53,
+        "open_price": 91.65,
+        "prev_close": 92.12,
+        "actual": 0.0006513243595309692,
+        "error": 0.0
+      },
+      {
+        "date": "2016-06-10 00:00:00",
+        "amount": 0.53,
+        "open_price": 91.59,
+        "prev_close": 92.37,
+        "actual": -0.00270650644148529,
+        "error": 0.0
+      },
+      {
+        "date": "2016-09-09 00:00:00",
+        "amount": 0.53,
+        "open_price": 91.85,
+        "prev_close": 92.99,
+        "actual": -0.006559845144639032,
+        "error": 2.220446049250313e-16
+      },
+      {
+        "date": "2016-12-09 00:00:00",
+        "amount": 0.53,
+        "open_price": 87.17,
+        "prev_close": 87.73,
+        "actual": -0.00034195828108973814,
+        "error": 0.0
+      },
+      {
+        "date": "2017-03-10 00:00:00",
+        "amount": 0.58,
+        "open_price": 94.45,
+        "prev_close": 94.59,
+        "actual": 0.004651654508933234,
+        "error": 0.0
+      },
+      {
+        "date": "2017-06-12 00:00:00",
+        "amount": 0.58,
+        "open_price": 91.12,
+        "prev_close": 91.4,
+        "actual": 0.003282275711159688,
+        "error": 0.0
+      },
+      {
+        "date": "2017-09-13 00:00:00",
+        "amount": 0.58,
+        "open_price": 91.68,
+        "prev_close": 92.24,
+        "actual": 0.00021682567215974835,
+        "error": 0.0
+      },
+      {
+        "date": "2017-12-13 00:00:00",
+        "amount": 0.58,
+        "open_price": 93.33,
+        "prev_close": 94.16,
+        "actual": -0.0026550552251486392,
+        "error": 0.0
+      },
+      {
+        "date": "2018-03-20 00:00:00",
+        "amount": 0.58,
+        "open_price": 118.05,
+        "prev_close": 118.36,
+        "actual": 0.002281176072997493,
+        "error": 0.0
+      },
+      {
+        "date": "2018-07-10 00:00:00",
+        "amount": 103.75,
+        "open_price": 20.5,
+        "prev_close": 123.66,
+        "actual": 0.0047711466925441925,
+        "error": 0.0
+      },
+      {
+        "date": "2018-10-04 00:00:00",
+        "amount": 0.15,
+        "open_price": 22.68,
+        "prev_close": 22.83,
+        "actual": 0.0,
+        "error": 0.0
+      },
+      {
+        "date": "2019-01-03 00:00:00",
+        "amount": 0.15,
+        "open_price": 25.08,
+        "prev_close": 25.28,
+        "actual": -0.001977848101265778,
+        "error": 2.220446049250313e-16
+      },
+      {
+        "date": "2019-04-04 00:00:00",
+        "amount": 0.15,
+        "open_price": 27.51,
+        "prev_close": 27.6,
+        "actual": 0.0021739130434781373,
+        "error": 0.0
+      },
+      {
+        "date": "2019-07-03 00:00:00",
+        "amount": 0.15,
+        "open_price": 29.76,
+        "prev_close": 29.76,
+        "actual": 0.00504032258064524,
+        "error": 2.220446049250313e-16
+      },
+      {
+        "date": "2019-10-03 00:00:00",
+        "amount": 0.15,
+        "open_price": 26.95,
+        "prev_close": 26.91,
+        "actual": 0.007060572277963528,
+        "error": 0.0
+      },
+      {
+        "date": "2020-01-02 00:00:00",
+        "amount": 0.15,
+        "open_price": 28.89,
+        "prev_close": 28.95,
+        "actual": 0.0031088082901553626,
+        "error": 0.0
+      },
+      {
+        "date": "2020-04-02 00:00:00",
+        "amount": 0.15,
+        "open_price": 23.35,
+        "prev_close": 23.66,
+        "actual": -0.006762468300929747,
+        "error": 1.1102230246251565e-16
+      },
+      {
+        "date": "2020-07-01 00:00:00",
+        "amount": 0.15,
+        "open_price": 28.36,
+        "prev_close": 28.4,
+        "actual": 0.0038732394366198797,
+        "error": 2.220446049250313e-16
+      },
+      {
+        "date": "2020-10-01 00:00:00",
+        "amount": 0.15,
+        "open_price": 27.59,
+        "prev_close": 27.6,
+        "actual": 0.005072463768116098,
+        "error": 2.220446049250313e-16
+      },
+      {
+        "date": "2021-01-07 00:00:00",
+        "amount": 0.15,
+        "open_price": 31.33,
+        "prev_close": 31.76,
+        "actual": -0.008816120906801173,
+        "error": 0.0
+      },
+      {
+        "date": "2021-03-31 00:00:00",
+        "amount": 0.15,
+        "open_price": 34.81,
+        "prev_close": 34.91,
+        "actual": 0.001432254368376018,
+        "error": 0.0
+      },
+      {
+        "date": "2021-06-30 00:00:00",
+        "amount": 0.1875,
+        "open_price": 35.14,
+        "prev_close": 35.24,
+        "actual": 0.0024829738933029866,
+        "error": 0.0
+      },
+      {
+        "date": "2021-09-30 00:00:00",
+        "amount": 0.1875,
+        "open_price": 34.59,
+        "prev_close": 34.64,
+        "actual": 0.003969399538106266,
+        "error": 0.0
+      },
+      {
+        "date": "2022-01-05 00:00:00",
+        "amount": 0.1875,
+        "open_price": 36.93,
+        "prev_close": 37.26,
+        "actual": -0.003824476650563846,
+        "error": 3.3306690738754696e-16
+      },
+      {
+        "date": "2022-03-31 00:00:00",
+        "amount": 0.1875,
+        "open_price": 38.15,
+        "prev_close": 38.15,
+        "actual": 0.004914809960681499,
+        "error": 0.0
+      },
+      {
+        "date": "2022-06-30 00:00:00",
+        "amount": 0.1875,
+        "open_price": 35.36,
+        "prev_close": 35.68,
+        "actual": -0.0037135650224211503,
+        "error": 3.3306690738754696e-16
+      },
+      {
+        "date": "2022-09-29 00:00:00",
+        "amount": 0.2,
+        "open_price": 36.49,
+        "prev_close": 36.57,
+        "actual": 0.003281378178835226,
+        "error": 0.0
+      },
+      {
+        "date": "2023-01-05 00:00:00",
+        "amount": 0.2,
+        "open_price": 35.35,
+        "prev_close": 35.84,
+        "actual": -0.008091517857142794,
+        "error": 0.0
+      },
+      {
+        "date": "2023-03-30 00:00:00",
+        "amount": 0.2,
+        "open_price": 35.2,
+        "prev_close": 35.29,
+        "actual": 0.0031170303202039396,
+        "error": 2.220446049250313e-16
+      },
+      {
+        "date": "2023-06-29 00:00:00",
+        "amount": 0.2,
+        "open_price": 30.57,
+        "prev_close": 30.9,
+        "actual": -0.004207119741100329,
+        "error": 0.0
+      },
+      {
+        "date": "2023-09-28 00:00:00",
+        "amount": 0.215,
+        "open_price": 31.56,
+        "prev_close": 31.67,
+        "actual": 0.003315440479949139,
+        "error": 2.220446049250313e-16
+      },
+      {
+        "date": "2024-01-04 00:00:00",
+        "amount": 0.215,
+        "open_price": 32.33,
+        "prev_close": 32.59,
+        "actual": -0.001380791653881941,
+        "error": 3.3306690738754696e-16
+      },
+      {
+        "date": "2024-03-27 00:00:00",
+        "amount": 0.215,
+        "open_price": 30.54,
+        "prev_close": 30.73,
+        "actual": 0.0008135372600066582,
+        "error": 2.220446049250313e-16
+      },
+      {
+        "date": "2024-06-28 00:00:00",
+        "amount": 0.215,
+        "open_price": 33.87,
+        "prev_close": 34.12,
+        "actual": -0.001025791324736014,
+        "error": 1.1102230246251565e-16
+      },
+      {
+        "date": "2024-09-27 00:00:00",
+        "amount": 0.23,
+        "open_price": 37.5,
+        "prev_close": 37.53,
+        "actual": 0.00532907007727168,
+        "error": 2.220446049250313e-16
+      }
+    ]
+  }
+}
