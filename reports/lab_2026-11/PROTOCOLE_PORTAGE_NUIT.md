@@ -238,3 +238,32 @@ Source : la quatrième relecture (`night/AUDIT_CODE_CODEX_4.md`) : B4 et B5 corr
 
 Sur 2016-2024, 468 nuits admissibles dépassent 2 % de variation du facteur, dont 108 plus de 25 % (surtout des fractionnements). L'étude est relancée avec `--correction causal3`.
 
+
+**Résultat de cet amendement** (`night/summary_causal3.json`, détail dans `RESULTATS_PORTAGE_NUIT.md`) : verdicts inchangés, H23 de nuit 26 341, panier conservé 22 880, coût d'équilibre 1,40 pb.
+
+## Quatrième amendement du 13/11/2026 : dividendes documentés
+
+Source : le troisième tour du débat avec Astra (`night/DEBAT_VALIDATION_ASTRA.md`, 13/11/2026), qui recommande de corriger la mesure économique avec des distributions documentées plutôt que de garder une erreur connue dans le capital. **Correction d'un constat faux du troisième amendement** : le fichier des opérations ne contient aucun dividende en numéraire parce que son téléchargeur (`download_universe_gaps.py`) ne les demandait pas, pas parce qu'Alpaca n'en fournit pas. Décidé avant toute lecture de 2025-2026 et avant tout calcul de rendement de cette version ; les paniers seuls ont été comparés (essai à blanc).
+
+**Données.** `data/universe/cash_dividends_dev.parquet` (`reports/download_cash_dividends.py`) : 281 068 dividendes en numéraire d'Alpaca, détachement du 01/01/2016 au 31/12/2024, fichier séparé (celui des opérations, épinglé par l'étude P/E, n'est pas réécrit). Le champ `special` n'est pas fiable (faux pour les 103,75 USD de DPS / KDP) et n'est pas utilisé.
+
+**Constats, sans rendement de stratégie.** Le facteur du fournisseur traite un dividende D comme un détachement rétroactif : le rapport des facteurs de part et d'autre du détachement vaut 1 / (1 − D / clôture de la veille), à 0,1 % près pour 99 % des 71 092 nuits à dividende documenté sans opération de quantité. Sur les 8 972 nuits (tous titres retenus) où le facteur varie de plus de 2 %, 6 582 sont des dividendes documentés et confirmés, 1 976 des opérations de quantité documentées (fractionnements, distributions d'actions, scissions, fusions), 57 les deux, 319 rien de documenté.
+
+**Règle.** Une nuit est **à dividende documenté** quand, à la date de détachement :
+- un dividende en numéraire d'Alpaca porte sur un symbole du titre : son symbole ou un alias qui ne désigne aucun autre titre (le dividende de KDP est publié sous DPS) ; une date où le titre reçoit des dividendes sous deux symboles reste non résolue ;
+- aucune opération de quantité documentée ne tombe ce jour-là (un changement de nom ne compte pas) ;
+- le rapport des facteurs confirme le montant à 0,5 % près, ce qui empêche un rattachement erroné d'inventer un dividende.
+
+Pour ces nuits seulement :
+1. le saut est retiré du facteur : les prix d'exécution gardent cette nuit-là leur rapport brut, et D, exprimé dans les unités des prix, est versé au détenteur de la clôture précédente. Le rendement de nuit devient (P1 + D) / P0 − 1, prix d'enchère bruts, D documenté et non déduit du facteur ;
+2. **une seule définition du score** : le score H23 et la volatilité de H22 utilisent ce rendement de l'actionnaire ; le montant et la date de détachement sont annoncés avant la formation mensuelle ;
+3. **même comptabilité partout** : compte de nuit, panier conservé (le rendement de clôture à clôture traverse aussi le détachement), quintiles et test d'existence, mesure aux prix des barres ;
+4. ces nuits ne sont plus des nuits d'opération : la mesure prudente ne les traite plus comme des alertes.
+
+Les autres nuits où le facteur varie encore de plus de 2 % restent des **opérations non résolues**, traitées comme au troisième amendement (hors des scores, alertes en mesure prudente) : 148 nuits admissibles au lieu de 468. Les opérations de quantité ne sont pas recalculées : le facteur du fournisseur les traite correctement quand elles ne sont que des changements de quantité, mais aucune vérification de leur montant n'est faite ici.
+
+**Convention de trésorerie.** Le dividende est encaissé, sans frais, avec le produit de la vente du lot (en pratique l'ouverture de la séance de détachement) ; dans le panier conservé, il est réinvesti le jour même. Le paiement réel arrive plus tard (date de paiement connue pour 63 % des lignes) : cette avance de trésorerie est ignorée, ce qui avantage légèrement les deux portefeuilles.
+
+**Lancement.** Une seule relance, `--correction dividendes`, après relecture du code par Sol (règle 4), qui portera aussi sur les commits `dc3d678` et `973304b`. La règle de passage s'applique telle quelle : si H23 ne passe plus, c'est le résultat, et la règle n'est pas retouchée. L'essai à blanc change 4 lignes des paniers H23 sur 1 070 (ZIM, FANG et PBR entrent, WMB, EPAM, BEKE et LVS sortent ; GEN entre) et 1 de H22b.
+
+**Pour la validation 2025-2026** : le même téléchargement de dividendes devra être fait, dans le cache séparé de la validation, avec les mêmes règles.

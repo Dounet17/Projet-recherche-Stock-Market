@@ -475,6 +475,55 @@ class Data(unittest.TestCase):
         self.assertGreater(ns.volatility_score(long).iloc[-1, 0], 0.1)                          # la chute compte
         self.assertEqual(ns.volatility_score(long, jump).iloc[-1, 0], 0.0)                      # écartée du score
 
+    def kdp(self, rate, quantity=False, symbol="A", alias=()):
+        """Cas KDP avec un dividende documenté de `rate` sous `symbol` ; rend le panneau chargé."""
+        close = pd.DataFrame({"A#0": 123.66}, index=self.dates)
+        close.iloc[20:, 0] = 20.50
+        factor = pd.DataFrame(1.0, index=self.dates, columns=close.columns)
+        factor.iloc[:20, 0] = (123.66 - 103.75) / 123.66
+        prices, securities, auctions = write_market(self.folder.name, close, close.copy(), factor=factor)
+        table = pd.read_parquet(securities)
+        table["alias_symbols"] = [np.array(alias, dtype=object)]
+        table.to_parquet(securities, index=False)
+        folder = Path(self.folder.name)
+        pd.DataFrame({"symbol": [symbol], "ex_date": [self.dates[20]], "rate": [rate]}).to_parquet(folder / "div.parquet")
+        actions = pd.DataFrame({"kind": ["forward_splits" if quantity else "name_changes"], "symbol": ["A"],
+                                "ex_date": [self.dates[20].date().isoformat()]})
+        actions.to_parquet(folder / "actions.parquet")
+        return self.nd.load_panel(prices, securities, auctions, min_price=5.0, min_dollar_volume=1e6,
+                                  dividends_path=folder / "div.parquet", actions_path=folder / "actions.parquet")
+
+    def test_a_documented_dividend_gives_the_shareholder_return(self):
+        for symbol, alias in (("A", ()), ("OLD", ("OLD",))):              # aussi sous un ancien symbole (DPS)
+            panel = self.kdp(103.75, symbol=symbol, alias=alias)
+            self.assertFalse(panel.factor_jump.any().any())                # résolu : plus une opération inconnue
+            self.assertAlmostEqual(panel.cash.iloc[20, 0], 103.75)
+            self.assertEqual(int(panel.cash.notna().sum().sum()), 1)
+            night, _ = ns.night_day(panel.open, panel.close, cash=panel.cash)
+            self.assertAlmostEqual(night.iloc[20, 0], (20.50 + 103.75) / 123.66 - 1, places=9)
+            self.assertAlmostEqual(night.iloc[21, 0], 0.0)
+            held = ns.close_to_close(panel.close, cash=panel.cash)
+            self.assertAlmostEqual(held.iloc[20, 0], (20.50 + 103.75) / 123.66 - 1, places=9)
+
+    def test_an_unconfirmed_dividend_stays_an_unresolved_operation(self):
+        for panel in (self.kdp(50.0), self.kdp(103.75, quantity=True), self.kdp(103.75, symbol="ZZZ")):
+            self.assertTrue(panel.factor_jump.iloc[20, 0])
+            self.assertTrue(panel.cash.isna().all().all())
+
+    def test_the_accounts_collect_the_dividend(self):
+        panel = self.kdp(103.75)
+        members = pd.DataFrame(False, index=self.dates, columns=panel.close.columns)
+        members.iloc[19] = True                                            # achat la veille du détachement
+        book = ns.night_account(panel.open, panel.close, members, slots=1, cash=panel.cash)
+        self.assertAlmostEqual((1 + book.returns).prod(), (20.50 + 103.75) / 123.66, places=9)
+        self.assertAlmostEqual(book.prudent.iloc[-1], (20.50 + 103.75) / 123.66, places=9)
+        alert = pd.DataFrame(True, index=self.dates, columns=panel.close.columns)
+        flagged = ns.night_account(panel.open, panel.close, members, alert=alert, slots=1, cash=panel.cash)
+        self.assertAlmostEqual(flagged.prudent.iloc[-1], 1.0, places=9)    # gain retiré, dividende compris
+        hold = pd.DataFrame(True, index=self.dates, columns=panel.close.columns)
+        basket = ns.basket_account(panel.close, hold, slots=1, cash=panel.cash)
+        self.assertAlmostEqual((1 + basket).prod(), (20.50 + 103.75) / 123.66, places=9)
+
     def test_a_doubtful_adjustment_is_flagged_on_its_own_session(self):
         close = pd.DataFrame({"A#0": 100.0}, index=self.dates)
         factor = pd.DataFrame(1.0, index=self.dates, columns=close.columns)

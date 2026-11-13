@@ -9,11 +9,18 @@ qui les suivent : cette neutralisation mêle la décision et la mesure. Ici troi
   être une transaction isolée, est écartée hors de [1/3, 3] fois la clôture brute.
 - **Alerte** (`alert`) : séance `suspect_print` du nettoyage. Certaines alertes dépendent du lendemain : elles ne
   servent donc **jamais** à une décision, seulement à une seconde mesure prudente du résultat.
-- **Opération sur titres** (`factor_jump`) : la nuit change le facteur d'ajustement de plus de 2 %. Pour un
-  dividende D, le facteur du fournisseur donne P1 / (P0 - D) au lieu du rendement de l'actionnaire (P1 + D) / P0,
-  très différent pour un dividende exceptionnel (KDP, juillet 2018). Le fichier des opérations ne contient aucun
-  dividende en numéraire : on ne peut pas les distinguer d'un fractionnement. Ces nuits sortent donc des scores,
-  et la mesure prudente les traite comme des alertes. Connu à la date d'effet, annoncée d'avance.
+- **Dividende documenté** (`cash`) : le facteur du fournisseur traite un dividende D comme un détachement
+  rétroactif, rapport des facteurs 1 / (1 - D / clôture de la veille) (vérifié à 0,1 % près sur 99 % des 71 092
+  nuits à dividende documenté de 2016-2024). Le rendement de nuit qu'il donne vaut donc P1 / (P0 - D) au lieu du
+  rendement de l'actionnaire (P1 + D) / P0, très différent pour un dividende exceptionnel (KDP, juillet 2018). Une
+  nuit est **résolue** quand un dividende en numéraire d'Alpaca (`cash_dividends_dev.parquet`) porte sur un symbole
+  du titre (symbole ou alias non ambigu) à cette date de détachement, qu'aucune opération de quantité documentée
+  ne tombe le même jour, et que le rapport des facteurs confirme le montant à 0,5 % près. Son saut est alors retiré
+  du facteur (les prix gardent leur rapport brut cette nuit-là) et D, dans les unités des prix, est versé au
+  détenteur de la veille. Le montant et la date de détachement sont annoncés d'avance.
+- **Opération sur titres non résolue** (`factor_jump`) : la nuit change encore le facteur de plus de 2 % après ce
+  retrait (fractionnement, scission, fusion, dividende non documenté). Ces nuits sortent des scores et la mesure
+  prudente les traite comme des alertes. Connu à la date d'effet, annoncée d'avance.
 - **Ajustement douteux** (`undetermined`) : alerte dont le rendement brut et le rendement ajusté diffèrent de plus
   de 0,5 sans opération connue. Il dépend lui aussi d'informations tardives (opérations jusqu'à 7 jours après, ou
   lendemain) : il ne sert qu'aux mesures, jamais aux scores ni aux ordres.
@@ -27,6 +34,13 @@ import pandas as pd
 
 MISMATCH = 0.5                    # écart entre rendement brut et ajusté qui rend l'ajustement douteux
 FACTOR_JUMP = 0.02                # variation du facteur d'ajustement d'une séance à l'autre qui signale une opération
+DIVIDEND_TOLERANCE = 0.005        # écart relatif toléré entre le rapport des facteurs et celui qu'implique le dividende
+QUANTITY_ACTIONS = (               # opérations qui changent les quantités : (type, colonne du symbole, colonne de date)
+    ("forward_splits", "symbol", "ex_date"), ("reverse_splits", "symbol", "ex_date"),
+    ("stock_dividends", "symbol", "ex_date"), ("spin_offs", "source_symbol", "ex_date"),
+    ("unit_splits", "old_symbol", "effective_date"), ("unit_splits", "new_symbol", "effective_date"),
+    ("stock_mergers", "acquiree_symbol", "effective_date"), ("stock_mergers", "acquirer_symbol", "effective_date"),
+    ("stock_and_cash_mergers", "acquiree_symbol", "effective_date"), ("cash_mergers", "acquiree_symbol", "effective_date"))
 OPEN_GUARD = (1 / 3, 3.0)         # une ouverture de barre hors de cet intervalle autour de la clôture n'est pas un prix
 LIQUIDITY_WINDOW, LIQUIDITY_MIN = 20, 10
 
@@ -46,7 +60,8 @@ class NightPanel:
     traded: pd.DataFrame
     alert: pd.DataFrame
     undetermined: pd.DataFrame
-    factor_jump: pd.DataFrame       # la nuit qui mène à cette séance change le facteur de plus de 2 % (opération)
+    factor_jump: pd.DataFrame       # la nuit qui mène à cette séance change le facteur de plus de 2 % (opération non résolue)
+    cash: pd.DataFrame              # dividende documenté versé au détenteur de la veille, unités des prix ; NaN sinon
     eligible: pd.DataFrame
     exits: pd.DataFrame             # rendements de sortie des titres disparus : base, optimistic, pessimistic
     securities: pd.DataFrame
@@ -58,14 +73,46 @@ def _matrix(values, rows, cols, shape, fill=np.nan, dtype=float):
     return out
 
 
+def _symbol_owners(securities):
+    """Symbole ou alias -> titre, pour les seuls symboles qui ne désignent qu'un titre."""
+    aliases = securities[["security_id", "alias_symbols"]].explode("alias_symbols").dropna()
+    names = pd.concat([securities[["security_id", "symbol"]], aliases.rename(columns={"alias_symbols": "symbol"})])
+    names = names.drop_duplicates()
+    return names[~names.symbol.duplicated(keep=False)]
+
+
+def _documented(dividends_path, actions_path, securities, dates, columns):
+    """Dividendes en numéraire (montant brut) et opérations de quantité, en matrices séance x titre.
+
+    Une date où le titre reçoit des dividendes sous deux symboles différents reste non résolue (montant manquant).
+    """
+    owners = _symbol_owners(securities)
+    dividends = pd.read_parquet(dividends_path, columns=["symbol", "ex_date", "rate"])
+    dividends = dividends.assign(date=pd.to_datetime(dividends.ex_date)).merge(owners, on="symbol")
+    per_day = dividends.groupby(["security_id", "date"]).agg(rate=("rate", "sum"), symbols=("symbol", "nunique"))
+    per_day = per_day[per_day.symbols == 1].rate.unstack("security_id")
+    amount = per_day.reindex(index=dates, columns=columns).to_numpy(dtype=float)
+    actions = pd.read_parquet(actions_path)
+    events = [pd.DataFrame({"symbol": actions.loc[actions.kind == kind, symbol],
+                            "date": pd.to_datetime(actions.loc[actions.kind == kind, date])})
+              for kind, symbol, date in QUANTITY_ACTIONS if symbol in actions and date in actions]
+    events = pd.concat(events).dropna().merge(owners, on="symbol").drop_duplicates(["security_id", "date"])
+    quantity = pd.DataFrame(False, index=dates, columns=columns)
+    for name, day in zip(events.security_id, events.date):
+        if name in quantity.columns and day in quantity.index:
+            quantity.at[day, name] = True
+    return amount, quantity.to_numpy()
+
+
 def load_panel(prices_path, securities_path, auctions_path, types=("common", "adr"), symbols=None,
-               min_price=5.0, min_dollar_volume=100e6, end=None):
+               min_price=5.0, min_dollar_volume=100e6, end=None, dividends_path=None, actions_path=None):
     """Charge les prix nettoyés, les enchères et les fiches des titres, sans rien neutraliser.
 
     `eligible` : séance échangée, clôture brute d'au moins `min_price` et montant échangé médian sur 20 séances
     (10 au moins) d'au moins `min_dollar_volume`. Tout est connu à la clôture de la séance.
     """
     securities = pd.read_parquet(securities_path)
+    all_securities = securities
     selected = securities.security_type.isin(types) & ~securities.too_short
     if symbols is not None:
         selected &= securities.symbol.isin(symbols)
@@ -101,9 +148,20 @@ def load_panel(prices_path, securities_path, auctions_path, types=("common", "ad
     previous = frame(raw_close).ffill().shift(1).to_numpy()          # dernière clôture brute échangée avant la séance
     raw_return = raw_close / previous - 1
     undetermined = alert & (np.abs(raw_return - adjusted_return) > MISMATCH)
-    # Une opération sur titres (dividende, fractionnement, scission) change le facteur à sa date d'effet, annoncée
-    # d'avance. Le rapport entre deux facteurs voisins ne dépend pas des opérations ultérieures.
+    # Une opération sur titres change le facteur à sa date d'effet, annoncée d'avance. Le rapport entre deux facteurs
+    # voisins ne dépend pas des opérations ultérieures. Un dividende documenté et confirmé est retiré du facteur.
     last_factor = frame(factor).ffill().shift(1).to_numpy()
+    step = factor / last_factor
+    cash = np.full(shape, np.nan)
+    if dividends_path is not None:
+        amount, quantity = _documented(dividends_path, actions_path, all_securities, dates, columns)
+        implied = 1 / (1 - amount / previous)
+        resolved = traded & ~quantity & np.isfinite(step) & (np.abs(step / implied - 1) <= DIVIDEND_TOLERANCE)
+        jumps = np.where(resolved, step, 1.0)
+        later = np.cumprod(jumps[::-1], axis=0)[::-1]                   # produit des sauts retirés à partir de t
+        factor = factor * np.vstack([later[1:], np.ones((1, shape[1]))])   # sauts strictement postérieurs à t
+        cash = np.where(resolved, amount * factor, np.nan)
+        last_factor = frame(factor).ffill().shift(1).to_numpy()
     factor_jump = traded & (np.abs(factor / last_factor - 1) > FACTOR_JUMP)
 
     ratio = raw_open / raw_close
@@ -132,4 +190,5 @@ def load_panel(prices_path, securities_path, auctions_path, types=("common", "ad
                       bar_close=frame(bar_close), raw_close=frame(raw_close), auction_open=frame(known["open"]),
                       auction_close=frame(known["close"]), auction_usd=usd.reindex(index=dates, columns=columns),
                       traded=frame(traded), alert=frame(alert), undetermined=frame(undetermined), factor_jump=frame(factor_jump),
+                      cash=frame(cash),
                       eligible=frame(eligible), exits=exits, securities=retained)

@@ -34,10 +34,14 @@ EXPECTED = {           # chemin relatif -> SHA-256 au gel du protocole
     "data/news/news_links.parquet": "4d7fe4152650453164a641ee2ebb0f190319857578a0b5ca78e600fd3c80f161",
     "data/calendar.parquet": "87d0bbb94b61e3f5d48d45bf5065ba921f45c5506bf2b03ebf683bf80cc76f03",
     "data/french/factors_data.parquet": "d5d5175d471a9b430cafa471a7fc7333704fc70c2354919a597cd8c2b974b0fe",
+    "data/universe/corporate_actions_dev.parquet": "e5a2238bfaf59f7ce2f420d4add4b4b77ebeb86b92981c04f95a3c23bd672a35",
+    "data/universe/cash_dividends_dev.parquet": "0ab5b2a613c251ffd8cb85923fefd079cbad4d9d5e0dd863f7dd6a748a4b773d",
 }
 PRICES = ROOT / "data" / "universe_clean" / "prices_dev.parquet"
 SECURITIES = ROOT / "data" / "universe_clean" / "securities_dev.parquet"
 AUCTIONS = ROOT / "data" / "night" / "auction_prices.parquet"
+DIVIDENDS = ROOT / "data" / "universe" / "cash_dividends_dev.parquet"      # quatrième amendement
+ACTIONS = ROOT / "data" / "universe" / "corporate_actions_dev.parquet"
 HYPOTHESES = ("H21", "H22", "H23")
 OUT = ROOT / "reports" / "lab_2026-11" / "night"
 START, END = "2018-01-02", "2024-12-31"            # fenêtre du capital, comme les autres études
@@ -71,9 +75,10 @@ def portfolios(members, slots, panel, day, exits, risk_free, alternatives=None):
     columns = members.columns[members.any()]            # mêmes résultats, calcul plus court
     members, open_, close, day = (frame[columns] for frame in (members, panel.open, panel.close, day))
     alert, doubtful = (panel.alert | panel.factor_jump)[columns], panel.undetermined[columns]
+    cash = panel.cash[columns]
 
     def night(buy, sell, exit_return=exits):
-        return ns.night_account(open_, close, members, exit_return, alert, doubtful, slots, buy, sell)
+        return ns.night_account(open_, close, members, exit_return, alert, doubtful, slots, buy, sell, cash)
 
     def measure(returns):
         return ns.performance(returns, risk_free, START, END)
@@ -82,7 +87,7 @@ def portfolios(members, slots, panel, day, exits, risk_free, alternatives=None):
     out = {"nuit_seule": {name: measure(book.returns) for name, book in books.items()}}
     buy, sell = COSTS["central"]
     central = books["central"]
-    held = ns.basket_account(close, members, exits, slots, buy)
+    held = ns.basket_account(close, members, exits, slots, buy, cash)
     out["panier_conserve"] = measure(held)
     out["jour_seul_placebo"] = measure(ns.leg_returns(day, members, slots, buy, sell))
     out["nuit_seule_prudente"] = {"capital_final": ns.window_capital(central.prudent, START, END)}
@@ -97,7 +102,7 @@ def portfolios(members, slots, panel, day, exits, risk_free, alternatives=None):
     out["nuit_moins_panier_par_seance"] = ns.mean_test((central.returns - held).loc[START:END])
     for label, alternative in (alternatives or {}).items():
         out[f"sorties_{label}"] = {"nuit_seule": measure(night(buy, sell, alternative).returns)["capital_final"],
-                                   "panier_conserve": measure(ns.basket_account(close, members, alternative, slots, buy))["capital_final"]}
+                                   "panier_conserve": measure(ns.basket_account(close, members, alternative, slots, buy, cash))["capital_final"]}
     return out
 
 
@@ -122,13 +127,13 @@ def prepare(panel, articles, links, close_utc):
     """Rendements, scores et paniers : tout ce qui est connu avant de regarder un rendement de stratégie.
 
     Aucune décision ne lit un diagnostic du nettoyage. Les scores écartent seulement les nuits d'opération sur titres,
-    connues à leur date d'effet. Les nuits à ajustement douteux ne sortent que des mesures (`night` et `day` rendus
+    connues à leur date d'effet ; une nuit de dividende documenté y entre avec le rendement de l'actionnaire. Les nuits à ajustement douteux ne sortent que des mesures (`night` et `day` rendus
     ici servent au test d'existence).
     """
-    signal_night, _ = ns.night_day(panel.open, panel.close, panel.factor_jump)
-    night, day = ns.night_day(panel.open, panel.close, panel.undetermined)
+    signal_night, _ = ns.night_day(panel.open, panel.close, panel.factor_jump, panel.cash)
+    night, day = ns.night_day(panel.open, panel.close, panel.undetermined, panel.cash)
     eligible = panel.eligible
-    volatility = ns.volatility_score(panel.close, panel.factor_jump)
+    volatility = ns.volatility_score(panel.close, panel.factor_jump, panel.cash)
     news = ns.news_score(ns.news_counts(articles, links, close_utc, panel.close.index, panel.close.columns))
     scores = {"H22a": ns.attention_score(volatility, news, eligible), "H22b": volatility, "H23": ns.past_night_score(signal_night)}
     groups = {key: {"haut": ns.monthly_members(score, eligible, ns.quantile(1 - ns.QUINTILE, 1.0)),
@@ -149,7 +154,11 @@ def describe(prep):
               "admissibles_par_mois": prep["everyone"][month_starts].sum(axis=1).describe()[["min", "50%", "max"]].to_dict(),
               "seances_d_alerte_admissibles": int((panel.alert & eligible).sum().sum()),
               "seances_a_ajustement_douteux_admissibles": int((panel.undetermined & eligible).sum().sum()),
-              "nuits_d_operation_admissibles": int((panel.factor_jump & eligible.shift(1, fill_value=False)).sum().sum()), "paniers": {}}
+              "nuits_d_operation_admissibles": int((panel.factor_jump & eligible.shift(1, fill_value=False)).sum().sum()),
+              "nuits_de_dividende_documente_admissibles": int((panel.cash.notna() & eligible.shift(1, fill_value=False)).sum().sum()),
+              "dont_dividende_de_plus_de_2_pourcents": int(((panel.cash / panel.close.shift(1) > 0.02)
+                                                            & eligible.shift(1, fill_value=False)).sum().sum()),
+              "paniers": {}}
     listing = []
     for key, parts in prep["groups"].items():
         first = parts["top10"].any(axis=1).idxmax()
@@ -180,9 +189,9 @@ def analyze(prep, risk_free):
     gap = night - day
     touching = panel.alert | panel.alert.shift(1, fill_value=False) | panel.factor_jump   # la nuit part de la veille
     prudent_gap = gap.mask(touching)
-    bar_night, bar_day = ns.night_day(panel.bar_open, panel.bar_close, panel.undetermined)
+    bar_night, bar_day = ns.night_day(panel.bar_open, panel.bar_close, panel.undetermined, panel.cash)
     # Sensibilité du test : la nuit va jusqu'à la vente réelle (ou la sortie de cote) quand l'ouverture manque.
-    deferred_gap = (ns.executed_night(panel.open, panel.close, exits["base"]) - day.fillna(0.0)).mask(panel.undetermined)
+    deferred_gap = (ns.executed_night(panel.open, panel.close, exits["base"], panel.cash) - day.fillna(0.0)).mask(panel.undetermined)
     common_only = eligible.copy()            # analyse secondaire : sans les titres étrangers (ADR)
     common_only.loc[:, (panel.securities.security_type != "common").reindex(eligible.columns).to_numpy()] = False
 
@@ -194,7 +203,7 @@ def analyze(prep, risk_free):
         top_prudent = ns.group_mean(prudent_gap, parts["haut"])
         book = portfolios(parts["top10"], ns.TOP_N, panel, day, exits["base"], risk_free, alternatives)
         bars = ns.night_account(panel.bar_open, panel.bar_close, parts["top10"], exits["base"], None, None, ns.TOP_N,
-                                *COSTS["central"]).returns
+                                *COSTS["central"], panel.cash).returns
         tests = halves(ns.group_spread(gap, parts["haut"], parts["bas"]))
         prudent = halves(ns.group_spread(prudent_gap, parts["haut"], parts["bas"]))
         p_values[key] = tests["tout"]["p"]
@@ -223,7 +232,7 @@ def analyze(prep, risk_free):
 def single_names(panel, risk_free):
     """Chaque titre de référence seul : TSLA (H21) et les trois indices cotés."""
     night_at_auction = panel.auction_close.shift(1, fill_value=False) & panel.auction_open
-    night, day = ns.night_day(panel.open, panel.close, panel.undetermined)
+    night, day = ns.night_day(panel.open, panel.close, panel.undetermined, panel.cash)
     touching = panel.alert | panel.alert.shift(1, fill_value=False) | panel.factor_jump
     out = {}
     for column, symbol in panel.securities.symbol.items():
@@ -257,7 +266,8 @@ def main(argv=None):
     ms.check_hashes(EXPECTED, ROOT)
     print("Empreintes conformes au gel.", flush=True)
 
-    panel = nd.load_panel(PRICES, SECURITIES, AUCTIONS, min_price=ns.MIN_PRICE, min_dollar_volume=ns.MIN_DOLLAR_VOLUME, end=END)
+    panel = nd.load_panel(PRICES, SECURITIES, AUCTIONS, min_price=ns.MIN_PRICE, min_dollar_volume=ns.MIN_DOLLAR_VOLUME, end=END,
+                          dividends_path=DIVIDENDS, actions_path=ACTIONS)
     links = pd.read_parquet(ROOT / "data" / "news" / "news_links.parquet")
     articles = pd.read_parquet(ROOT / "data" / "news" / "news_scored.parquet", columns=["id", "available_at"])
     prep = prepare(panel, articles, links, session_closes(panel.close.index))
@@ -274,7 +284,7 @@ def main(argv=None):
     risk_free = pd.read_parquet(ROOT / "data" / "french" / "factors_data.parquet").RF
     hypotheses, universe = analyze(prep, risk_free)
     refs = nd.load_panel(PRICES, SECURITIES, AUCTIONS, types=("common", "adr", "fund"), symbols=list(REFERENCES),
-                         min_price=0.0, min_dollar_volume=0.0, end=END)
+                         min_price=0.0, min_dollar_volume=0.0, end=END, dividends_path=DIVIDENDS, actions_path=ACTIONS)
     summary = {"effectifs": funnel, "hypotheses": hypotheses, "univers_admissible": universe,
                "titres_seuls": single_names(refs, risk_free)}
     name = f"summary_{args.correction}.json" if args.correction else "summary.json"

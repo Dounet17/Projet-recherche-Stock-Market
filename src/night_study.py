@@ -5,7 +5,8 @@ Protocole : `reports/lab_2026-11/PROTOCOLE_PORTAGE_NUIT.md`.
 Vocabulaire. La **nuit** d'une séance t va de la clôture de la séance précédente à l'ouverture de t ; le **jour** va de
 l'ouverture à la clôture de t. Un achat à l'enchère de clôture doit être envoyé avant 15 h 50 : un panier n'utilise
 donc que des données d'une séance terminée. Les matrices sont indexées par séance (lignes) et par titre (colonnes),
-en cours ajustés, manquants quand le prix n'est pas valide.
+en cours ajustés, manquants quand le prix n'est pas valide. `cash` donne, à la séance de détachement, le dividende
+documenté versé au détenteur de la clôture précédente, dans les unités des prix (manquant sans dividende).
 """
 
 from dataclasses import dataclass
@@ -27,17 +28,21 @@ CAPITAL = 10_000.0
 
 # --- Rendements ---------------------------------------------------------------------------------------------------
 
-def night_day(open_, close, undetermined=None):
+def _paid(cash, like):
+    return 0.0 if cash is None else cash.reindex_like(like).fillna(0.0)
+
+
+def night_day(open_, close, undetermined=None, cash=None):
     """Rendements de nuit et de jour ; manquants si un des deux prix manque ou si la veille n'a pas de clôture.
 
     `undetermined` : séances dont l'ajustement est douteux. La nuit qui y mène est alors inconnue ; le jour, calculé
     entre deux prix de la même séance, reste connu.
     """
-    night = open_ / close.shift(1) - 1
+    night = (open_ + _paid(cash, open_)) / close.shift(1) - 1
     return (night if undetermined is None else night.mask(undetermined)), close / open_ - 1
 
 
-def executed_night(open_, close, exit_return=None):
+def executed_night(open_, close, exit_return=None, cash=None):
     """Rendement d'un achat à chaque clôture jusqu'à sa vente, daté de la séance suivante.
 
     Ne sert qu'à une analyse de sensibilité du test d'existence : un portefeuille passe par `night_account`, qui
@@ -50,7 +55,8 @@ def executed_night(open_, close, exit_return=None):
     later = pd.DataFrame(steps).bfill().to_numpy()       # premier prix valide à partir de chaque instant
     sale = later[2::2]                                    # à partir de l'ouverture qui suit chaque clôture
     out = np.full(opens.shape, np.nan)
-    out[1:] = sale / closes[:-1] - 1
+    paid = np.zeros(opens.shape) if cash is None else _paid(cash, close).to_numpy(dtype=float)
+    out[1:] = (sale + paid[1:]) / closes[:-1] - 1          # dividende détaché à l'ouverture qui suit l'achat
     if exit_return is not None:
         gone = np.isnan(sale) & np.isfinite(closes[:-1])
         fallback = np.broadcast_to(exit_return.reindex(close.columns).to_numpy(dtype=float), gone.shape)
@@ -58,10 +64,10 @@ def executed_night(open_, close, exit_return=None):
     return pd.DataFrame(out, index=close.index, columns=close.columns)
 
 
-def close_to_close(close, exit_return=None):
+def close_to_close(close, exit_return=None, cash=None):
     """Rendement par séance d'un détenteur permanent ; le rendement de sortie tombe à la séance qui suit la dernière cote."""
     filled = close.ffill()
-    total = (filled / filled.shift(1) - 1).to_numpy(dtype=float, copy=True)
+    total = ((filled + _paid(cash, close)) / filled.shift(1) - 1).to_numpy(dtype=float, copy=True)
     if exit_return is not None:
         valid = close.notna().to_numpy()
         last = len(close) - 1 - valid[::-1].argmax(axis=0)
@@ -73,9 +79,9 @@ def close_to_close(close, exit_return=None):
 
 # --- Scores, connus à la clôture de la séance ---------------------------------------------------------------------
 
-def volatility_score(close, exclude=None):
+def volatility_score(close, exclude=None, cash=None):
     """Écart-type des rendements de clôture à clôture sur 60 séances ; `exclude` retire certaines séances du calcul."""
-    returns = close / close.shift(1) - 1
+    returns = (close + _paid(cash, close)) / close.shift(1) - 1
     if exclude is not None:
         returns = returns.mask(exclude)
     return returns.rolling(VOLATILITY_WINDOW, min_periods=VOLATILITY_MIN).std()
@@ -189,7 +195,7 @@ class NightBook:
 
 
 def night_account(open_, close, members, exit_return=None, alert=None, doubtful=None, slots=None,
-                  buy_cost=0.0, sell_cost=0.0):
+                  buy_cost=0.0, sell_cost=0.0, cash=None):
     """Compte du portage de nuit, séance par séance, en argent.
 
     **Ordres, décidés avant 15 h 50 sans aucune information tardive.** Chaque soir, un achat pour chaque titre du
@@ -199,7 +205,9 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
     liquidités. Chaque position est vendue à l'ouverture suivante ; sans ouverture valide, à la clôture (dont le
     produit n'arrive qu'après les achats du soir), puis au premier prix valide. **Tant qu'elle n'est pas vendue, son
     argent reste immobilisé.** Un titre qui ne cote plus jamais est soldé à la séance suivante à son rendement de
-    sortie, sans frais de vente ; sans rendement de sortie connu, il reste immobilisé.
+    sortie, sans frais de vente ; sans rendement de sortie connu, il reste immobilisé. Un dividende documenté (`cash`)
+    est acquis par la position détenue à l'ouverture de la séance de détachement et encaissé, sans frais, avec le
+    produit de sa vente (convention : la date de paiement réelle, souvent quelques semaines plus tard, est ignorée).
 
     **Mesures, appliquées au même journal d'ordres** (mêmes titres, mêmes montants) :
     - prix tels quels : le compte lui-même ;
@@ -215,6 +223,7 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
     columns = members.columns[members.any()]
     opens, closes = open_[columns].to_numpy(dtype=float), close[columns].to_numpy(dtype=float)
     wanted = members[columns].to_numpy()
+    paid = np.zeros(opens.shape) if cash is None else _paid(cash, open_)[columns].to_numpy(dtype=float)
     zero = np.zeros(opens.shape, dtype=bool)
     flagged = zero if alert is None else alert[columns].to_numpy()
     doubt = zero if doubtful is None else doubtful[columns].to_numpy()
@@ -222,6 +231,7 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
     last_step = _last_valid_step(opens, closes)
     cash, basis = 1.0, np.zeros(len(columns))          # argent placé dans chaque position, à son prix d'achat
     entry = np.ones(len(columns))
+    received = np.zeros(len(columns))                  # dividendes acquis, par unité de mise
     touched, crossed = np.zeros(len(columns), dtype=bool), np.zeros(len(columns), dtype=bool)
     removed_prudent = removed_doubt = 0.0
     lots = 0
@@ -229,11 +239,12 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
 
     def sell(sold, gross, fee):
         nonlocal cash, removed_prudent, removed_doubt
-        proceeds = basis * gross * (1 - fee)
+        per_unit = gross * (1 - fee) + received          # produit de la vente et dividendes acquis, par unité de mise
+        proceeds = basis * per_unit
         cash += float(proceeds[sold].sum())
-        removed_prudent += float((basis * np.maximum(gross - 1.0, 0.0) * (1 - fee))[sold & touched].sum())
+        removed_prudent += float((basis * np.maximum(per_unit - (1 - fee), 0.0))[sold & touched].sum())
         removed_doubt += float(proceeds[sold & crossed].sum())
-        basis[sold] = 0.0
+        basis[sold], received[sold] = 0.0, 0.0
 
     for t in range(len(opens)):
         held = basis > 0
@@ -241,6 +252,7 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
         lots += int(new_cross.sum())
         crossed |= new_cross
         touched |= held & flagged[t]
+        received[held] += paid[t][held] / entry[held]
         sold = held & np.isfinite(opens[t])
         sell(sold, np.where(sold, opens[t] / entry, 1.0), sell_cost)
         gone = (basis > 0) & (last_step < 2 * t) & np.isfinite(exits)
@@ -270,18 +282,19 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
     return NightBook(daily(equity), level(prudent), level(lost), lots)
 
 
-def basket_account(close, members, exit_return=None, slots=None, cost=0.0):
+def basket_account(close, members, exit_return=None, slots=None, cost=0.0, cash=None):
     """Compte du panier conservé, en argent : rendement quotidien.
 
     À la clôture de chaque changement de panier, les titres voulus qui ont une clôture valide sont ramenés à des
     parts égales (1/`slots` du capital, ou parts égales entre eux), frais payés sur les montants échangés. **Un titre
     sans clôture valide ne peut être ni acheté ni vendu ce jour-là** : une position à sortir est gardée, puis vendue
     à sa première clôture valide, le produit restant en liquidités jusqu'au changement suivant. Un titre qui ne cote
-    plus jamais est soldé à la séance suivante à son rendement de sortie, sans frais.
+    plus jamais est soldé à la séance suivante à son rendement de sortie, sans frais. Un dividende documenté (`cash`)
+    est réinvesti dans le titre le jour du détachement.
     """
     columns = members.columns[members.any()]
     closes = close[columns].to_numpy(dtype=float)
-    growth = 1 + close_to_close(close[columns]).fillna(0.0).to_numpy()
+    growth = 1 + close_to_close(close[columns], cash=None if cash is None else cash[columns]).fillna(0.0).to_numpy()
     wanted, valid = members[columns].to_numpy(), np.isfinite(closes)
     exits = np.full(len(columns), np.nan) if exit_return is None else exit_return.reindex(columns).to_numpy(dtype=float)
     last = np.where(valid.any(axis=0), len(closes) - 1 - valid[::-1].argmax(axis=0), -1)
