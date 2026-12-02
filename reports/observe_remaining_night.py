@@ -51,7 +51,7 @@ def collect_set(kind,symbols,begin,end,folder):
         return pd.concat(list(pool.map(live_batch,groups)),ignore_index=True)
 
 
-def main():
+def main(benchmark=False):
     now=pd.Timestamp.now(tz=NY)
     calendar=collect._alpaca_get(collect.ALPACA_TRADING_URL+"/v2/calendar",dict(start=str((now-pd.Timedelta(days=12)).date()),end=str((now+pd.Timedelta(days=9)).date())))
     days=pd.DataFrame(calendar)
@@ -63,7 +63,7 @@ def main():
     cutoff=cuts.iloc[target]
     until=days.date.iloc[target-1]
     begin=(pd.Timestamp(until)-pd.Timedelta(days=54)).date()
-    first=DATA/"prospective"/(decision+".json")
+    first=DATA/"prospective"/(("reference-"+decision[:7])+".json" if benchmark else decision+".json")
     if first.exists():
         print("Décision déjà scellée",first);return
     folder=CACHE/"live"/decision
@@ -80,6 +80,12 @@ def main():
     raw["date"]=pd.to_datetime(raw.t,utc=True).dt.tz_convert(NY).dt.tz_localize(None).dt.normalize()
     def pivot(frame,col):
         return frame.pivot(index="date",columns="symbol",values=col).sort_index()
+    if benchmark:
+        month=pd.Period(decision,freq="M")
+        formation=raw.loc[raw.date.dt.to_period("M")<month,"date"].max()
+        if pd.isna(formation):raise ValueError("Formation du panier indisponible")
+        raw=raw[raw.date<=formation]
+        until=str(formation.date())
     money=pivot(raw.assign(money=raw.c*raw.v),"money")
     liq=money.rolling(20,min_periods=10).median()
     selected=pivot(raw,"c").iloc[-1].ge(5)&liq.iloc[-1].ge(100e6)&money.iloc[-1].gt(0)
@@ -124,7 +130,7 @@ def main():
     model_path=CACHE/"night_models/H24.joblib"
     saved=joblib.load(model_path)
     assert saved["features"]==BASE
-    scores=pd.Series(saved["model"].predict(x.to_numpy(dtype="float32")),index=names)
+    scores=ns.past_night_score(night).iloc[-1].reindex(names).dropna() if benchmark else pd.Series(saved["model"].predict(x.to_numpy(dtype="float32")),index=names)
     top=scores.sort_values(ascending=False,kind="stable").head(10)
     sealed=pd.Timestamp.now(tz="UTC")
     if sealed>=cutoff:raise SystemExit("Échéance dépassée pendant la collecte. Sélection périmée écartée.")
@@ -132,9 +138,13 @@ def main():
     result={"decision_session":decision,"max_input_session":until,"created_utc":sealed.isoformat(),"deadline_utc":cutoff.tz_convert("UTC").isoformat(),
             "model_sha256":hashlib.sha256(model_path.read_bytes()).hexdigest(),"considered_listed":len(cand),"eligible":len(names),
             "ranked_symbols":top.index.tolist(),"scores":top.values.tolist()}
+    if benchmark:
+        result.update(rule="H23, somme des rendements log des 20 dernières nuits",formation=until,
+                      first_compared_decision=decision)
+        result.pop("model_sha256")
     with first.open("x") as f:json.dump(result,f,indent=2)
     print(result,flush=True)
 
 
 if __name__=="__main__":
-    main()
+    main("--benchmark" in sys.argv)

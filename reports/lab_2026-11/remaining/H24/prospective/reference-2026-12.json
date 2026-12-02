@@ -1,0 +1,35 @@
+{
+  "decision_session": "2026-12-02",
+  "max_input_session": "2026-11-30",
+  "created_utc": "2026-12-02T20:41:21.648096+00:00",
+  "deadline_utc": "2026-12-02T20:45:00+00:00",
+  "considered_listed": 5314,
+  "eligible": 924,
+  "ranked_symbols": [
+    "APP",
+    "SITM",
+    "LUNR",
+    "CGON",
+    "SANM",
+    "COHR",
+    "KYMR",
+    "NVTS",
+    "NET",
+    "LSCC"
+  ],
+  "scores": [
+    0.39392526179097437,
+    0.3888870952517997,
+    0.34578068443844207,
+    0.31227789486805646,
+    0.2931016024873272,
+    0.2874687837908198,
+    0.27905277172195825,
+    0.273203729088495,
+    0.2725735433410433,
+    0.26975672299140674
+  ],
+  "rule": "H23, somme des rendements log des 20 derni\u00e8res nuits",
+  "formation": "2026-11-30",
+  "first_compared_decision": "2026-12-02"
+}
