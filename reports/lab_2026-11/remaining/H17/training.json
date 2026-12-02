@@ -1,0 +1,26 @@
+{
+  "model_sha256": "f1c93278ad2d0c2a67088b841225dff0d922e92bde7a661e93fd4be5525f21e0",
+  "train_samples": 203019,
+  "test_predictions": 70193,
+  "features": [
+    "return_21",
+    "return_59",
+    "volatility_20",
+    "distance_sma_50",
+    "log_liquidity",
+    "ep",
+    "growth",
+    "tone",
+    "earnings",
+    "rating"
+  ],
+  "parameters": {
+    "learning_rate": 0.05,
+    "max_iter": 200,
+    "max_leaf_nodes": 15,
+    "min_samples_leaf": 200,
+    "l2_regularization": 1.0,
+    "random_state": 0,
+    "early_stopping": false
+  }
+}

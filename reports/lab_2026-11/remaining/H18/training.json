@@ -1,0 +1,13 @@
+{
+  "model_sha256": "78cae79eb2142f9e2c67b8d5d7487e79bd82f9ff3ef8a5091d15e4e0276cd1df",
+  "train_samples": 203019,
+  "test_predictions": 70193,
+  "parameters": 10654465,
+  "epochs": 2,
+  "train_loss": [
+    0.11328775339377102,
+    0.08490988682093795
+  ],
+  "device": "cuda",
+  "torch": "2.6.0+rocm6.2.4"
+}

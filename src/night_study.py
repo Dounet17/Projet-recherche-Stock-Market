@@ -203,7 +203,7 @@ class NightBook:
 
 
 def night_account(open_, close, members, exit_return=None, alert=None, doubtful=None, slots=None,
-                  buy_cost=0.0, sell_cost=0.0, cash=None, operation=None):
+                  buy_cost=0.0, sell_cost=0.0, cash=None, operation=None, settlements=None):
     """Compte du portage de nuit, séance par séance, en argent.
 
     **Ordres, décidés avant 15 h 50 sans aucune information tardive.** Chaque soir, un achat pour chaque titre du
@@ -216,6 +216,8 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
     sortie, sans frais de vente ; sans rendement de sortie connu, il reste immobilisé. Un dividende documenté (`cash`)
     est acquis par la position détenue à l'ouverture de la séance de détachement et encaissé, sans frais, avec le
     produit de sa vente (convention : la date de paiement réelle, souvent quelques semaines plus tard, est ignorée).
+    Un règlement daté (`settlements`, montant par action dans l'unité des prix) remplace le rendement de
+    sortie forfaitaire du titre. Le compte reçoit le paiement après le dimensionnement des achats de ce soir-là.
 
     **Mesures, appliquées au même journal d'ordres** (mêmes titres, mêmes montants) :
     - prix tels quels : le compte lui-même ;
@@ -239,6 +241,10 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
     overnight = zero if operation is None else operation[columns].to_numpy()
     doubt = zero if doubtful is None else doubtful[columns].to_numpy()
     exits = np.full(len(columns), np.nan) if exit_return is None else exit_return.reindex(columns).to_numpy(dtype=float)
+    settlement = None
+    if settlements is not None:
+        settlement = settlements.reindex(index=close.index, columns=columns).to_numpy(dtype=float)
+        exits = np.where(np.isfinite(settlement).any(axis=0), np.nan, exits)
     last_step = _last_valid_step(opens, closes)
     cash, basis = 1.0, np.zeros(len(columns))          # argent placé dans chaque position, à son prix d'achat
     entry = np.ones(len(columns))
@@ -277,6 +283,9 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
             target = budget / (slots if slots else int(ordered.sum()))
             spend = min(target, cash / int(ordered.sum()))
         sell(at_close, np.where(at_close, closes[t] / entry, 1.0), sell_cost)
+        if settlement is not None:
+            redeemed = (basis > 0) & np.isfinite(settlement[t])
+            sell(redeemed, np.where(redeemed, settlement[t] / entry, 1.0), 0.0)
         equity[t] = cash + basis.sum()
         prudent[t] = equity[t] - removed_prudent
         lost[t] = equity[t] - removed_doubt
@@ -293,7 +302,7 @@ def night_account(open_, close, members, exit_return=None, alert=None, doubtful=
     return NightBook(daily(equity), level(prudent), level(lost), lots)
 
 
-def basket_account(close, members, exit_return=None, slots=None, cost=0.0, cash=None):
+def basket_account(close, members, exit_return=None, slots=None, cost=0.0, cash=None, settlements=None):
     """Compte du panier conservé, en argent : rendement quotidien.
 
     À la clôture de chaque changement de panier, les titres voulus qui ont une clôture valide sont ramenés à des
@@ -302,12 +311,19 @@ def basket_account(close, members, exit_return=None, slots=None, cost=0.0, cash=
     à sa première clôture valide, le produit restant en liquidités jusqu'au changement suivant. Un titre qui ne cote
     plus jamais est soldé à la séance suivante à son rendement de sortie, sans frais. Un dividende documenté (`cash`)
     est réinvesti dans le titre le jour du détachement.
+    Un règlement daté remplace le rendement de sortie forfaitaire de ce titre. Les actions restantes sont
+    remboursées après les ordres du soir, au montant documenté par action dans l'unité des clôtures.
     """
     columns = members.columns[members.any()]
     closes = close[columns].to_numpy(dtype=float)
     growth = 1 + close_to_close(close[columns], cash=None if cash is None else cash[columns]).fillna(0.0).to_numpy()
     wanted, valid = members[columns].to_numpy(), np.isfinite(closes)
     exits = np.full(len(columns), np.nan) if exit_return is None else exit_return.reindex(columns).to_numpy(dtype=float)
+    settlement = None
+    if settlements is not None:
+        settlement = settlements.reindex(index=close.index, columns=columns).to_numpy(dtype=float)
+        exits = np.where(np.isfinite(settlement).any(axis=0), np.nan, exits)
+        last_mark = close[columns].ffill().to_numpy(dtype=float)
     last = np.where(valid.any(axis=0), len(closes) - 1 - valid[::-1].argmax(axis=0), -1)
     cash, value = 1.0, np.zeros(len(columns))
     leaving, previous = np.zeros(len(columns), dtype=bool), np.zeros(len(columns), dtype=bool)
@@ -338,6 +354,10 @@ def basket_account(close, members, exit_return=None, slots=None, cost=0.0, cash=
                 scale = refined
             cash = total - target.sum() - fees
             value, leaving, previous = target, frozen & ~wanted[t], wanted[t].copy()
+        if settlement is not None:
+            redeemed = (value > 0) & np.isfinite(settlement[t])
+            cash += float((value[redeemed] / last_mark[t, redeemed] * settlement[t, redeemed]).sum())
+            value[redeemed], leaving[redeemed] = 0.0, False
         equity[t] = cash + value.sum()
     return pd.Series(equity / np.r_[1.0, equity[:-1]] - 1, index=close.index)   # capital de départ : 1
 

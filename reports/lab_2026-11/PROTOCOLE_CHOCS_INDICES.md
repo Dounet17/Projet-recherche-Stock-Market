@@ -107,3 +107,17 @@ Les résultats de conception sont publiés en entier, les six variantes de chaqu
 1. **Délai d'une minute** après le choc : entrée à l'ouverture de la barre qui commence à t + 2.
 2. **Seuils 8 et 12** : environ 124 et 21 chocs par an et par ETF sur 2018-2021.
 3. **Achat seulement en confirmatoire**, la vente à découvert en analyse secondaire.
+
+## Conventions de mise en œuvre du 02/12/2026, avant les rendements
+
+La formule opérationnelle qui reproduit les comptages du gel est 1,4826 × médiane(|rendement minute|) par séance, puis la médiane sur cinq séances. La première lecture, centrée sur la médiane intra-séance, donnait 674 hausses et 850 baisses à k = 8, contre 658 et 832 au gel. La convention a été tranchée sur les seuls comptages de 2018–2021, avant tout gain de stratégie. Cinq séances de calendrier complètes doivent précéder le signal. Une minute absente rompt le calcul du rendement entre clôtures. Le calcul distingue les chocs bruts des chocs effectivement achetables. Un choc depuis le signal déjà accepté jusqu'à sa barre de sortie incluse est ignoré sur cet ETF. Les hypothèses ont chacune leur propre portefeuille. À égalité exacte de t, la première variante dans l'ordre croissant (seuil, durée) est retenue.
+
+Les frais sont appliqués aux montants achetés et vendus. La version symétrique peut prendre les deux directions avec un notionnel d'une fois le capital disponible, sans coût d'emprunt intraday modélisé. Le prix défavorable combine les extrêmes des deux barres et les frais ordinaires. Les heures d'annonce correspondent à la minute de début du choc, en heure de New York.
+
+Si une hypothèse passe, le placebo utilise la minute exacte de séance, le même ETF et la même année. Tirage uniforme parmi les séances admissibles sans choc des deux signes à cette minute pour le seuil retenu, en excluant les chevauchements sur le même ETF au sein du tirage. Graine 20261202. Le portefeuille laisse évoluer les trois tiers initiaux indépendamment. Les témoins conservés utilisent l'ouverture ajustée de la première séance et la clôture ajustée de la dernière, dividendes inclus et frais aux deux bornes. Le rapprochement descriptif Benzinga utilise l'heure disponible du corpus et une distance strictement inférieure à cinq minutes de la fin de la barre du choc, toute dépêche confondue.
+
+### Relecture préalable au calcul de conception
+
+Le 02/12/2026, Codex a relu le chemin de lecture, la datation des ordres et le passage en validation avant le lancement. Il s'agit d'une relecture par l'auteur du nouveau code, sans second auditeur humain ou agent indépendant. Les huit tests sur données inventées vérifient notamment l'invariance au futur, les barres aux deux extrémités, la tenue pendant la latence, les séances écourtées, un calcul de frais par quantités, le poids des séances dans le test t, les trois poches du portefeuille et l'appariement placebo.
+
+Le contrôle `counts` a vérifié les deux SHA-256 gelés puis reproduit exactement les 12 effectifs publiés avant l'étude (hausses, baisses et minutes communes pour quatre seuils). Cette phase lit les barres de conception et ne calcule aucun rendement de stratégie. Le lanceur vérifie à nouveau ces effectifs avant le calcul des variantes. La phase de validation dérive sa liste exclusivement du tableau de conception et vérifie l'accord avec la sélection publiée. Une phase terminée est protégée contre l'écrasement.

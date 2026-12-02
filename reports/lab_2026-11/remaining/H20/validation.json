@@ -1,0 +1,21 @@
+{
+  "announcements": 5,
+  "priced": 5,
+  "issuers": 1,
+  "active_sessions": 5,
+  "mean_event_pct": 0.9445846432881414,
+  "mean_session_pct": 0.9445846432881414,
+  "interval95_pct": [
+    -5.109862788545263,
+    6.999032075121546
+  ],
+  "p": 0.6872286077839779,
+  "priced_with_confirmed_loan": 0,
+  "known_roundtrip_costs": 0,
+  "p_holm": 1.0,
+  "source_counts": {
+    "benzinga_wires": 7669,
+    "single_symbol": 2461,
+    "eligible_headlines": 5
+  }
+}

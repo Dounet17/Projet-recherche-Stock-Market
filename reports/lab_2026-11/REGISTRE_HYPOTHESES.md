@@ -75,3 +75,19 @@ Protocole de H21 à H23 : `PROTOCOLE_PORTAGE_NUIT.md`, figé puis lancé le 10/1
 ### H14 en détail
 
 Pour un détenteur d'une action liquide, après une dépêche de résultats sous l'estimation, l'écart moyen avec le marché était de -1,87 % 5 minutes après la dépêche et de -3,02 % à la clôture suivante (H10, 3 773 / 686 événements liquides). Vendre à 5 minutes puis racheter à cette clôture aurait donc évité environ 1,1 point en moyenne, avant frais. Réserves : ce sont des moyennes rétrospectives ; beaucoup de cas rebondissent ; l'écart entre prix d'achat et de vente en heures étendues est mal connu ; le placebo de la veille de H10 n'était pas nul. L'idée vient de résultats déjà vus : seules des données jamais regardées peuvent la confirmer.
+
+## Point du 02/12/2026
+
+Les deux expériences à la minute annoncées au professeur sont terminées. **H15 est `nulle`** en validation (perte économique, p bilatérale de 0,079). **H16 est en `echec`** dès la conception. L'étude descriptive demandée par Marc découpe des trajectoires existantes et ne crée aucune règle de négociation. [Résultats minute](RESULTATS_CHOCS_INDICES.md) · [Marchés en baisse](MARCHES_EN_BAISSE.md)
+
+Les huit autres hypothèses ont maintenant des résultats chiffrés. Le registre compte **25 hypothèses, dont 19 en échec, 2 non concluantes et 4 encore ouvertes**. La validation de H14 et H20 sur 2025–octobre 2026 a été demandée par l’équipe le 2 décembre. [Rapport des huit hypothèses](RESULTATS_HYPOTHESES_RESTANTES.md) · [Registre CSV](registre_hypotheses.csv)
+
+| Hypothèse | État au 2 décembre |
+|---|---|
+| H14 et H20, mauvaises nouvelles | Calculs de développement multi-émetteurs et rejeu de cinq annonces Tesla terminés. La confirmation large dépend d’une archive comparable. Pour H20 s’ajoute la preuve d’emprunt à l’ouverture. |
+| H17, modèle hybride | Devant le panier sur 2023–2024, derrière sur le rejeu partiel de 2025–octobre 2026. Couverture des nouvelles limitée. |
+| H18 et H19, transformeur et motifs à la minute | Échecs au critère économique, études closes. |
+| H23, persistance du rendement de nuit | Validation terminée. Le portefeuille dépasse son panier conservé, le test des quintiles donne p = 0,080. Verdict `nulle`. |
+| H24 et H25, classement des nuits et attention sociale | H24 passe en observation prospective. H25 échoue à améliorer H24 et son étude est close. |
+
+La lecture par IA des communiqués complets figure dans une note de projet. Elle appelle encore une cible et un protocole avant son inscription comme nouvelle hypothèse. [Piste des communiqués](PISTE_IA_COMMUNIQUES_RESULTATS.md)

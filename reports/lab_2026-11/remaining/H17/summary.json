@@ -1,0 +1,21 @@
+{
+  "capital": {
+    "model": 14266.469161352075,
+    "model_optimistic": 14266.469161352075,
+    "model_pessimistic": 14266.469161352075,
+    "buy_hold": 13016.738195213855,
+    "monthly_all": 12718.486570938028,
+    "SPY": 15813.549582376807
+  },
+  "mean_paired": {
+    "n": 501,
+    "moyenne_pb": 1.842056927904416,
+    "t": 0.7876013201374165,
+    "p": 0.43130313714175406
+  },
+  "passed": true,
+  "first_decision": "2023-01-03",
+  "liquidation": "2024-12-31",
+  "months": 24,
+  "initial_universe": 2959
+}
