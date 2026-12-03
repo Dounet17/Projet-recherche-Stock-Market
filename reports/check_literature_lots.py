@@ -11,6 +11,7 @@ inférieur à son budget fractionnaire après frais, sans réaffecter la monnaie
 Le dimensionnement suppose l'ouverture brute observable lors de l'exécution.
 """
 
+import argparse
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -388,5 +389,47 @@ def main():
     print(pd.DataFrame(summaries).to_string(index=False))
 
 
+def check_berkshire_class():
+    """Rejouer les cibles figées en lots entiers quand BRK.B sert à exécuter une ligne BRK.A."""
+    orders = archived_orders()
+    class_a, class_b = "BRK.A#0", "BRK.B#0"
+    if class_b in set(orders.security_id):
+        raise ValueError("Le rejeu suppose une seule classe de Berkshire dans les cibles initiales")
+    names = pd.Index(sorted(set(orders.security_id) | {class_b}))
+    market, raw, splits = load_prices(names)
+    original = pd.read_csv(OUT / "whole_shares_accounts.csv").set_index("portfolio")
+    rows = []
+    for name in PORTFOLIOS:
+        chosen = orders[orders.portfolio.eq(name)]
+        substitutions = chosen.security_id.eq(class_a)
+        published, _ = simulate(chosen, market, raw, splits, True)
+        start_value = published.equity.iloc[-1]
+        np.testing.assert_allclose(start_value, original.at[name, "whole_final_usd"], rtol=0, atol=1e-7)
+        substitute = chosen.assign(security_id=chosen.security_id.replace({class_a: class_b}))
+        replay, lines = simulate(substitute, market, raw, splits, True)
+        lines_b = lines.xs(class_b, level="security_id") if substitutions.any() else lines.iloc[:0]
+        if len(lines_b) != substitutions.sum() or replay[["blocked", "delisted"]].to_numpy().any():
+            raise ValueError(f"Vérifier le remplacement de classe pour {name}")
+        rows.append(
+            {
+                "portfolio": name,
+                "substituted_targets": len(lines_b),
+                "funded_substitutions": int(lines_b.filled_value.gt(0).sum()),
+                "original_whole_usd": start_value,
+                "class_b_whole_usd": replay.equity.iloc[-1],
+                "difference_usd": replay.equity.iloc[-1] - start_value,
+                "class_b_fees_usd": replay.fees.sum(),
+            }
+        )
+    table = pd.DataFrame(rows)
+    table.to_csv(OUT / "whole_shares_berkshire.csv", index=False, float_format="%.8f")
+    print(table.to_string(index=False))
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--berkshire-b", action="store_true", help=check_berkshire_class.__doc__)
+    if parser.parse_args().berkshire_b:
+        check_berkshire_class()
+    else:
+        main()
