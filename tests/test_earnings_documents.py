@@ -12,11 +12,15 @@ from sklearn.feature_extraction.text import TfidfTransformer
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "reports"))
+from run_earnings_documents import attach_forecasts
+
 from earnings_document_models import (
     MODELS,
     fit_on_train,
     fit_probabilities,
     paired_test,
+    predict_fitted,
 )
 from earnings_document_prices import event_returns, load_marks, market_windows
 from earnings_documents import (
@@ -267,9 +271,19 @@ class TestFit(unittest.TestCase):
         )
         texts = ["Quarterly net revenue", "Net sales fell"] * 8
         train_y, cal_y = [0, 1] * 4, [0, 1, 0, 1, 0]
-        scores, _ = fit_probabilities(
+        scores, fitted = fit_probabilities(
             frame, word_counts(texts, headline=False), train_y, cal_y
         )
+        test = frame.split.eq("test")
+        saved = predict_fitted(
+            frame[test], word_counts(texts, headline=False)[test.to_numpy()], fitted
+        )
+        pd.testing.assert_frame_equal(saved, scores)
+        exported = attach_forecasts(frame, saved)
+        pd.testing.assert_series_equal(exported.headline, scores.headline)
+        self.assertEqual(exported.wire_headline.tolist(), frame[test].headline.tolist())
+        with self.assertRaises(ValueError):
+            attach_forecasts(frame, saved.iloc[::-1])
         frame.loc[n - 1, ["eps", "sales", "headline"]] = [
             -1e9,
             np.nan,

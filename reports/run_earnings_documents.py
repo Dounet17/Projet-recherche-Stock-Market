@@ -18,7 +18,13 @@ from scipy import sparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from prepare_earnings_documents import CACHE, DATA, LAB, OUTPUT, ROOT
 
-from earnings_document_models import MODELS, fit_probabilities, metrics, paired_test
+from earnings_document_models import (
+    MODELS,
+    fit_probabilities,
+    metrics,
+    paired_test,
+    predict_fitted,
+)
 from earnings_document_prices import SCENARIOS, label_events
 from registry import require
 
@@ -152,7 +158,18 @@ def verify():
     print(f"{len(table)} prévisions appariées, scores et empreintes vérifiés.")
 
 
-def main():
+def attach_forecasts(population, predictions):
+    events = population.loc[population.split.eq("test")].rename(
+        columns={"headline": "wire_headline"}
+    )
+    if not events.index.equals(predictions.index) or list(predictions.columns) != list(
+        MODELS
+    ):
+        raise ValueError("Identités ou modèles désalignés")
+    return events.join(predictions, validate="1:1")
+
+
+def main(saved_digest=None):
     require("H26")
     if OUTPUT.exists():
         raise FileExistsError(f"Résultat déjà publié dans {OUTPUT}")
@@ -189,16 +206,33 @@ def main():
         "body_positive",
         "body_negative",
     ]
-    train = selected.loc[selected.split.eq("train"), "ret_base"].lt(0).to_numpy()
-    cal = selected.loc[selected.split.eq("calibration"), "ret_base"].lt(0).to_numpy()
-    print("Apprentissage et calibration des trois classifieurs.", flush=True)
-    predictions, fitted = fit_probabilities(selected[feature_cols], body, train, cal)
     checkpoint = CACHE / "predictors.joblib"
-    joblib.dump(fitted, checkpoint, compress=3)
-    test = selected.loc[predictions.index].copy()
-    if not test.split.eq("test").all():
-        raise ValueError("Décalage des prévisions")
-    test = test.join(predictions)
+    if saved_digest is not None:
+        if file_hash(checkpoint) != saved_digest:
+            raise ValueError("Empreinte des modèles différente de celle annoncée")
+        test_rows = selected.split.eq("test").to_numpy()
+        predictions = predict_fitted(
+            selected.loc[test_rows, feature_cols],
+            body[test_rows],
+            joblib.load(checkpoint),
+        )
+    else:
+        if checkpoint.exists():
+            raise FileExistsError(
+                "Poids existants. Reprendre avec --resume-fitted et leur empreinte."
+            )
+        train = selected.loc[selected.split.eq("train"), "ret_base"].lt(0).to_numpy()
+        cal = (
+            selected.loc[selected.split.eq("calibration"), "ret_base"].lt(0).to_numpy()
+        )
+        print("Apprentissage et calibration des trois classifieurs.", flush=True)
+        predictions, fitted = fit_probabilities(
+            selected[feature_cols], body, train, cal
+        )
+        temp = checkpoint.with_suffix(".tmp")
+        joblib.dump(fitted, temp, compress=3)
+        temp.replace(checkpoint)
+    test = attach_forecasts(selected, predictions)
     test["prior_weak_spy"] = test.prior_weak_spy.astype(bool)
     cols = [
         "id",
@@ -293,5 +327,10 @@ def main():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument(
+        "--resume-fitted",
+        metavar="SHA256",
+        help="Reprendre les poids déjà figés avant évaluation",
+    )
     args = parser.parse_args()
-    verify() if args.verify else main()
+    verify() if args.verify else main(args.resume_fitted)

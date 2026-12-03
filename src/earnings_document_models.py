@@ -21,6 +21,32 @@ def fit_on_train(estimator, inputs, train):
     return estimator.transform(inputs)
 
 
+def text_inputs(name, features, body_counts):
+    if name == "headline":
+        return word_counts(features.headline, headline=True), features[
+            ["p_positive", "p_negative"]
+        ].to_numpy()
+    return body_counts, features[["body_positive", "body_negative"]].to_numpy()
+
+
+def predict_fitted(features, body_counts, fitted):
+    """Appliquer les coefficients sauvegardés à des annonces sans connaître leur réponse."""
+    raw = numeric_features(features).to_numpy()
+    numbers = np.column_stack([fitted["imputer"].transform(raw), np.isnan(raw)])
+    predictors = sparse.csr_matrix(fitted["numeric_scale"].transform(numbers))
+    forecasts = {"prior": np.full(len(features), fitted["prior"])}
+    for name in MODELS[1:]:
+        branch = fitted[name]
+        if name != "numbers":
+            counts, sentiment = text_inputs(name, features, body_counts)
+            words = branch["tfidf"].transform(counts)
+            tone = branch["tone_scale"].transform(sentiment)
+            predictors = sparse.hstack([predictors, words, tone], format="csr")
+        scores = branch["classifier"].decision_function(predictors).reshape(-1, 1)
+        forecasts[name] = branch["calibrator"].predict_proba(scores)[:, 1]
+    return pd.DataFrame(forecasts, index=features.index)
+
+
 def fit_probabilities(features, body_counts, train_y, calibration_y):
     """Reçoit uniquement les étiquettes train/calibration, dans l'ordre des masques."""
     train = features.split.eq("train").to_numpy()
@@ -42,16 +68,11 @@ def fit_probabilities(features, body_counts, train_y, calibration_y):
     for name in MODELS[1:]:
         branch = {}
         if name != "numbers":
-            if name == "headline":
-                counts = word_counts(features.headline, headline=True)
-                sentiment = features[["p_positive", "p_negative"]]
-            else:
-                counts = body_counts
-                sentiment = features[["body_positive", "body_negative"]]
+            counts, sentiment = text_inputs(name, features, body_counts)
             branch["tfidf"] = TfidfTransformer(sublinear_tf=True)
             branch["tone_scale"] = StandardScaler()
             words = fit_on_train(branch["tfidf"], counts, train)
-            tone = fit_on_train(branch["tone_scale"], sentiment.to_numpy(), train)
+            tone = fit_on_train(branch["tone_scale"], sentiment, train)
             predictors = sparse.hstack([predictors, words, tone], format="csr")
         clf = LogisticRegression(
             solver="liblinear", C=1, max_iter=1000, random_state=SEED
