@@ -91,3 +91,9 @@ Les huit autres hypothèses ont maintenant des résultats chiffrés. Le registre
 | H24 et H25, classement des nuits et attention sociale | H24 passe en observation prospective. H25 échoue à améliorer H24 et son étude est close. |
 
 La lecture par IA des communiqués complets figure dans une note de projet. Elle appelle encore une cible et un protocole avant son inscription comme nouvelle hypothèse. [Piste des communiqués](PISTE_IA_COMMUNIQUES_RESULTATS.md)
+
+## Point du 03/12/2026
+
+H26, lecture des communiqués de résultats, est classée `nulle`. Le communiqué améliore le Brier du titre sur 13 304 annonces de 2023–2024. Son gain face à la fréquence historique de baisse est de 0,000191, avec p de Holm = 0,4239. Le registre comprend **26 hypothèses mesurées, dont 19 échecs, 3 non concluantes et 4 ouvertes** (H14, H17, H20 et H24). [Étude H26](RESULTATS_IA_COMMUNIQUES.md) · [Registre CSV](registre_hypotheses.csv)
+
+La première nuit prospective de H24, du 2 au 3 décembre, porte les 10 000 USD simulés à 9 925,28 USD, contre 10 229,98 USD pour H23, après 1 point de base par côté. H24 utilise dix paires d'enchères observées. Pour le témoin, huit paires sont des enchères et deux utilisent les cours quotidiens de remplacement (COHR et NET). La sélection du 3 décembre était déjà horodatée à 15 h 31 UTC avant la limite de 20 h 45 UTC. Le suivi est prévu jusqu'à l'ouverture du 29 janvier 2027. [Journal prospectif](remaining/H24/prospective/daily.csv) · [Cours par titre](remaining/H24/prospective/2026-12-02-outcome.csv)

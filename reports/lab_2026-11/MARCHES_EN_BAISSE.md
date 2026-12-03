@@ -124,3 +124,7 @@ Pour H14 et H20, seules les opérations dont la vente et le rachat se trouvent t
 ```bash
 venv/bin/python reports/run_falling_market_extensions.py --remaining
 ```
+
+## Communiqués de résultats sur cinq séances, ajout du 3 décembre
+
+Sur les 4 765 annonces de 2023–2024 après lesquelles SPY a effectivement reculé sur cinq séances, l'action a baissé dans **61,24 %** des cas. Le modèle lisant le communiqué prévoyait **46,71 %** en moyenne. Sur les 8 539 autres annonces il prévoyait 46,91 %, avec 42,22 % de baisses observées. Les 495 annonces dont l'entrée s'est faite lorsque SPY était sous sa moyenne des 200 clôtures se concentrent sur 16 dates. Le marché a ensuite rebondi de 3,70 % en moyenne sur ces fenêtres et 27,47 % des actions ont baissé. Ces moyennes donnent un poids égal à chaque annonce. [Résultats H26 et méthode](RESULTATS_IA_COMMUNIQUES.md) · [Métriques par régime](earnings_documents/metrics.csv)
