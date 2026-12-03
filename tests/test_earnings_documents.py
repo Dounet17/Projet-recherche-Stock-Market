@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import joblib
 import numpy as np
 import pandas as pd
 from scipy import sparse
@@ -275,9 +276,14 @@ class TestFit(unittest.TestCase):
             frame, word_counts(texts, headline=False), train_y, cal_y
         )
         test = frame.split.eq("test")
-        saved = predict_fitted(
-            frame[test], word_counts(texts, headline=False)[test.to_numpy()], fitted
-        )
+        with tempfile.TemporaryDirectory() as folder:
+            checkpoint = Path(folder) / "predictors.joblib"
+            joblib.dump(fitted, checkpoint, compress=3)
+            saved = predict_fitted(
+                frame[test],
+                word_counts(texts, headline=False)[test.to_numpy()],
+                joblib.load(checkpoint),
+            )
         pd.testing.assert_frame_equal(saved, scores)
         exported = attach_forecasts(frame, saved)
         pd.testing.assert_series_equal(exported.headline, scores.headline)
