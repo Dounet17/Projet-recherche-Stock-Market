@@ -1,0 +1,160 @@
+{
+  "capital": {
+    "night": 25986.960778819182,
+    "basket": 21430.32245112722
+  },
+  "published": {
+    "night": 25987,
+    "basket": 21430
+  },
+  "relative_difference_pct": {
+    "night": -0.0001509261585264099,
+    "basket": 0.0015046716155930895
+  },
+  "sessions": 1761,
+  "names": 552,
+  "night_events": [
+    {
+      "kind": "exit",
+      "id": "ANAC#0",
+      "date": "2016-06-24",
+      "return": 0.0
+    },
+    {
+      "kind": "exit",
+      "id": "MDVN#0",
+      "date": "2016-09-28",
+      "return": 0.0
+    },
+    {
+      "kind": "exit",
+      "id": "ARIA#0",
+      "date": "2017-02-16",
+      "return": 0.0
+    },
+    {
+      "kind": "exit",
+      "id": "AVXS#0",
+      "date": "2018-05-15",
+      "return": 0.0
+    },
+    {
+      "kind": "exit",
+      "id": "TSRO#0",
+      "date": "2019-01-22",
+      "return": 0.0
+    },
+    {
+      "kind": "exit",
+      "id": "LOXO#0",
+      "date": "2019-02-15",
+      "return": 0.0
+    },
+    {
+      "kind": "exit",
+      "id": "DATA#0",
+      "date": "2019-08-01",
+      "return": 0.0
+    },
+    {
+      "kind": "exit",
+      "id": "CY#0",
+      "date": "2020-04-16",
+      "return": 0.0012594458438288658
+    },
+    {
+      "kind": "exit",
+      "id": "IMMU#0",
+      "date": "2020-10-23",
+      "return": 0.0015934441156384427
+    },
+    {
+      "kind": "exit",
+      "id": "MYOK#0",
+      "date": "2020-11-17",
+      "return": 0.0004001600640255454
+    },
+    {
+      "kind": "exit",
+      "id": "VCRA#0",
+      "date": "2022-02-23",
+      "return": 0.0015164918488563828
+    },
+    {
+      "kind": "exit",
+      "id": "ALPN#0",
+      "date": "2024-05-20",
+      "return": 0.0004617515776512704
+    },
+    {
+      "kind": "exit",
+      "id": "MORF#0",
+      "date": "2024-08-16",
+      "return": 0.00017546938059309625
+    }
+  ],
+  "basket_events": [],
+  "neutralizations": [
+    {
+      "id": "ALT#0",
+      "date": "2017-02-07",
+      "scale": 0.2846715328467153
+    },
+    {
+      "id": "ALT#0",
+      "date": "2017-05-08",
+      "scale": 0.935251798561151
+    },
+    {
+      "id": "AMC#0",
+      "date": "2021-01-28",
+      "scale": 0.5748726655348048
+    },
+    {
+      "id": "AMRN#0",
+      "date": "2018-09-25",
+      "scale": 0.23
+    },
+    {
+      "id": "BNGO#0",
+      "date": "2019-10-17",
+      "scale": 0.3989855072463768
+    },
+    {
+      "id": "DJT#0",
+      "date": "2021-10-22",
+      "scale": 0.10573248407643313
+    },
+    {
+      "id": "FLNA#0",
+      "date": "2018-10-04",
+      "scale": 0.7657936507936508
+    },
+    {
+      "id": "KDP#0",
+      "date": "2018-07-11",
+      "scale": 0.8294177732379981
+    },
+    {
+      "id": "KRTX#0",
+      "date": "2019-11-19",
+      "scale": 0.14259214452778451
+    },
+    {
+      "id": "NNDM#0",
+      "date": "2020-05-20",
+      "scale": 0.2600675675675676
+    },
+    {
+      "id": "OAS#0",
+      "date": "2020-03-16",
+      "scale": 0.88248730964467
+    },
+    {
+      "id": "RIOT#0",
+      "date": "2016-04-01",
+      "scale": 0.9125799573560768
+    }
+  ],
+  "convention": "comptes préchauffés 2016-2024, rendements datés 2018-2024 ; nuit relevée avant achats du soir"
+}

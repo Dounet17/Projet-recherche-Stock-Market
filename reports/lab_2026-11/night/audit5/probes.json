@@ -1,0 +1,50 @@
+{
+  "dividende_pendant_vente_differee": {
+    "compte": 1.0,
+    "sensibilite_executed_night": 0.9,
+    "attendu": 1.0
+  },
+  "operation_avant_achat": {
+    "capital_principal": 1.1,
+    "capital_prudent": 1.0,
+    "prudent_attendu_sans_exposition_a_operation": 1.1
+  },
+  "compte_frais_et_prudent": {
+    "capital": 0.9972027972027974,
+    "attendu": 0.9972027972027973,
+    "prudent": 0.9970029970029972
+  },
+  "dividende_non_detenu": "aucun crédit dans les deux comptes",
+  "dividende_et_sortie_de_cote_interface": 0.6,
+  "retrait_futur": {
+    "rapport_echelle_historique": 1.2531645569620253,
+    "rapport_echelle_dividende_passe": 1.2531645569620253,
+    "nuits_volatilite_paniers_passes": "identiques à 1e-14 près"
+  },
+  "symboles_ambigus": "deux symboles même jour et alias partagé non résolus",
+  "tolerance_relative_facteur": {
+    "erreurs": [
+      0.0049,
+      0.0051
+    ],
+    "resolu": [
+      true,
+      false
+    ]
+  },
+  "dividende_confirme_reste_douteux": {
+    "cash": 103.75,
+    "factor_jump": false,
+    "undetermined": true,
+    "rendement_economique": 0.0047711466925441925,
+    "rendement_test": "NaN",
+    "prudent": 1.0,
+    "nuits_douteuses_perdues": 0.0,
+    "lots_douteux": 1
+  },
+  "frais_reinvestissement_panier": {
+    "capital_code": 1.0891089108910892,
+    "capital_si_achat_dividende_facture": 1.0881286148416822,
+    "cout_par_cote_exemple": 0.01
+  }
+}

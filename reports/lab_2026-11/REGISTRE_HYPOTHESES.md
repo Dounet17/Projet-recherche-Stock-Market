@@ -56,6 +56,50 @@ Un agent d'IA produit des hypothèses beaucoup plus vite qu'on ne peut les véri
 | H19 | Modèle de motifs intraday | Non | 2022-2024 une fois, puis temps réel |
 | H20 | Vente à découvert sur mauvaises nouvelles | Oui | 2025-2026 ou temps réel ; hors du cadre principal (sans vente à découvert), accord à demander |
 
+## Ajouts du 09/11/2026 : portage de nuit
+
+Cinq hypothèses inscrites après l'audit du 09/11/2026 (`reports/audit_2026-11-09/`). Idée : le rendement d'une action se découpe en **nuit** (clôture vers ouverture suivante) et **jour** (ouverture vers clôture) ; sur les actions très suivies par les particuliers, la hausse se ferait la nuit et le jour la reprendrait. Toutes sont nées de résultats déjà vus : le témoin `intraday_always_long` de H01 (4 357 USD sans frais contre 10 550 pour TSLA conservée sur 2022-2024), un article d'Elm Wealth de 2025 et Lou, Polk et Skouras (2019). **2016-2024 ne peut donc servir que de conception.**
+
+| Id | Piste | Validation prévue |
+|---|---|---|
+| H21 | TSLA détenue seulement la nuit, ordres aux enchères de clôture et d'ouverture | 2025-2026 une fois, puis temps réel |
+| H22 | Actions liquides à forte attention (news, volatilité) détenues seulement la nuit | 2025-2026 une fois, puis temps réel |
+| H23 | Persistance : actions au plus fort rendement de nuit sur 20 séances, détenues seulement la nuit | 2025-2026 une fois, puis temps réel |
+| H24 | Modèle de classement des nuits (gradient boosting) | Temps réel |
+| H25 | Le même modèle avec l'attention sociale (posts de Musk, news) | Temps réel |
+
+Protocole de H21 à H23 : `PROTOCOLE_PORTAGE_NUIT.md`, figé puis lancé le 10/11/2026, sans relecture du code par Codex avant le lancement (écart à la règle 4). Résultats de conception : `RESULTATS_PORTAGE_NUIT.md`. **H21 et H22 en `echec`** ; **H23 passe la règle de passage** (écart de +5,7 pb par séance, t = 3,25 ; 25 706 USD contre 21 376 pour le panier conservé et 24 486 pour SPY à 1 pb par côté) et attend sa validation unique sur 2025-2026, statut `lancee`. H24 et H25 n'ont pas de protocole.
+
+**Décision de DavidTom du 09/11/2026 :** l'usage unique de 2025-2026 pour ces hypothèses, les coûts mesurés à la place des 5 points de base forfaitaires et le choix d'actions individuelles sont acceptés sans attendre l'avis du professeur. C'est un écart à la règle du tableau des périodes ci-dessus, à signaler dans l'article.
+
 ### H14 en détail
 
 Pour un détenteur d'une action liquide, après une dépêche de résultats sous l'estimation, l'écart moyen avec le marché était de -1,87 % 5 minutes après la dépêche et de -3,02 % à la clôture suivante (H10, 3 773 / 686 événements liquides). Vendre à 5 minutes puis racheter à cette clôture aurait donc évité environ 1,1 point en moyenne, avant frais. Réserves : ce sont des moyennes rétrospectives ; beaucoup de cas rebondissent ; l'écart entre prix d'achat et de vente en heures étendues est mal connu ; le placebo de la veille de H10 n'était pas nul. L'idée vient de résultats déjà vus : seules des données jamais regardées peuvent la confirmer.
+
+## Point du 02/12/2026
+
+Les deux expériences à la minute annoncées au professeur sont terminées. **H15 est `nulle`** en validation (perte économique, p bilatérale de 0,079). **H16 est en `echec`** dès la conception. L'étude descriptive demandée par Marc découpe des trajectoires existantes et ne crée aucune règle de négociation. [Résultats minute](RESULTATS_CHOCS_INDICES.md) · [Marchés en baisse](MARCHES_EN_BAISSE.md)
+
+Les huit autres hypothèses ont maintenant des résultats chiffrés. Le registre compte **25 hypothèses, dont 19 en échec, 2 non concluantes et 4 encore ouvertes**. La validation de H14 et H20 sur 2025–octobre 2026 a été demandée par l’équipe le 2 décembre. [Rapport des huit hypothèses](RESULTATS_HYPOTHESES_RESTANTES.md) · [Registre CSV](registre_hypotheses.csv)
+
+| Hypothèse | État au 2 décembre |
+|---|---|
+| H14 et H20, mauvaises nouvelles | Calculs de développement multi-émetteurs et rejeu de cinq annonces Tesla terminés. La confirmation large dépend d’une archive comparable. Pour H20 s’ajoute la preuve d’emprunt à l’ouverture. |
+| H17, modèle hybride | Devant le panier sur 2023–2024, derrière sur le rejeu partiel de 2025–octobre 2026. Couverture des nouvelles limitée. |
+| H18 et H19, transformeur et motifs à la minute | Échecs au critère économique, études closes. |
+| H23, persistance du rendement de nuit | Validation terminée. Le portefeuille dépasse son panier conservé, le test des quintiles donne p = 0,080. Verdict `nulle`. |
+| H24 et H25, classement des nuits et attention sociale | H24 passe en observation prospective. H25 échoue à améliorer H24 et son étude est close. |
+
+La lecture par IA des communiqués complets figure dans une note de projet. Elle appelle encore une cible et un protocole avant son inscription comme nouvelle hypothèse. [Piste des communiqués](PISTE_IA_COMMUNIQUES_RESULTATS.md)
+
+## Point du 03/12/2026
+
+H26, lecture des communiqués de résultats, est classée `nulle`. Le communiqué améliore le Brier du titre sur 13 304 annonces de 2023–2024. Son gain face à la fréquence historique de baisse est de 0,000191, avec p de Holm = 0,4239. Le registre comprend **26 hypothèses mesurées, dont 19 échecs, 3 non concluantes et 4 ouvertes** (H14, H17, H20 et H24). [Étude H26](RESULTATS_IA_COMMUNIQUES.md) · [Registre CSV](registre_hypotheses.csv)
+
+La première nuit prospective de H24, du 2 au 3 décembre, porte les 10 000 USD simulés à 9 925,28 USD, contre 10 229,98 USD pour H23, après 1 point de base par côté. H24 utilise dix paires d'enchères observées. Pour le témoin, huit paires sont des enchères et deux utilisent les cours quotidiens de remplacement (COHR et NET). La sélection du 3 décembre était déjà horodatée à 15 h 31 UTC avant la limite de 20 h 45 UTC. Le suivi est prévu jusqu'à l'ouverture du 29 janvier 2027. [Journal prospectif](remaining/H24/prospective/daily.csv) · [Cours par titre](remaining/H24/prospective/2026-12-02-outcome.csv)
+
+## Point du 04/12/2026
+
+Trois adaptations de publications de 2024–2026 ont été calculées après gel des règles et relecture par trois agents. Sur la fenêtre principale d’avril 2023 à décembre 2024, pour 10 000 USD initiaux, le calendrier conditionnel H27 termine à 14 673 USD et la sélection comptable H29 à 14 744 USD, derrière SPY à 14 764 USD. Tous deux sont classés en échec. La sélection par réseau H28 atteint 18 098 USD, contre 16 020 USD en conservant ses 50 titres de départ. Le test conjoint corrigé donne p = 0,6075 et le panier conservé la devance sur sept ans. H28 est classée non concluante. Le registre compte **29 hypothèses mesurées, dont 21 échecs, 4 non concluantes et 4 ouvertes**. [Rapport et publications](RESULTATS_METHODES_RECENTES.md) · [Protocole](PROTOCOLE_METHODES_RECENTES.md) · [Registre CSV](registre_hypotheses.csv)
+
+Claude Opus 5.5 a reproduit indépendamment les trois verdicts. Il relève un biais de sélection lié aux changements de symbole et montre que le départage des ex æquo modifie sensiblement les titres choisis par H28. [Revue indépendante et réponse aux constats](REVUE_OPUS_H27_H29.md)

@@ -1,0 +1,19 @@
+{
+  "announcements": 686,
+  "priced": 685,
+  "issuers": 346,
+  "active_sessions": 399,
+  "mean_event_pct": 0.04037958288452438,
+  "mean_session_pct": 0.11071484041463761,
+  "interval95_pct": [
+    -0.2774379025738723,
+    0.4988675834031476
+  ],
+  "p": 0.5752794054864147,
+  "priced_with_confirmed_loan": 0,
+  "known_roundtrip_costs": 0,
+  "p_holm": 0.5752794054864147,
+  "source_counts": {
+    "eligible_headlines": 686
+  }
+}

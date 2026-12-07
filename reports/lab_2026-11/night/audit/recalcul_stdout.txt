@@ -1,0 +1,590 @@
+{
+  "window": {
+    "start": "2018-01-02",
+    "end": "2024-12-31",
+    "sessions": 1761,
+    "convention": "rendements datés de la séance, investissement et poids issus du préchauffage"
+  },
+  "capital": {
+    "TSLA_nuit": 77328.01911449005,
+    "TSLA_conserve": 194527.9383429672,
+    "H23_nuit": 25705.76669487567
+  },
+  "published": {
+    "TSLA_nuit": 77328,
+    "TSLA_conserve": 194528,
+    "H23_nuit": 25706
+  },
+  "relative_errors": {
+    "TSLA_nuit": 2.4718717739347085e-07,
+    "TSLA_conserve": -3.169571105576807e-07,
+    "H23_nuit": -9.075901514443707e-06
+  },
+  "decomposition_max_abs_error": 4.440892098500626e-16,
+  "H23_delayed_sales": [],
+  "H23_missing_purchase_close": [
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-15",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-16",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-17",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-18",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-21",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-22",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-23",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-24",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-25",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-29",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-30",
+      "suspect": false
+    },
+    {
+      "id": "AVXS#0",
+      "date": "2018-05-31",
+      "suspect": false
+    },
+    {
+      "id": "TSRO#0",
+      "date": "2019-01-22",
+      "suspect": false
+    },
+    {
+      "id": "TSRO#0",
+      "date": "2019-01-23",
+      "suspect": false
+    },
+    {
+      "id": "TSRO#0",
+      "date": "2019-01-24",
+      "suspect": false
+    },
+    {
+      "id": "TSRO#0",
+      "date": "2019-01-25",
+      "suspect": false
+    },
+    {
+      "id": "TSRO#0",
+      "date": "2019-01-28",
+      "suspect": false
+    },
+    {
+      "id": "TSRO#0",
+      "date": "2019-01-29",
+      "suspect": false
+    },
+    {
+      "id": "TSRO#0",
+      "date": "2019-01-30",
+      "suspect": false
+    },
+    {
+      "id": "TSRO#0",
+      "date": "2019-01-31",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-15",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-19",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-20",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-21",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-22",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-25",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-26",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-27",
+      "suspect": false
+    },
+    {
+      "id": "LOXO#0",
+      "date": "2019-02-28",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-16",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-17",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-20",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-21",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-22",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-23",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-24",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-27",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-28",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-29",
+      "suspect": false
+    },
+    {
+      "id": "CY#0",
+      "date": "2020-04-30",
+      "suspect": false
+    },
+    {
+      "id": "IMMU#0",
+      "date": "2020-10-23",
+      "suspect": false
+    },
+    {
+      "id": "IMMU#0",
+      "date": "2020-10-26",
+      "suspect": false
+    },
+    {
+      "id": "IMMU#0",
+      "date": "2020-10-27",
+      "suspect": false
+    },
+    {
+      "id": "IMMU#0",
+      "date": "2020-10-28",
+      "suspect": false
+    },
+    {
+      "id": "IMMU#0",
+      "date": "2020-10-29",
+      "suspect": false
+    },
+    {
+      "id": "IMMU#0",
+      "date": "2020-10-30",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-17",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-18",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-19",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-20",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-23",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-24",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-25",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-27",
+      "suspect": false
+    },
+    {
+      "id": "MYOK#0",
+      "date": "2020-11-30",
+      "suspect": false
+    },
+    {
+      "id": "VCRA#0",
+      "date": "2022-02-23",
+      "suspect": false
+    },
+    {
+      "id": "VCRA#0",
+      "date": "2022-02-24",
+      "suspect": false
+    },
+    {
+      "id": "VCRA#0",
+      "date": "2022-02-25",
+      "suspect": false
+    },
+    {
+      "id": "VCRA#0",
+      "date": "2022-02-28",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-03",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-04",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-05",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-06",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-07",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-10",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-11",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-12",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-13",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-14",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-17",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-18",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-19",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-20",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-21",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-24",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-25",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-26",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-27",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-28",
+      "suspect": false
+    },
+    {
+      "id": "CHNG#0",
+      "date": "2022-10-31",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-20",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-21",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-22",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-23",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-24",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-28",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-29",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-30",
+      "suspect": false
+    },
+    {
+      "id": "ALPN#0",
+      "date": "2024-05-31",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-16",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-19",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-20",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-21",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-22",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-23",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-26",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-27",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-28",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-29",
+      "suspect": false
+    },
+    {
+      "id": "MORF#0",
+      "date": "2024-08-30",
+      "suspect": false
+    }
+  ],
+  "neutralisations": [
+    {
+      "id": "ALT#0",
+      "date": "2017-02-07",
+      "scale": 0.2846715328467153
+    },
+    {
+      "id": "ALT#0",
+      "date": "2017-05-08",
+      "scale": 0.935251798561151
+    },
+    {
+      "id": "AMC#0",
+      "date": "2021-01-28",
+      "scale": 0.5748726655348048
+    },
+    {
+      "id": "AMRN#0",
+      "date": "2018-09-25",
+      "scale": 0.23
+    },
+    {
+      "id": "BNGO#0",
+      "date": "2019-10-17",
+      "scale": 0.3989855072463768
+    },
+    {
+      "id": "DJT#0",
+      "date": "2021-10-22",
+      "scale": 0.10573248407643313
+    },
+    {
+      "id": "FLNA#0",
+      "date": "2018-10-04",
+      "scale": 0.7657936507936508
+    },
+    {
+      "id": "KDP#0",
+      "date": "2018-07-11",
+      "scale": 0.8294177732379981
+    },
+    {
+      "id": "KRTX#0",
+      "date": "2019-11-19",
+      "scale": 0.14259214452778451
+    },
+    {
+      "id": "NNDM#0",
+      "date": "2020-05-20",
+      "scale": 0.2600675675675676
+    },
+    {
+      "id": "OAS#0",
+      "date": "2020-03-16",
+      "scale": 0.88248730964467
+    },
+    {
+      "id": "RIOT#0",
+      "date": "2016-04-01",
+      "scale": 0.9125799573560768
+    }
+  ],
+  "TSLA_conserve_avec_frais_entree": 194508.48749421776
+}

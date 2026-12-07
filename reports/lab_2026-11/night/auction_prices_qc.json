@@ -1,0 +1,227 @@
+{
+  "titres": 1723,
+  "symboles_interroges": 1899,
+  "seances_avec_barre": 3083764,
+  "part_rattachee": 0.9939,
+  "seances_a_plusieurs_symboles_conformes": 286,
+  "titres_a_plusieurs_symboles_conformes": [
+    "AXON#0",
+    "COR#0",
+    "DD#0",
+    "DOC#0",
+    "HR#0",
+    "NKLA#0",
+    "PSTG#0"
+  ],
+  "part_sans_enchere_de_cloture": 0.009,
+  "part_sans_enchere_d_ouverture": 0.0058,
+  "titres_sous_90_pour_cent": 33,
+  "titres_sous_50_pour_cent": 4,
+  "enchere_ouverture_usd": {
+    "mediane": 578509.8,
+    "p5": 26334.994000000002,
+    "p1": 1695.1026
+  },
+  "ouverture_barre_contre_enchere": {
+    "n": 3060827,
+    "identique": 0.801,
+    "ecart_moyen_pb": 0.459,
+    "ecart_absolu_moyen_pb": 5.94,
+    "ecart_absolu_median_pb": 0.0,
+    "ecart_absolu_p90_pb": 15.071,
+    "ecart_absolu_p99_pb": 101.01,
+    "barre_au_dessus": 0.1019,
+    "barre_au_dessous": 0.097
+  },
+  "cloture_barre_contre_enchere": {
+    "n": 3051570,
+    "identique": 0.995,
+    "ecart_moyen_pb": 0.001,
+    "ecart_absolu_moyen_pb": 0.197,
+    "ecart_absolu_median_pb": 0.0,
+    "ecart_absolu_p90_pb": 0.0,
+    "ecart_absolu_p99_pb": 0.0,
+    "barre_au_dessus": 0.0024,
+    "barre_au_dessous": 0.0026
+  },
+  "par_annee_ouverture": {
+    "2016": {
+      "n": 318283,
+      "identique": 0.7375,
+      "ecart_moyen_pb": 0.191,
+      "ecart_absolu_moyen_pb": 7.846,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 21.053,
+      "ecart_absolu_p99_pb": 122.543,
+      "barre_au_dessus": 0.1301,
+      "barre_au_dessous": 0.1324
+    },
+    "2017": {
+      "n": 323319,
+      "identique": 0.7723,
+      "ecart_moyen_pb": -0.059,
+      "ecart_absolu_moyen_pb": 5.096,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 13.375,
+      "ecart_absolu_p99_pb": 81.805,
+      "barre_au_dessus": 0.1118,
+      "barre_au_dessous": 0.1159
+    },
+    "2018": {
+      "n": 329522,
+      "identique": 0.7942,
+      "ecart_moyen_pb": 0.148,
+      "ecart_absolu_moyen_pb": 5.107,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 13.324,
+      "ecart_absolu_p99_pb": 84.328,
+      "barre_au_dessus": 0.1029,
+      "barre_au_dessous": 0.1028
+    },
+    "2019": {
+      "n": 337165,
+      "identique": 0.8175,
+      "ecart_moyen_pb": 0.177,
+      "ecart_absolu_moyen_pb": 4.657,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 11.034,
+      "ecart_absolu_p99_pb": 82.877,
+      "barre_au_dessus": 0.0932,
+      "barre_au_dessous": 0.0893
+    },
+    "2020": {
+      "n": 347119,
+      "identique": 0.7775,
+      "ecart_moyen_pb": 1.122,
+      "ecart_absolu_moyen_pb": 8.346,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 19.584,
+      "ecart_absolu_p99_pb": 140.928,
+      "barre_au_dessus": 0.1156,
+      "barre_au_dessous": 0.1069
+    },
+    "2021": {
+      "n": 360664,
+      "identique": 0.7932,
+      "ecart_moyen_pb": 0.787,
+      "ecart_absolu_moyen_pb": 6.117,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 17.857,
+      "ecart_absolu_p99_pb": 98.089,
+      "barre_au_dessus": 0.1088,
+      "barre_au_dessous": 0.098
+    },
+    "2022": {
+      "n": 358727,
+      "identique": 0.8312,
+      "ecart_moyen_pb": 0.35,
+      "ecart_absolu_moyen_pb": 6.113,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 15.873,
+      "ecart_absolu_p99_pb": 110.284,
+      "barre_au_dessus": 0.0858,
+      "barre_au_dessous": 0.083
+    },
+    "2023": {
+      "n": 345843,
+      "identique": 0.843,
+      "ecart_moyen_pb": 0.572,
+      "ecart_absolu_moyen_pb": 5.115,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 11.728,
+      "ecart_absolu_p99_pb": 94.306,
+      "barre_au_dessus": 0.0831,
+      "barre_au_dessous": 0.0738
+    },
+    "2024": {
+      "n": 340185,
+      "identique": 0.8356,
+      "ecart_moyen_pb": 0.76,
+      "ecart_absolu_moyen_pb": 5.051,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 12.116,
+      "ecart_absolu_p99_pb": 91.607,
+      "barre_au_dessus": 0.0889,
+      "barre_au_dessous": 0.0755
+    }
+  },
+  "par_bourse_cloture": {
+    "A": {
+      "n": 13201,
+      "identique": 0.9357,
+      "ecart_moyen_pb": -0.063,
+      "ecart_absolu_moyen_pb": 2.757,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 0.0,
+      "ecart_absolu_p99_pb": 96.015,
+      "barre_au_dessus": 0.0312,
+      "barre_au_dessous": 0.0331
+    },
+    "N": {
+      "n": 1878606,
+      "identique": 0.9994,
+      "ecart_moyen_pb": 0.003,
+      "ecart_absolu_moyen_pb": 0.028,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 0.0,
+      "ecart_absolu_p99_pb": 0.0,
+      "barre_au_dessus": 0.0003,
+      "barre_au_dessous": 0.0003
+    },
+    "P": {
+      "n": 4556,
+      "identique": 0.6345,
+      "ecart_moyen_pb": 0.133,
+      "ecart_absolu_moyen_pb": 1.238,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 2.738,
+      "ecart_absolu_p99_pb": 10.912,
+      "barre_au_dessus": 0.1736,
+      "barre_au_dessous": 0.1918
+    },
+    "Q": {
+      "n": 473077,
+      "identique": 0.996,
+      "ecart_moyen_pb": -0.012,
+      "ecart_absolu_moyen_pb": 0.319,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 0.0,
+      "ecart_absolu_p99_pb": 0.0,
+      "barre_au_dessus": 0.0019,
+      "barre_au_dessous": 0.0021
+    },
+    "T": {
+      "n": 680300,
+      "identique": 0.9867,
+      "ecart_moyen_pb": 0.004,
+      "ecart_absolu_moyen_pb": 0.506,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 0.0,
+      "ecart_absolu_p99_pb": 3.508,
+      "barre_au_dessus": 0.0063,
+      "barre_au_dessous": 0.007
+    },
+    "V": {
+      "n": 251,
+      "identique": 0.4741,
+      "ecart_moyen_pb": 1.06,
+      "ecart_absolu_moyen_pb": 14.86,
+      "ecart_absolu_median_pb": 1.962,
+      "ecart_absolu_p90_pb": 42.585,
+      "ecart_absolu_p99_pb": 95.569,
+      "barre_au_dessus": 0.2789,
+      "barre_au_dessous": 0.247
+    },
+    "Z": {
+      "n": 1579,
+      "identique": 0.684,
+      "ecart_moyen_pb": 0.213,
+      "ecart_absolu_moyen_pb": 5.379,
+      "ecart_absolu_median_pb": 0.0,
+      "ecart_absolu_p90_pb": 19.08,
+      "ecart_absolu_p99_pb": 60.386,
+      "barre_au_dessus": 0.1615,
+      "barre_au_dessous": 0.1545
+    }
+  }
+}

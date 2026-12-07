@@ -1,0 +1,6 @@
+security_id,symbol,last_trade,kind,raw_last_close,cash_per_share,adjusted_price_factor,payable_date,process_date,booked_after_orders,source_id
+ACVA#0,ACVA,2026-10-15,cash_mergers,10.5,10.5,1.0,2026-10-20,2026-10-20,2026-10-20,799100f2-6e74-4d60-acab-358b7726942a
+BECN#0,BECN,2025-04-28,cash_mergers,124.17,124.35,1.0,2025-05-02,2025-05-02,2025-05-02,5db7c9a9-af0a-4a04-8e8f-c584e8c80d72
+CRNX#0,CRNX,2026-08-31,cash_mergers,84.95,85.0,1.0,2026-09-02,2026-09-02,2026-09-02,069b9a15-c0d0-44cc-ad28-dc4ba67e4c6f
+NARI#0,NARI,2025-02-18,cash_mergers,79.97,80.0,1.0,2025-02-21,2025-02-21,2025-02-21,def7c395-cd6e-45f7-95c4-2a6853e5b2f8
+NUVL#0,NUVL,2026-07-14,cash_mergers,123.96,124.0,1.0,2026-07-16,2026-07-16,2026-07-16,2b3cb474-82e7-4b3c-b3b1-c88b97e33d33

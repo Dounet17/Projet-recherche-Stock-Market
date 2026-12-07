@@ -1,0 +1,21 @@
+{
+  "candidats_relus": 572,
+  "ambiguities_relues": 286,
+  "symboles_differents": 0,
+  "all_actual_ambiguities": 286,
+  "csv_dry_run_identique": true,
+  "bornes_parquet": {
+    "data/news/news_scored.parquet": {
+      "min": "2018-01-01 13:24:59+00:00",
+      "max": "2024-12-31 23:08:13+00:00"
+    },
+    "data/calendar.parquet": {
+      "min": "2018-01-02 00:00:00",
+      "max": "2024-12-31 00:00:00"
+    },
+    "data/french/factors_data.parquet": {
+      "min": "1926-07-01 00:00:00",
+      "max": "2024-12-31 00:00:00"
+    }
+  }
+}

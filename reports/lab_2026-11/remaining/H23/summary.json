@@ -1,0 +1,77 @@
+{
+  "start": "2025-01-02",
+  "end": "2026-10-30",
+  "sessions": 459,
+  "capital": {
+    "night_1": 13325.538461980486,
+    "night_2": 12166.354819713355,
+    "night_5": 9259.502809907039,
+    "held": 9537.2989509297
+  },
+  "prudent_capital": 13325.538461980439,
+  "worst_doubtful_capital": 13325.538461980439,
+  "doubtful_lots": 0,
+  "spread": {
+    "n": 459,
+    "moyenne_pb": 11.847078506918669,
+    "t": 1.7521986591026844,
+    "p": 0.08040884645327585
+  },
+  "prudent_spread": {
+    "n": 459,
+    "moyenne_pb": 11.81519144119274,
+    "t": 1.7477703326884464,
+    "p": 0.08117392848693855
+  },
+  "top_gap": {
+    "n": 459,
+    "moyenne_pb": 6.741547475838286,
+    "t": 0.9445924174027293,
+    "p": 0.3453650350177996
+  },
+  "prudent_top": {
+    "n": 459,
+    "moyenne_pb": 6.711591015461719,
+    "t": 0.940962416252057,
+    "p": 0.34722014197214013
+  },
+  "night_minus_held": {
+    "n": 459,
+    "moyenne_pb": 4.385809428345425,
+    "t": 0.4635546254262975,
+    "p": 0.6431870843143235
+  },
+  "checks": {
+    "positive_sign_significant": false,
+    "prudent_sign_significant": false,
+    "beats_held": true
+  },
+  "unknown_liquid_range": [
+    0,
+    0
+  ],
+  "both_auctions": 0.9895424836601308,
+  "formation_dates": 23,
+  "identity_flags_on_selected_symbol_days": 0,
+  "terminal_members": 5,
+  "dated_terminal_settlements": 5,
+  "scope": "dated, documented population",
+  "dividend_timing_sensitivity": {
+    "different_top10_slots": 0,
+    "night_capital": 13325.538461980486,
+    "held_capital": 9537.2989509297
+  },
+  "index_capital": {
+    "SPY_night": 10730.079247389907,
+    "SPY_held": 13147.76614379449,
+    "QQQ_night": 11094.183068639973,
+    "QQQ_held": 13620.148074534494,
+    "DIA_night": 10218.85824734601,
+    "DIA_held": 12481.416377467032
+  },
+  "shadow_unknowns": {
+    "symbol_months": 0,
+    "could_displace": 0,
+    "unpriced": 0
+  }
+}

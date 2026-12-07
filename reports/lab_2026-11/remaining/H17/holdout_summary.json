@@ -1,0 +1,28 @@
+{
+  "start": "2025-01-02",
+  "end": "2026-10-30",
+  "months": 22,
+  "initial_universe": 3033,
+  "capital": {
+    "model": 12011.843288042242,
+    "model_optimistic": 12011.843288042242,
+    "model_pessimistic": 11869.278563050373,
+    "buy_hold": 12536.196145361682,
+    "buy_hold_optimistic": 12536.414489560997,
+    "buy_hold_pessimistic": 12498.671616683214,
+    "monthly_all": 12384.397960474345,
+    "monthly_all_optimistic": 12384.46893042561,
+    "monthly_all_pessimistic": 12339.779912534012,
+    "SPY": 13200.939863303622
+  },
+  "mean_paired": {
+    "n": 458,
+    "moyenne_pb": -0.7923082302094907,
+    "t": -0.3117042391670028,
+    "p": 0.7554074570119444
+  },
+  "news_scope": "archived TSLA-tagged Benzinga only",
+  "median_monthly_tone_coverage": 0.06503062515520794,
+  "unresolved_identity_overlaps": 0,
+  "documented_or_assumed_exits": 653
+}

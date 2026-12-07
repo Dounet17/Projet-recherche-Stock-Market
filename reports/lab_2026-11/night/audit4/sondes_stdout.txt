@@ -1,0 +1,293 @@
+/home/tomda/Documents/Projet-recherche-Stock-Market/src/night_study.py:260: RuntimeWarning: divide by zero encountered in divide
+  return pd.Series(values / np.r_[1.0, values[:-1]] - 1, index=close.index)   # capital de départ : 1
+/home/tomda/Documents/Projet-recherche-Stock-Market/src/night_study.py:260: RuntimeWarning: invalid value encountered in divide
+  return pd.Series(values / np.r_[1.0, values[:-1]] - 1, index=close.index)   # capital de départ : 1
+/home/tomda/Documents/Projet-recherche-Stock-Market/src/night_study.py:260: RuntimeWarning: divide by zero encountered in divide
+  return pd.Series(values / np.r_[1.0, values[:-1]] - 1, index=close.index)   # capital de départ : 1
+/home/tomda/Documents/Projet-recherche-Stock-Market/src/night_study.py:260: RuntimeWarning: invalid value encountered in divide
+  return pd.Series(values / np.r_[1.0, values[:-1]] - 1, index=close.index)   # capital de départ : 1
+/home/tomda/Documents/Projet-recherche-Stock-Market/src/night_study.py:260: RuntimeWarning: divide by zero encountered in divide
+  return pd.Series(values / np.r_[1.0, values[:-1]] - 1, index=close.index)   # capital de départ : 1
+/home/tomda/Documents/Projet-recherche-Stock-Market/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:54: RuntimeWarning: invalid value encountered in accumulate
+  return bound(*args, **kwds)
+/home/tomda/Documents/Projet-recherche-Stock-Market/venv/lib/python3.12/site-packages/pandas/core/nanops.py:1028: RuntimeWarning: invalid value encountered in subtract
+  sqr = _ensure_numeric((avg - values) ** 2)
+{
+  "B2": {
+    "primary": [
+      1.0,
+      2.0,
+      4.0,
+      4.0
+    ],
+    "prudent": [
+      1.0,
+      1.0,
+      3.0,
+      3.0
+    ],
+    "orders": [
+      {
+        "t": 0,
+        "security_id": "A",
+        "spend": 1.0,
+        "qty": 0.1
+      },
+      {
+        "t": 1,
+        "security_id": "B",
+        "spend": 2.0,
+        "qty": 0.2
+      }
+    ],
+    "same_orders": true,
+    "same_primary": true,
+    "same_doubtful_orders": true,
+    "same_doubtful_primary": true
+  },
+  "I6": [
+    {
+      "slots": 1,
+      "close_A": 20.0,
+      "orders": [
+        {
+          "t": 0,
+          "security_id": "A",
+          "spend": 1.0,
+          "qty": 0.1
+        }
+      ],
+      "equity": [
+        1.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "slots": 1,
+      "close_A": 30.0,
+      "orders": [
+        {
+          "t": 0,
+          "security_id": "A",
+          "spend": 1.0,
+          "qty": 0.1
+        }
+      ],
+      "equity": [
+        1.0,
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "slots": 2,
+      "close_A": 20.0,
+      "orders": [
+        {
+          "t": 0,
+          "security_id": "A",
+          "spend": 0.5,
+          "qty": 0.05
+        },
+        {
+          "t": 1,
+          "security_id": "B",
+          "spend": 0.5,
+          "qty": 0.05
+        }
+      ],
+      "equity": [
+        1.0,
+        1.5,
+        2.0
+      ]
+    },
+    {
+      "slots": 2,
+      "close_A": 30.0,
+      "orders": [
+        {
+          "t": 0,
+          "security_id": "A",
+          "spend": 0.5,
+          "qty": 0.05
+        },
+        {
+          "t": 1,
+          "security_id": "B",
+          "spend": 0.5,
+          "qty": 0.05
+        }
+      ],
+      "equity": [
+        1.0,
+        2.0,
+        2.5
+      ]
+    }
+  ],
+  "pas_rachat_titre_vendu_cloture": [
+    {
+      "t": 0,
+      "security_id": "A",
+      "spend": 0.5,
+      "qty": 0.05
+    },
+    {
+      "t": 1,
+      "security_id": "B",
+      "spend": 0.5,
+      "qty": 0.05
+    }
+  ],
+  "I3": {
+    "primary": [
+      1.0,
+      1.5,
+      1.5
+    ],
+    "prudent": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "I2": {
+    "lots": 1,
+    "primary": [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+    ],
+    "lost": [
+      1.0,
+      1.0,
+      0.0,
+      NaN
+    ],
+    "orders": [
+      {
+        "t": 0,
+        "security_id": "A",
+        "spend": 1.0,
+        "qty": 0.1
+      }
+    ]
+  },
+  "compteur_meme_lot_deux_nuits": 1,
+  "compteur_deux_lots": 2,
+  "compteur_achat_non_execute": 0,
+  "I1": {
+    "existence": true,
+    "seuil_de_4_pb": false,
+    "bat_le_panier_conserve": true,
+    "donnees_suffisantes": true,
+    "passe_en_validation": false
+  },
+  "B1": {
+    "H22a": {
+      "score_identique": true,
+      "paniers_identiques": true
+    },
+    "H22b": {
+      "score_identique": true,
+      "paniers_identiques": true
+    },
+    "H23": {
+      "score_identique": true,
+      "paniers_identiques": true
+    }
+  },
+  "nouveau_allocation_selon_executions_futures": [
+    {
+      "C_sans_cloture": false,
+      "orders": [
+        {
+          "t": 0,
+          "security_id": "A",
+          "spend": 0.5,
+          "qty": 0.05
+        },
+        {
+          "t": 1,
+          "security_id": "B",
+          "spend": 0.25,
+          "qty": 0.025
+        },
+        {
+          "t": 1,
+          "security_id": "C",
+          "spend": 0.25,
+          "qty": 0.025
+        }
+      ],
+      "equity": [
+        1.0,
+        1.0,
+        1.25,
+        1.25
+      ]
+    },
+    {
+      "C_sans_cloture": true,
+      "orders": [
+        {
+          "t": 0,
+          "security_id": "A",
+          "spend": 0.5,
+          "qty": 0.05
+        },
+        {
+          "t": 1,
+          "security_id": "B",
+          "spend": 0.5,
+          "qty": 0.05
+        }
+      ],
+      "equity": [
+        1.0,
+        1.0,
+        1.5,
+        1.5
+      ]
+    }
+  ],
+  "nouveau_capital_nul": {
+    "lost_returns": [
+      0.0,
+      -1.0,
+      NaN,
+      NaN
+    ],
+    "lost_curve": [
+      1.0,
+      0.0,
+      NaN,
+      NaN
+    ]
+  },
+  "nouveau_capital_nul_puis_gain": {
+    "returns": [
+      0.0,
+      -1.0,
+      Infinity,
+      0.0
+    ],
+    "curve": [
+      1.0,
+      0.0,
+      NaN,
+      NaN
+    ],
+    "capital_via_performance": NaN
+  },
+  "nouveau_verdict_accepte_capital_NaN": {
+    "existence": true,
+    "seuil_de_4_pb": true,
+    "bat_le_panier_conserve": true,
+    "donnees_suffisantes": true,
+    "passe_en_validation": true
+  }
+}

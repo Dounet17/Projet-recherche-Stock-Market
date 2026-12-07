@@ -1,0 +1,3 @@
+symbol,entry_session,observation_session,observation,annual_fee_pct_rounded,available_shares_display,source,url,conditional_net_one_day_using_prior_close
+TSLA,2026-07-23,2026-07-22,clôture précédente,0.4,10.0M,IBKR public feed / CurvedTrading,https://curvedtrading.com/stocks/tsla/?src=article,0.06353622793832829
+TSLA,2026-07-23,2026-07-23,clôture après la décision,0.4,10.0M,IBKR public feed / CurvedTrading,https://curvedtrading.com/stocks/tsla/?src=article,

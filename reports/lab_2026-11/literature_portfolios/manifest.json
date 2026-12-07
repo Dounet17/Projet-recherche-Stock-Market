@@ -1,0 +1,37 @@
+{
+  "freeze": "e1d8091",
+  "code": "aef5262786ca9eb54f79560d891c84434532140c",
+  "python": "3.12.3",
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "scipy": "1.18.1",
+  "input_hashes": {
+    "calendar.parquet": "87d0bbb94b61e3f5d48d45bf5065ba921f45c5506bf2b03ebf683bf80cc76f03",
+    "sec/raw/companyfacts.zip": "4be51ebf2d25b7770ce8638e54e60b49a362707f6c80049b0efdaafd41607682",
+    "sec/dev_instances.parquet": "f6a149281adc1cc80392facd7446b76e397864d114182755fb4f206543d806ab",
+    "universe_clean/prices_dev.parquet": "c5aedca65969b2867935fd2a6fe328f00462afd45a052f6383b3713cf3d5be15",
+    "universe_clean/securities_dev.parquet": "d2f01bd582c3687e8f5c67e4721e0fe478edf85215979cd6bf14dd38129f3161",
+    "literature_portfolios/annual.parquet": "45094612ea73ecb6a462046da62c11ec79b234f27d2a582bdd2ca655655c390e",
+    "literature_portfolios/explicit_symbols.parquet": "e0ecae878dffb559d787ea0aec0745181f47ca3f13006fde1d3dff188bcff845",
+    "literature_portfolios/insider_sources.json": "e80e6ee83e6890387b94a09d31ed0ed2a59e84ce152ca6e205973893330d33ee"
+  },
+  "annual_filing_counts": {
+    "ok": 57537,
+    "no_unique_comparative_period": 1245,
+    "no_unique_current_period": 1121,
+    "invalid_value": 659
+  },
+  "usable_fiscal_years": 57530,
+  "outputs": {
+    "accounts.csv": "73cb5a71639732eefe777a293f1e832c730344224746ce1f3403cf94b1bc12d2",
+    "comparisons.csv": "2945b138acd65f64012ed119bd1e01063f609f756f64000f93b232dd8c834b4a",
+    "coverage.csv": "eb38f077331b2466c48cb7d117be62a335812d085e834d23b3187ceafa194abb",
+    "daily.csv.gz": "6e83d8b7232828784fa7b9bdf12b2d89766c1f086d983ab60cb7b852acc962c2",
+    "decisions.csv.gz": "f1dcc40543e5a8e90eac598ece94607c4351d8cfcaf70069ba1802d44cc34f67",
+    "filings.csv.gz": "4536a893cec7ed32a39cc4d02dbd1eef4c418c1ccf505b7bb99157b22ed2a016",
+    "initial_baskets.csv.gz": "59699d1a95622f11d2d0ca29afc401c02fd110365091c7a646651fb1b805f51c",
+    "market_regimes.csv": "44ca1b8dd405eba190ec1862f202da02fc9280586632961e06ab4411d4151738",
+    "price_jumps.csv": "e98b37ec87cacab9b61398f1985c5e102204a04603c4dd8057cf5aa122898074",
+    "verdicts.csv": "c3c7ef0d5f88320cfd918014d10d932cac3e015908ee8f7abbaa62880e239b2b"
+  }
+}

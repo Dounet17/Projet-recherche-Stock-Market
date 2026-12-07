@@ -1,0 +1,17 @@
+{
+  "announcements": 686,
+  "priced": 445,
+  "issuers": 244,
+  "active_sessions": 310,
+  "mean_event_pct": 0.6386215348210904,
+  "mean_session_pct": 0.7321108023015076,
+  "interval95_pct": [
+    0.07107966694325273,
+    1.3931419376597625
+  ],
+  "p": 0.030067988333530245,
+  "p_holm": 0.06013597666706049,
+  "source_counts": {
+    "eligible_headlines": 686
+  }
+}

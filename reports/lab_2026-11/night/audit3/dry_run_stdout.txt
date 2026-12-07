@@ -1,0 +1,71 @@
+Empreintes conformes au gel.
+{
+ "seances": 2264,
+ "premiere": "2016-01-04",
+ "derniere": "2024-12-31",
+ "admissibles_par_mois": {
+  "min": 0.0,
+  "50%": 555.0,
+  "max": 766.0
+ },
+ "seances_d_alerte_admissibles": 7,
+ "seances_a_ajustement_douteux_admissibles": 5,
+ "paniers": {
+  "H22a": {
+   "score": "attention (rangs de la volatilité et du nombre de news)",
+   "premier_achat": "2018-02-01",
+   "taille_quintile_haut": {
+    "min": 91.0,
+    "50%": 117.0,
+    "max": 153.0
+   },
+   "titres_distincts_top10": 192,
+   "achats_top10_un_jour_d_alerte": 0,
+   "nuits_top10_a_ajustement_douteux": 0,
+   "part_des_nuits_top10_au_prix_d_enchere": 0.9960322024151811,
+   "enchere_d_ouverture_usd_top10": {
+    "mediane": 4607080.6,
+    "p5": 596261.6250000001,
+    "p1": 296086.9326
+   }
+  },
+  "H22b": {
+   "score": "volatilité sur 60 séances",
+   "premier_achat": "2016-04-01",
+   "taille_quintile_haut": {
+    "min": 76.0,
+    "50%": 112.0,
+    "max": 153.0
+   },
+   "titres_distincts_top10": 314,
+   "achats_top10_un_jour_d_alerte": 0,
+   "nuits_top10_a_ajustement_douteux": 0,
+   "part_des_nuits_top10_au_prix_d_enchere": 0.9832879200726612,
+   "enchere_d_ouverture_usd_top10": {
+    "mediane": 1414853.79,
+    "p5": 303188.715,
+    "p1": 132703.0766
+   }
+  },
+  "H23": {
+   "score": "rendement de nuit des 20 dernières séances",
+   "premier_achat": "2016-02-01",
+   "taille_quintile_haut": {
+    "min": 76.0,
+    "50%": 112.0,
+    "max": 153.0
+   },
+   "titres_distincts_top10": 552,
+   "achats_top10_un_jour_d_alerte": 0,
+   "nuits_top10_a_ajustement_douteux": 0,
+   "part_des_nuits_top10_au_prix_d_enchere": 0.9896167557932264,
+   "enchere_d_ouverture_usd_top10": {
+    "mediane": 1791441.7750000001,
+    "p5": 341410.6715,
+    "p1": 158640.55169999998
+   }
+  }
+ },
+ "part_des_seances_admissibles_au_prix_d_enchere": 0.9954096411800836
+}
+Essai à blanc : arrêt avant tout rendement de stratégie.

@@ -1,0 +1,66 @@
+{
+  "status": "nulle",
+  "code_commit": "78a173165ab2bc3f1f7c8f2c52ee0f2675466f41",
+  "protocol": "f8e1f92",
+  "checkpoint_sha256": "c91a5e6f695c30103e03868155f531c51fa87237b5bb02460a8c8280b941f91e",
+  "python": "3.12.3",
+  "sklearn": "1.9.1",
+  "samples": {
+    "calibration": 6265,
+    "test": 13304,
+    "train": 20800
+  },
+  "issuers": 2529,
+  "split_table": {
+    "calibration": {
+      "n": "6265",
+      "issuers": "2178",
+      "first_entry": "2022-01-05",
+      "last_outcome": "2022-12-30"
+    },
+    "test": {
+      "n": "13304",
+      "issuers": "2529",
+      "first_entry": "2023-01-04",
+      "last_outcome": "2024-12-30"
+    },
+    "train": {
+      "n": "20800",
+      "issuers": "2632",
+      "first_entry": "2018-01-03",
+      "last_outcome": "2021-12-31"
+    }
+  },
+  "source_coverage": {
+    "quarterly_single_symbol_headlines": 138460,
+    "eligible_wires": 68728,
+    "timed_earnings_filings": 81304,
+    "candidate_pairs_24h": 50117,
+    "candidate_accessions_24h": 49282,
+    "candidate_accessions_in_archive": 49153,
+    "eligible_archived_exhibits": 48907,
+    "pairs_with_eligible_exhibits": 49733,
+    "distinct_events": 48594
+  },
+  "finbert": {
+    "revision": "4556d13015211d73dccd3fdd39d39232506f3e43",
+    "weights_sha256": "e15a7b5738df7f17553399b6d94c6e2ff69c89245d066e8e5d183f5803a554e3",
+    "max_tokens": 64,
+    "torch": "2.6.0+rocm6.2.4",
+    "device": "AMD Radeon RX 6750 XT",
+    "precision": "float16",
+    "events": 48594,
+    "cached_headlines": 48594
+  },
+  "test_exit_imputed": 2,
+  "test_delisted_by_dec2024": 405,
+  "outputs_sha256": {
+    "calibration.csv": "5f29ab59212254f6cb29e12516215e2d7c19153831612cc7f132f014eb790115",
+    "comparisons.csv": "d7f0797a262875d07747b4956edca5332aa7f1becbdf4828dd8b1f2372a7ce56",
+    "coverage.csv": "3d8a1f905bcef7d024c0b1850e74e9942c6d395cec2d222277da94916dd9fee8",
+    "exit_sensitivity.csv": "08bbeb41c5c6976f5754c59a044e289ca52483a5ab7092b73f90179fa187aa09",
+    "inputs_sha256.json": "b40e8716c96cf93ccf32811e87997b5a801af950b82bcc2461c9c0b82ac71cf7",
+    "metrics.csv": "e37aacaf27e938acd1a00602f16739f75ddd9e821f16ec046b3202bd86601c4f",
+    "predictions.csv.gz": "9ffaddfb494ecb20fae2fe45fb35ca7fff7f15e5256f22e4717fa87d2e95cae1"
+  }
+}

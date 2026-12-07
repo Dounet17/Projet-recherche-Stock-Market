@@ -1,0 +1,6 @@
+period,portfolio,scenario,sealed_final_usd,arnc_delta_usd,wll_delta_usd,supplemental_final_usd
+historical,H29,fractional_parent,21354.080844135515,1812.1045282141038,0.0,23166.185372349617
+historical,fresh_filings,fractional_parent,21037.63747214216,49.56853740451778,0.0,21087.206009546677
+historical,initial_500,fractional_warrants_sold_at_merger,20169.35936985789,83.26991029167418,-49.538333121245714,20203.09094702832
+historical,initial_500,fractional_no_warrant_value,20169.35936985789,83.26991029167418,-50.17529489750456,20202.45398525206
+historical,initial_500,wll_rights_rounded_per_holder,20169.35936985789,83.26991029167418,-51.00849310404329,20201.620787045522

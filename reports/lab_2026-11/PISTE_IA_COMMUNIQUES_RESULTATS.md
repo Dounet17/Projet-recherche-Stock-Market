@@ -2,7 +2,7 @@
 
 Note du 08/11/2026, issue d'une proposition de l'utilisateur après la discussion des études H09 et H10.
 
-**Statut : piste à faire, protocole à définir.** Cette note conserve l'idée ; elle ne fige pas de protocole et ne déclenche ni implémentation ni calcul de rendement. L'hypothèse devra être inscrite dans le registre avant tout calcul, avec un identifiant disponible au moment de l'inscription.
+**Point du 03/12/2026.** L'idée a été enregistrée comme H26 et calculée. Le communiqué améliore le titre sur 13 304 annonces de 2023–2024. Son écart avec la fréquence historique reste incertain, verdict `nulle`. Le reste de cette note conserve la proposition initiale. [Protocole figé](PROTOCOLE_IA_COMMUNIQUES.md) · [Résultats](RESULTATS_IA_COMMUNIQUES.md)
 
 ## Idée
 

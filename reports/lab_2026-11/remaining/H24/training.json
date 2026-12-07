@@ -1,0 +1,17 @@
+{
+  "sha256": "0e935c93d031c6f34c9c48543156aa7ade6a56092bb4e06a651144f5c48302bf",
+  "training_stock_days": 790370,
+  "scored_stock_days": 469666,
+  "last_target": "2021-12-31",
+  "features": [
+    "night_1",
+    "night_5",
+    "night_20",
+    "day_1",
+    "day_5",
+    "day_20",
+    "vol_20",
+    "log_liquidity"
+  ],
+  "decision_cutoff": "previous session close"
+}
