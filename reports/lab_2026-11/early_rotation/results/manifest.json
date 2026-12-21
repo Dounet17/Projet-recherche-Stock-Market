@@ -1,0 +1,37 @@
+{
+  "inputs": {
+    "data/historical_members/membership.parquet": "eaee47be3e7d7c7ed364d06e7b0ec4fd60d2a319b1d2e74a3bd7eb4aa229b786",
+    "data/historical_members/prices.parquet": "0106891b35f69a88c43e3c4bdb4c499dca2c8c21ee0f20d86cada2f680f93a51",
+    "data/historical_members/benchmark.csv": "111a143a32e90cc031cbfc83cae079c10e6f73c0e898808b3a02ad322f898f24",
+    "data/dated_caps/caps.parquet": "8d59fe2d6996a7137c2b58259f3c52c57093d547b087cb9d58ae14479cfe0daf",
+    "data/dated_caps/gspc.parquet": "811e216af1e798e262c3dfa76b88a9bce41328d1f369f6cc4533f30ec46efc20",
+    "data/french/factors_data.parquet": "d5d5175d471a9b430cafa471a7fc7333704fc70c2354919a597cd8c2b974b0fe",
+    "reports/lab_2026-11/rotation_publique/results/daily.csv.gz": "629c27012debdb4bb82f95ad65c1e62af673b4d59fd19d7a54792b8346097152",
+    "reports/lab_2026-11/rotation_publique/results/monthly.csv.gz": "349da700d0ca9a3559feec62f4515fe2664a30dae33d2df205907b54de300398",
+    "reports/lab_2026-11/rotation_publique/results/accounts.csv": "5c4187ad8ba6c80f226e90b7be727e9d208872e6a0d69008b1249d06e0133b81",
+    "reports/lab_2026-11/rotation_publique/results/manifest.json": "a74a103cd189361a7f5d985d895140912b965d0fd76339effec011f55d8a4b68"
+  },
+  "code": {
+    "reports/run_early_rotation.py": "ede547ed3c6cdcb90559ad079914610d889fc40cf373886ce9391303570477c5",
+    "reports/lab_2026-11/early_rotation/PROTOCOLE.md": "4aa5e3098766c7324866417bf8b0f3e5e640f33117c35b23985ffaca65be1460",
+    "src/early_rotation.py": "8f79dc8910024ccd6d6cecb9113b1a858c5e71580f3459070035b5dbcc6e7bf7",
+    "src/public_rules.py": "f7f4ebd2575e6800a29a3e9e91827ba3fb894142f3b174154b6d101bc4679671",
+    "src/public_account.py": "67c2bb04dc64e6c3e4bf19bdae366b98a81cbdcf55d489787b8e989d18b4243b",
+    "src/public_statistics.py": "77d433831c28affc21e072a7aab9181e1c5821e3937496195d16ae7a3cdcd749"
+  },
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "outputs": {
+    "accounts.csv": "0cc86ae3925d6ae3173ed80d0a8872eb6d6655dba524c3af415ddced8b4fd293",
+    "annual.csv": "9b5418582fcfe24cc0f3642cc5f6d1349b0f346f6f9feb301507a967bace6fc1",
+    "daily.csv.gz": "b6d6e5d7b838586f3a0a6c3dc8daee546b0a6d726ed41b52836c57a09b1827db",
+    "decisions.csv.gz": "eb78fd205eb947594a5e9944793a95052eebf1cf2290e32979bff81bd5bc3aa2",
+    "inference.csv": "5bb4208676a8a6361745435f4305ef9d832d462f53a42c0bd804c2861e96c567",
+    "monthly.csv.gz": "334243fb3d22e4e3306410902ddec5de83d53bf55f18da78ef004f7f207f7b75",
+    "post_accounts.csv": "0f1b6b1f34d6e379b1837dff97ea3f85dde71d66107a48315cd10df911b4dd13",
+    "post_daily.csv.gz": "03d5ca23f6665e6a362f6a0e00638ef527934b652a143bddea0acfb316f4b2be",
+    "post_monthly.csv.gz": "97d45b4190c4cc2a53bce324f6f0c612e6a91d0dd0d023d284d4ab78fcabc241",
+    "trades.csv.gz": "5b1956ec050a3a0321aa6199e989d6ac3e2f73af26340fb8da928cc020f6fcd3",
+    "verdicts.csv": "62de98e9465a827c58562951ca4a5dfd3a907bfb81926f09f09711a24f31b07f"
+  }
+}

@@ -129,3 +129,9 @@ Le 21 décembre 2026, le registre compte **48 hypothèses**, dont 28 échecs, 14
 Le 21 décembre 2026, le registre compte **49 hypothèses**, dont 28 échecs, 15 résultats non concluants, 2 réussites historiques et 4 études ouvertes. Sur 2018–2024 les mêmes 84 cibles que H47 laissent 41 172 USD après frais en actions entières, contre 24 770 pour le S&P 500 TR. Les 20 000 témoins aléatoires et la vérification des ordres n’apportent pas d’années indépendantes supplémentaires.
 
 [Protocole H51](retail/PROTOCOLE.md) · [Résultats et mise en situation](retail/RESULTATS.md)
+
+## H52 à H54 · Test antérieur à 1997
+
+Le 21 décembre 2026, le registre compte **52 hypothèses**, dont 29 échecs, 16 résultats non concluants, 3 réussites historiques et 4 études ouvertes. H53, sélection trimestrielle de vingt membres du S&P 500, réussit le test historique annoncé sur 1972–1996 face au S&P 500 dividendes compris et au marché de French. L’inférence reste sensible à la taille des blocs et au nombre d’idées examinées. H52 échoue sur cette période. H54 dépasse l’indice sur les trois grandes périodes, mais sa combinaison a été conçue après observation des deux plus récentes et son test historique est non concluant.
+
+[Protocole](early_rotation/PROTOCOLE.md) · [Résultats et limites](early_rotation/RESULTATS.md) · [Courbes sur 1972–1996](../../web/toutes_hypotheses.html?vue=public&debut=1972&fin=1996)
