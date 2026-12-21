@@ -12,3 +12,7 @@ La relecture des [cotations](../cotations/RAPPORT.md) a signalé un rendement de
 - Publier l’intégralité des contrôles, y compris les absences d’effet et les cas non vérifiables. Donner le décompte des observations communes aux périodes pour éviter de les traiter comme des vérifications indépendantes.
 
 La révision porte sur les prix de certaines positions déjà retenues. Elle ne permet pas de détecter les prix erronés de titres non détenus, les distributions manquantes sans seconde source, des corrections partagées par deux bases, ni les erreurs dans les compositions historiques. Une même composition peut aussi cacher une erreur de valorisation du portefeuille.
+
+## Complément annoncé après le premier passage
+
+La première extraction de 67 divergences a donné une modification de la frontière du rang 40 au 2 octobre 2017. Son empreinte SHA-256 est `a083af4be28bfacb105cb37adbe38a254cf08c6c1940b84ff263f6edd8f22c09`. Le contrôle documentaire des filiales continue en parallèle. Si d’autres rapports conditionnels sont fournis, ils feront l’objet du même calcul avec identification de leur source, en distinguant leurs effets du premier groupe. Le programme devra retrouver le premier contrôle à l’identique sur toutes les dates non concernées. Les rapports conditionnels ne servent jamais à affirmer qu’un autre rendement aurait été obtenu.
