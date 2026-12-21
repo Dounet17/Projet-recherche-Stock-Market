@@ -1,0 +1,33 @@
+[
+  {
+    "window": "2025-01_2026-11",
+    "signals": 23,
+    "daily_rows": 480,
+    "instructions": 18,
+    "rejected": [],
+    "ahead_months": 10,
+    "net_cents": 900899,
+    "paid_fees_cents": 7782,
+    "dividend_cents": 3626
+  },
+  {
+    "window": "2026-11",
+    "signals": 1,
+    "daily_rows": 21,
+    "instructions": 1,
+    "rejected": [
+      {
+        "date": "2026-11-04",
+        "symbol": "MSFT",
+        "last": "520.99",
+        "price": "555.8",
+        "limit": "547.03",
+        "quantity": 18
+      }
+    ],
+    "ahead_months": 1,
+    "net_cents": 1000000,
+    "paid_fees_cents": 0,
+    "dividend_cents": 0
+  }
+]
