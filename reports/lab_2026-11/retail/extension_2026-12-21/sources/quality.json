@@ -1,0 +1,32 @@
+{
+  "bar_different": 0,
+  "calendar": 731,
+  "clock_disagreement": 0,
+  "detached_processed_later": [
+    "JNJ",
+    "MSFT",
+    "XOM"
+  ],
+  "divergence_bar": 0,
+  "dividends_spy": 7,
+  "dividends_stocks": 67,
+  "early_closes": 7,
+  "excluded_filing": [
+    "2026-09-30",
+    "2026-11-27",
+    "0001193125-26-480231"
+  ],
+  "exits": 0,
+  "index_days": 480,
+  "membership_dates": 42,
+  "missing": 5,
+  "no_mark": 0,
+  "nport_ranks": 28,
+  "off_calendar_no_close": 12,
+  "rejected_time": 0,
+  "rows": 8772,
+  "signals": 23,
+  "splits": 2,
+  "spy_rate_max_abs": 0.0,
+  "spy_rates_different": 0
+}

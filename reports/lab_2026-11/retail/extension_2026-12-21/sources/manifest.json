@@ -1,0 +1,94 @@
+{
+  "code": {
+    "reports/collect_dated_members.py": "31a23ef79022d9821be7e45a723822f84b573745777140ae7be2c9fbfe49ed03",
+    "reports/collect_dated_spy.py": "f967df5ef5cdd6075f472c6fbb54da0eb8c97814c5835d347aa4f2ebdc3bd9d0",
+    "reports/collect_h51_extension.py": "17387436ed8a5845f3da3ed92e6e34d6a289b02b07c2648ed06badb1de5ac61b",
+    "reports/extend_h51.py": "0e1bcf161296e4a85d199bd7bc0c4f6464b7154ed27769c5e0974fafd96ca5d7",
+    "reports/h51_extension_inputs.py": "ecf45a063ff72f266cc30f2921e5bf5dc51dac309405a33ce054c4bda8232723",
+    "reports/lab_2026-11/retail/PROTOCOLE.md": "0d7c64bc397fd4595a07e0c4234aff5012d703537a091211d65dc859f388d075",
+    "reports/lab_2026-11/retail/extension_2026-12-21/PROTOCOLE.md": "68111a5014a53d38b2408c7130aaa8d2d7b7fbdd905b0812d1427753afff7e5d",
+    "reports/lab_2026-11/retail/results/decisions.csv": "2f52314da438339744a9d50a28a05ddaa0cf69339edca3bc121d997201366b97",
+    "reports/lab_2026-11/retail/results/manifest.json": "81e5acd428394e0c0827f6cd6f2c58e230fd7bfcae38fd618aafb3866535f348",
+    "reports/run_retail.py": "60ca4de2ee8013d236b208bdcecb95daffd2f100a25848ff2574711512985c0a",
+    "reports/verify_retail_actions.py": "aa1b11d6d7e05fc08172b15d1d7982e5805267a9ed1c76e64e287e0fb6fd0f4e",
+    "src/auction.py": "ca9034d0d96686b2a27ee3f02d079b600be56f18116cc2f7479545862fddb12d",
+    "src/collect.py": "b25a8334b08599c9ab4364579e692f6314b1603b2806200771df38c93c14dce1",
+    "src/retail.py": "38de20918f222a5f365e3f62390cb93a71e8a5dc8dedcefe1075ddc94cfe523d",
+    "src/retail_inputs.py": "16b09da5932453caaaaf468f3e7294f23e3f3ae2fcdbabc3af27c53808a33eb2",
+    "src/timeutils.py": "ce7fc9062215f914bc35996371ea4286f19a53b781efac176b2354618df7e5b2",
+    "tests/test_h51_extension.py": "a9bbc76de8248d39f2ec8b3b60e176a08139e59f0be96f98383910caf3c30aa4"
+  },
+  "inputs": {
+    "0001193125-24-266771.txt": "120981c3b2ba3e40c35296aaa872356f3b3ddfafa859e5f56993a70e30acfbd2",
+    "0001193125-25-130577.txt": "2911678d6bfe82d342485382414076a0495a46682db997c5f7676ea47f565b23",
+    "0001193125-25-297563.txt": "29fef8fe5907ab709921415438a9bbc1225daede41dff0a05c544c0936c6003b",
+    "0001193125-26-247066.txt": "787c5c817bf72418ca1b90577d9dcc87e10d58f814d7f779e75b95f586a03221",
+    "0001193125-26-480231.txt": "2e7bdbd3af4ea36803821ab31c278e13314d69c20a9a8a02018fd9d07ccbbe68",
+    "0001410368-25-031962.txt": "5455d52e6706a6c088bf6a46faf73509df41d0c9c71904087574113c70039733",
+    "0001410368-26-055357.txt": "e6e9ae059c744a4278f1d4125b37aaf46bc30bde844eae0710a1e24470b5b994",
+    "0001752724-24-264697.txt": "ebcaba7267612c643971643c7d0c86f85cd75dbdf6f0c35c4a432433601faa4c",
+    "0001752724-25-125179.txt": "cdcb9d769aea5dc1a52c141e5cb9a9fece164227eb0eb13d7ac63611af1f45fb",
+    "SP500TR.csv": "6e8909f5ccdd6b59e64b2128539c0c26b2583d94ece18320f08670162af1d15c",
+    "auctions.json.gz": "b7e441c26dab608319691676fb7d3026747a21ddb892e8a977ca81d34d76b8e6",
+    "bars.json.gz": "d41e978ac2c4ccfd08689a44953d63ac2976673d0686f91fecdbf3f6b508a323",
+    "calendar.json.gz": "cb01e50cfb1a21dc8bf583cb2353460fad21cb24ff8ecd112e1c015356a90b80",
+    "corporate_actions.json.gz": "0b193b49458638097d370ce7b67dea195a0d2379dc8a469f1a41f192e8ef13f1",
+    "members.parquet": "d36206ec1565084529e4fd49021bdde403766699ad937d33746877a149975c10",
+    "membership_intervals.parquet": "c6397dfba383aa5eee97caaf6bed2f4a84d6f94224c1988915651086fbe8dd9a",
+    "spdr-etf-historical-distributions.xlsx": "b1d13279834db87ba8967129f388c6f81f21ae330fd98ca7dd5616f30154cd1c"
+  },
+  "legacy": {
+    "accounts": {
+      "base": {
+        "days_including_baseline": 1762,
+        "instructions": 54,
+        "net_cents": 4117218
+      },
+      "spy": {
+        "days_including_baseline": 1762,
+        "instructions": 2,
+        "net_cents": 2250650
+      }
+    },
+    "choices": 84
+  },
+  "numpy": "2.5.4",
+  "overlap_2024": {
+    "days": 252,
+    "sessions_times_symbols": 2772,
+    "symbols": [
+      "AAPL",
+      "AMZN",
+      "BRK.B",
+      "GOOG",
+      "GOOGL",
+      "JNJ",
+      "META",
+      "MSFT",
+      "NVDA",
+      "SPY",
+      "XOM"
+    ]
+  },
+  "pandas": "3.0.6",
+  "protocol_commit": "ac5e5e2",
+  "python": "3.12.3",
+  "tables": {
+    "holdings.csv": "406a4f25135c26e0c9980709fcf18ece56744d2464d06d777e4bf7e2a321b1e3",
+    "quality.json": "f0fbb7f5d14108423d9a5aaa4da5f061d01d4df28d9a88dd3211b132d4d7d596",
+    "spy_distributions.csv": "a329ed76360584481c1e7514bd4c9abe42f111198acab797d86a87bddba25dae",
+    "states.csv": "dd1d24b2abf253fb4a9532e589b7bf57667f7bc4de4a178b2b016bcd9f38fd93"
+  },
+  "windows": {
+    "2025-01_2026-11": [
+      23,
+      "2024-12-31",
+      479
+    ],
+    "2026-11": [
+      1,
+      "2026-10-30",
+      20
+    ]
+  }
+}
