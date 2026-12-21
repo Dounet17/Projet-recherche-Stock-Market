@@ -31,6 +31,8 @@ Les départs de 2018 reprennent chacun 10 000 USD et ont pour référence 24 769
 - [Prix et identité des titres](../../retail/PRIX.md). Le retour aux enchères brutes évite de dépendre d’un rapprochement par la clôture quotidienne. Deux valorisations intermédiaires de SPY diffèrent entre archives. Elles n’interviennent dans aucun ordre.
 - [Mouvements, règlements et revenus](../../retail/RELECTURE.md). Les 274 opérations des comptes déterministes et les 20 000 parcours aléatoires déjà publiés concordent. Les [distributions et divisions](../../retail/DISTRIBUTIONS.md) sont examinées séparément.
 - [Trésorerie réellement mobilisable](../reglements/RAPPORT.md). Les 131 rachats interviennent assez tard pour le règlement estimé des ventes. Sur les 46 408,91 $ en fin de parcours décalé, 42 720,85 $ restent à recevoir au titre de la vente du dernier jour.
+- [Ordres réellement proposés](../reglements/OFFRE.md). Les petits lots de clôture étaient accessibles chez certains intermédiaires, avec des restrictions selon la place et l’année. Les quinze premiers ordres de chaque calendrier précèdent l’annonce de leur prise en charge par Alpaca.
+- [Comparaison directe avec SPY](../temoins/RAPPORT.md). La variante décalée passe 270 séances consécutives derrière le compte SPY et 324 derrière l’indice. Son avance reste peu concluante face aux deux références.
 - [Origine des 21 639,27 USD d’avance sur l’indice](../../retail/AVANCE.md). Pour la variante décalée, les périodes de détention de Nvidia apportent 16 454,93 USD à l’écart final. L’année 2024 apporte 14 382,12 USD. Les deux décompositions portent sur la même somme.
 - [Origine des 5 236,73 USD d’avance sur la règle centrale](../../retail/DECALAGE.md). Les trois épisodes les plus favorables au retard représentent ensemble 5 155,15 USD. Deux correspondent à des pertes moins marquées.
 - [Incertitude](../selection/RESULTATS.md). La variante n’a pas été déclarée test principal. Même examinée isolément, sa valeur p unilatérale face à l’indice est proche de 0,185 sur les blocs de six mois, avec seulement sept ans d’observations.
@@ -46,6 +48,12 @@ Le [prolongement sur 53 ans](../../long_rotation/RELECTURE.md) retrouve H53 au m
 Deux limites ont été traitées séparément. Le [décompte des probabilités par blocs](BLOCS.md) confirme le résultat de H53 sur 1972–1996 pour la durée annoncée, sans faire disparaître sa sensibilité à cette durée. La [recherche des droits des porteurs lors des sorties sans cours](../sorties/RAPPORT.md) documente les événements couverts par la convention de décote. Les sommes, titres reçus et jours de règlement ne sont pas tous établis.
 
 Le [contrôle des références historiques](INDICE.md) complète ces deux points. H53 conserve son avantage central dans les huit lectures documentées de l’indice. Après perte intégrale des sorties sans cours, le signe dépend de la référence. Pour H55, le test principal à partir de 1997 reste non concluant.
+
+## Cours, positions et financement
+
+La [relecture des cotations](../cotations/RAPPORT.md) rapproche les positions avec d’autres prix, déclarations du fonds et documents datés. Sur les cas à examiner, le [contrôle des classements](../classements/RAPPORT.md) ne modifie aucune des vingt cibles de H53. Pour H55, les [droits du porteur de Ford](../classements/FORD.md) peuvent faire perdre au titre sa priorité de conservation en avril 1999. La conséquence sur les ordres ultérieurs reste ouverte.
+
+La [décomposition par période](../contributions/RAPPORT.md) retrouve 86,24 % de l’avance nette du compte de 53 ans sur la tranche initiale de 1972 à 1996. L’examen distinct du [financement des achats](../financement/RAPPORT.md) montre que 99 des 100 séances d’achat de H53 nécessitent tout ou partie du produit de ventes simultanées. Sur le compte H55 redémarré en 2018, 258 mouvements sur 846 valent moins d’une action. Ces comptes avec fractions ne démontrent pas qu’un particulier aurait pu passer exactement les mêmes ordres la veille.
 
 ## Reproduction en lecture seule
 
