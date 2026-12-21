@@ -1,0 +1,45 @@
+{
+  "period": [
+    "1951-01",
+    "1990-12"
+  ],
+  "source": "Global Factor Data (Jensen, Kelly et Pedersen), Kenneth French, Aswath Damodaran",
+  "jkp_licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "archives": {
+    "ret_12_1": {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Busa%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "sha256": "18688939385c0dfb9106dfc768958cb2a739e6530b3c0c5683d4001cc21daee2",
+      "rows": 1440
+    },
+    "ope_be": {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Busa%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "sha256": "8dcddb50d77c3442f4f87827750c43f89a60c6b16f11f0e968f1f17eb952fc68",
+      "rows": 1440
+    },
+    "be_me": {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Busa%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "sha256": "3a62e73d01f36d8c871833f464581b5b2aea004cb8aaa942d7f2d270f792b1ae",
+      "rows": 1440
+    },
+    "mkt": {
+      "url": "https://data.jkpfactors.com/public/%5Busa%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "sha256": "88f2813fdb6872f07883e4e66ff61d95856b436973aa41c2b69617c8f8dd4fdb",
+      "rows": 480
+    },
+    "rf": {
+      "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip",
+      "sha256": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba",
+      "rows": 480
+    },
+    "sp": {
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+      "sha256": "127c772f0fea8763391dbf2c1c7d3ecd3a07ca2b23f81ab47af58b529e2b5647",
+      "rows": 40
+    }
+  },
+  "saved": {
+    "terciles.csv": "4e648448f9639c01cc544206a06b99dc4676be2ffc1cfd99d0fa356cb55ef46c",
+    "rates.csv": "07445ab1abdca5f0b916b1897560498796839a1e132d2dc1972fbd77b701c0ea",
+    "benchmark.csv": "ff1d3c58a6d7fd9abb1ba1d297681b0f7d01cbb77fcd2b309a775757c1837fdb"
+  }
+}
