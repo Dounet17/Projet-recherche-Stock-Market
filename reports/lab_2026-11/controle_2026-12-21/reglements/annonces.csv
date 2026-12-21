@@ -1,0 +1,17 @@
+symbol,ex_date,payable_date,rate,source
+AAPL,2018-11-08,2018-11-15,0.73,https://investor.apple.com/dividend-history/
+AAPL,2019-11-07,2019-11-14,0.77,https://investor.apple.com/dividend-history/
+AAPL,2020-02-07,2020-02-13,0.77,https://investor.apple.com/dividend-history/
+AAPL,2020-11-06,2020-11-12,0.205,https://investor.apple.com/dividend-history/
+AAPL,2022-02-04,2022-02-10,0.22,https://investor.apple.com/dividend-history/
+META,2024-02-21,2024-03-26,0.50,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Reports-Fourth-Quarter-and-Full-Year-2023-Results-Initiates-Quarterly-Dividend/default.aspx
+META,2024-06-14,2024-06-26,0.50,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Announces-Quarterly-Cash-Dividend/default.aspx
+META,2024-12-16,2024-12-27,0.50,https://investor.atmeta.com/investor-news/press-release-details/2024/Meta-Announces-Quarterly-Cash-Dividend-93a5005a4/default.aspx
+MSFT,2019-08-14,2019-09-12,0.46,https://news.microsoft.com/source/2019/06/12/microsoft-announces-quarterly-dividend-10/
+MSFT,2021-11-17,2021-12-09,0.62,https://news.microsoft.com/source/2021/09/14/microsoft-announces-quarterly-dividend-increase-and-new-share-repurchase-program-2
+MSFT,2023-05-17,2023-06-08,0.68,https://news.microsoft.com/source/2023/03/14/microsoft-announces-new-lead-independent-director-and-quarterly-dividend/
+MSFT,2023-08-16,2023-09-14,0.68,https://news.microsoft.com/source/2023/06/14/microsoft-announces-quarterly-dividend-20/
+NVDA,2023-09-06,2023-09-28,0.04,https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2024/default.aspx
+NVDA,2023-12-05,2023-12-28,0.04,https://investor.nvidia.com/news/press-release-details/2023/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2024/default.aspx
+NVDA,2024-03-05,2024-03-27,0.04,https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2024/default.aspx
+NVDA,2024-06-11,2024-06-28,0.01,https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2025/
