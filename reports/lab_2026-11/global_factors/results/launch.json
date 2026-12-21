@@ -1,0 +1,53 @@
+{
+  "launched_utc": "2026-12-21T00:11:51.794653+00:00",
+  "registry": [
+    {
+      "id": "H34",
+      "inscrite_le": "2026-12-21",
+      "titre": "Gagnants et sociétés rentables bon marché",
+      "famille": "heuristique",
+      "hypothese": "À parts égales, les gagnants sur onze mois décalés et les sociétés à rentabilité d’exploitation élevée et prix bas battent après coûts le panier de départ de toutes les cases et le marché local, aux États-Unis et hors USA.",
+      "source": "Fama et French (2012, 2015), Asness, Moskowitz et Pedersen (2013), Novy-Marx (2013), adaptation acheteuse",
+      "inspiree_de_resultats_vus": "non",
+      "donnees": "French mensuel en USD, taille × momentum 2×3, taille × book-to-market × rentabilité 2×4×4 et indices larges",
+      "conception": "États-Unis 1963–1990, spécification sans optimisation",
+      "validation": "Réplication historique préspécifiée 1991–2024 États-Unis et développés hors USA, contrôle postpublication 2017–2024, émergents descriptifs, prospectif requis",
+      "variantes_max": "1",
+      "statut": "protocole_fige",
+      "protocole": "reports/lab_2026-11/global_factors/PROTOCOL.md",
+      "resultat": "",
+      "rapport": "",
+      "liee_a": "H04 H29"
+    },
+    {
+      "id": "H35",
+      "inscrite_le": "2026-12-21",
+      "titre": "Allocation apprise entre gagnants et rentabilité à bon prix",
+      "famille": "hybride",
+      "hypothese": "Une régression ridge réestimée dans le temps sur prix et risque module les deux poches de H34 et bat les mêmes témoins ainsi que le mélange fixe.",
+      "source": "Daniel et Moskowitz (2016), Barroso et Santa-Clara (2015), conception originale",
+      "inspiree_de_resultats_vus": "non",
+      "donnees": "Mêmes séries French mensuelles que H34",
+      "conception": "États-Unis 1963–1990 pour amorcer le modèle",
+      "validation": "Réplication historique préspécifiée 1991–2024 États-Unis et développés hors USA, contrôle postpublication 2017–2024, émergents descriptifs, prospectif requis",
+      "variantes_max": "1",
+      "statut": "protocole_fige",
+      "protocole": "reports/lab_2026-11/global_factors/PROTOCOL.md",
+      "resultat": "",
+      "rapport": "",
+      "liee_a": "H34"
+    }
+  ],
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "sha256": {
+    "src/global_factors.py": "16d3d8953889fea39bbb8faf059df9b94ef9bdccadfa944d7d579485aeb72893",
+    "src/global_factors_inference.py": "aa2107101e7e5ec9de631dda2075891814ad312939ad2e6c72f8f36a6cf8a3f0",
+    "reports/run_global_factors.py": "141c2716fbcbe5d0b23339f81fb196d512d64bea501d90f01edba26cdb230f08",
+    "reports/download_global_factors.py": "eb54e7b12dbe124d7cb8d87fb5d4798ee95e8c7e4b63ba3e26d757a3789c91a5",
+    "tests/test_global_factors.py": "372922b0d328cd96bf4f8a12f203a11f8b9b8760b09f999ed9edf16750da59a8",
+    "reports/lab_2026-11/global_factors/PROTOCOL.md": "7d37c99dd8eb653afeeab2e0b4542fa778aada20b52b90ad0dc43d3dfe6b7281",
+    "reports/lab_2026-11/global_factors/sources.json": "d6821fbf76e1a5157a5b86b00fce7473c5571caa6728b006e9fe46e0f7052520"
+  }
+}

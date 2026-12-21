@@ -1,0 +1,19 @@
+{
+  "data/us_transfer/benchmark.csv": "ff1d3c58a6d7fd9abb1ba1d297681b0f7d01cbb77fcd2b309a775757c1837fdb",
+  "data/us_transfer/rates.csv": "07445ab1abdca5f0b916b1897560498796839a1e132d2dc1972fbd77b701c0ea",
+  "data/us_transfer/terciles.csv": "4e648448f9639c01cc544206a06b99dc4676be2ffc1cfd99d0fa356cb55ef46c",
+  "reports/download_us_transfer.py": "190bb5412e6fa25523edf0958bb637126c47a8f4cf2e2adf3bed374d8e8e2190",
+  "reports/lab_2026-11/us_transfer/PROTOCOLE.md": "b56465f4a17ede0f1cb105338f79c8047c7f0f73ee00c163b5e487909b3e1aea",
+  "reports/lab_2026-11/us_transfer/results/annual.csv": "bb51ffc9a57576d61627ed1e41a293ed367d3e84cd425f17b45ec46a05c7465e",
+  "reports/lab_2026-11/us_transfer/results/capital.csv": "9eac0baa3589338964123fc210356ca431a5d7847f3be02a360d1c068cfebfbb",
+  "reports/lab_2026-11/us_transfer/results/decision.csv": "f50b5a4a07f08b429c231c15b46d140e83f4bb7173f10c9832888aedba439e59",
+  "reports/lab_2026-11/us_transfer/results/launch.json": "8940238da42c2d0ab1cd93fd86a655c974e45706a5643e2fa3ae57298db9fcf9",
+  "reports/lab_2026-11/us_transfer/results/monthly.csv": "b7810250a7407556376f10f9a6389e2cae5b795205d0c053d736aeefa5793f99",
+  "reports/lab_2026-11/us_transfer/results/tests.csv": "6c4785649944af814f54479512aefcd3be0caa3e421cc292f536c11e9135181c",
+  "reports/lab_2026-11/us_transfer/sources.json": "c87483cf4d41c1335e51e1d301cdf23ffa53ed52ad28b4bd5e8a56cffd23b765",
+  "reports/run_us_transfer.py": "e593f60abfc0566eb797a7962659449630d8500f4ebad0889e5be380d50a06cc",
+  "src/country_styles.py": "e39134543aec0b72f50f1901e485cc26c33e948440066c2a21821890179159a4",
+  "src/global_factors.py": "16d3d8953889fea39bbb8faf059df9b94ef9bdccadfa944d7d579485aeb72893",
+  "src/global_factors_inference.py": "aa2107101e7e5ec9de631dda2075891814ad312939ad2e6c72f8f36a6cf8a3f0",
+  "tests/test_us_transfer.py": "60520782522d90cb07c6e4dd1ffd8bdfa6765db6f6664c13eff7c090fea9046f"
+}

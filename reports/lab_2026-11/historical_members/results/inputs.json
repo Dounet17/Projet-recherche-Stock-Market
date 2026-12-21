@@ -1,0 +1,21 @@
+{
+  "release": "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/",
+  "sources": {
+    "membership_intervals.parquet": "c6397dfba383aa5eee97caaf6bed2f4a84d6f94224c1988915651086fbe8dd9a",
+    "prices.parquet": "d078a56d7b1c36ebe5119023adc65dbce778eabf29304529607d8be417e6b395"
+  },
+  "saved": {
+    "membership.parquet": "eaee47be3e7d7c7ed364d06e7b0ec4fd60d2a319b1d2e74a3bd7eb4aa229b786",
+    "prices.parquet": "0106891b35f69a88c43e3c4bdb4c499dca2c8c21ee0f20d86cada2f680f93a51",
+    "benchmark.csv": "111a143a32e90cc031cbfc83cae079c10e6f73c0e898808b3a02ad322f898f24"
+  },
+  "annual": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html",
+  "frozen": {
+    "reports/run_historical_members.py": "514a0fee04e0beaf665dd437ab359fb0f5557a2489894c83fd48744f259ca959",
+    "src/historical_members.py": "b537f4efad85f4705f2a1b4ed423ef9e4740b95f5c2fb5e0f1438600eb68a6e5",
+    "src/index_rotation.py": "ae394628f526a1866039a5268a26597bc10a15e63566e38ed9508dc3c13df4b5",
+    "reports/lab_2026-11/historical_members/PROTOCOLE.md": "4fa5be820297dd61628ca7c1e4c150aa20578ec5772c2238a0675b8cd9398e74",
+    "data/french/factors_data.parquet": "d5d5175d471a9b430cafa471a7fc7333704fc70c2354919a597cd8c2b974b0fe",
+    "reports/lab_2026-11/historical_members/sources.json": "a5c343051cc95a56e9777ad062d78a48adb6119670d12309b4f3ff7c3539283b"
+  }
+}

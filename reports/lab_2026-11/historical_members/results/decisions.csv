@@ -1,0 +1,3 @@
+rule,p_joint,holm2,economic,robust
+H40,0.96712,0.96712,False,False
+H41,0.42738,0.85476,True,False

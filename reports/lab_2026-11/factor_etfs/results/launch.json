@@ -1,0 +1,35 @@
+{
+  "launched_utc": "2026-12-21T00:27:56.339027+00:00",
+  "registry": {
+    "id": "H38",
+    "inscrite_le": "2026-12-21",
+    "titre": "Mise en œuvre des styles sur six ETF",
+    "famille": "heuristique",
+    "hypothese": "Rééquilibrer chaque mois 50 % momentum, 25 % qualité et 25 % valeur dépasse les mêmes parts conservées et les indices larges dans les deux régions après frais.",
+    "source": "Transposition de H34 et documentation iShares",
+    "inspiree_de_resultats_vus": "oui",
+    "donnees": "MTUM QUAL VLUE ITOT SPY et IMTM IQLT IVLU IEFA IDEV, enchères pour couverture, prix moyens pondérés à la minute et distributions",
+    "conception": "2018–2024, historique connu, test de mise en œuvre descriptif, sans optimisation",
+    "validation": "Prospective requise sur données ultérieures, hors correction des six",
+    "variantes_max": "1",
+    "statut": "protocole_fige",
+    "protocole": "reports/lab_2026-11/factor_etfs/PROTOCOL.md",
+    "resultat": "",
+    "rapport": "",
+    "liee_a": "H34"
+  },
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "sha256": {
+    "src/factor_etfs.py": "406fca1c4f61cacd3b76c16c27748173390ce46078dcf5c4045a16deb14d72d6",
+    "src/global_factors_inference.py": "aa2107101e7e5ec9de631dda2075891814ad312939ad2e6c72f8f36a6cf8a3f0",
+    "src/global_factors.py": "16d3d8953889fea39bbb8faf059df9b94ef9bdccadfa944d7d579485aeb72893",
+    "reports/download_factor_etfs.py": "41d5556e03f1697c3ee3cab8932baf3cce0222c3df2f09f1c129a28d851b5160",
+    "reports/prepare_factor_etfs.py": "4cc992ba07612eb44ea12a72499c9d4f359e6a10a98410538de726227d29d40b",
+    "reports/run_factor_etfs.py": "e9187ca5dc26d38d3f9972c907f17423095c1e03e2876d7c4c7e5d92bf8f914f",
+    "tests/test_factor_etfs.py": "80bbb40a4a9381524740344ebb65a59595c97adffdfb8d65dac47e8a5ea240a4",
+    "reports/lab_2026-11/factor_etfs/PROTOCOL.md": "e231cd6794262d1d4a2e07493b93d4d23a7636a255fac20a254dcd1f7ecf7c72",
+    "reports/lab_2026-11/factor_etfs/sources.json": "da8ced0594e9c29d3c776bf1f6eeeaf2b63a747f57da08babf1b768a6bb09759"
+  }
+}

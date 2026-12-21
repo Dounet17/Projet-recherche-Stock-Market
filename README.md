@@ -5,6 +5,10 @@
 
 This research project aims to systematically assess and compare various investment strategies based on a virtual budget of **10,000€**. By analyzing the **Dow Jones Industrial Average (2018-2024)**, we evaluate how different algorithms interpret market signals, filter noise, and react to human irrationality.
 
+## Comparaison avec l’achat-conservation · 21 décembre 2026
+
+La sélection par performance, rentabilité et prix devance les marchés locaux dans deux études historiques sur 34 pays. Le S&P 500 et les fonds réellement négociables changent la conclusion. [Synthèse PDF](reports/lab_2026-11/SYNTHESE_PASSIVE.pdf) · [Détail des 14 études](reports/lab_2026-11/COMPARAISON_PASSIVE.md) · [Comparateur hors ligne à ouvrir dans un navigateur](web/comparaison_passive.html) · [Résultats en euros](reports/lab_2026-11/change_eur/RESULTATS.md)
+
 ##  Primary Objectives
 1. **Data Collection:** Build a temporal financial dataset merging quantitative price data and qualitative news sentiment.
 2. **Implementation:** Develop diverse trading strategies ranging from simple heuristics to adaptive AI models.

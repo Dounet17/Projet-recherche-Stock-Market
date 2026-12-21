@@ -1,0 +1,7 @@
+id,p_joint,economic,robust,holm6,status
+H32,0.3173,True,False,1,nulle
+H33,0.3735,True,True,1,nulle
+H34,0.08972,True,True,0.53832,nulle
+H35,0.35878,True,True,1,nulle
+H36,0.2802,True,True,1,nulle
+H37,0.7012,False,False,1,echec

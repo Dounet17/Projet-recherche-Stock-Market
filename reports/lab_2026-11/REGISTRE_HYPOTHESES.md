@@ -103,3 +103,11 @@ La première nuit prospective de H24, du 2 au 3 décembre, porte les 10 000 US
 Trois adaptations de publications de 2024–2026 ont été calculées après gel des règles et relecture par trois agents. Sur la fenêtre principale d’avril 2023 à décembre 2024, pour 10 000 USD initiaux, le calendrier conditionnel H27 termine à 14 673 USD et la sélection comptable H29 à 14 744 USD, derrière SPY à 14 764 USD. Tous deux sont classés en échec. La sélection par réseau H28 atteint 18 098 USD, contre 16 020 USD en conservant ses 50 titres de départ. Le test conjoint corrigé donne p = 0,6075 et le panier conservé la devance sur sept ans. H28 est classée non concluante. Le registre compte **29 hypothèses mesurées, dont 21 échecs, 4 non concluantes et 4 ouvertes**. [Rapport et publications](RESULTATS_METHODES_RECENTES.md) · [Protocole](PROTOCOLE_METHODES_RECENTES.md) · [Registre CSV](registre_hypotheses.csv)
 
 Claude Opus 5.5 a reproduit indépendamment les trois verdicts. Il relève un biais de sélection lié aux changements de symbole et montre que le départage des ex æquo modifie sensiblement les titres choisis par H28. [Revue indépendante et réponse aux constats](REVUE_OPUS_H27_H29.md)
+
+## Point du 21/12/2026
+
+Les quatorze nouvelles hypothèses H32 à H45 portent le registre à **43 hypothèses, dont 26 échecs, 11 résultats non concluants, 2 réussites historiques et 4 études ouvertes**. H30 et H31 restent disponibles pour le projet SPY. Les répertoires de validation réservés sont restés fermés.
+
+Les deux réussites H42 et H43 concernent la même règle dans deux groupes de pays. Les paniers académiques de gagnants récents, d’entreprises rentables et de titres bon marché devancent les marchés locaux et les paniers neutres. Les deux portefeuilles internationaux finissent derrière le S&P 500 sur leurs périodes respectives. La sélection des actions du fournisseur peut dépendre de la disponibilité des prix futurs. La transposition H44 aux ordres américains de 2018–2024 échoue et le rééquilibrage mensuel ne démontre aucun gain fiable.
+
+[Synthèse](COMPARAISON_PASSIVE.md) · [PDF](SYNTHESE_PASSIVE.pdf) · [Comparateur hors ligne](../../web/comparaison_passive.html) · [Quatorze valeurs p](sensibilite_quatorze.csv) · [Registre CSV](registre_hypotheses.csv)

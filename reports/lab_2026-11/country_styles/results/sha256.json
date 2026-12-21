@@ -1,0 +1,15 @@
+{
+  "data/country_styles/terciles.csv": "cb1a535803ed72e0b1eec55868ccf63d644f248675c0c9fbdb5c3272dad9b981",
+  "data/global_factors/us_factors.csv": "61144e30ccb241fda96dc001ac51dbd2b7fb5c528a2fc3176869baaf61e1ca98",
+  "reports/lab_2026-11/country_styles/PROTOCOLE.md": "d829d63ab2a00dcccfd3c178abc597a6be0d88f23f39ad4e2074cf912ed5e01b",
+  "reports/lab_2026-11/country_styles/results/capital.csv": "9d9169add3f14df981a6f0fa8c5021f9f033d4c23a7cfb8d05c92fb3ed23b90c",
+  "reports/lab_2026-11/country_styles/results/decision.csv": "8345c06fb190af5d35f43814c8eb7da1c03a34759e9f8b6a337d6499eb2fc637",
+  "reports/lab_2026-11/country_styles/results/leave_one_out.csv": "12a03965fd3f14cbf06231b613e1906c23c2b23da1fc4669263862fa5ab50395",
+  "reports/lab_2026-11/country_styles/results/monthly.csv": "0bd79176082310df6a6d39b8b828ab97fc76b985d3575c21d2f7eba43e6b413b",
+  "reports/lab_2026-11/country_styles/results/tests.csv": "b637160c62a1a76726bfd7a1b91b4a352a086dabdc3f3215022c25e6b63d9735",
+  "reports/lab_2026-11/country_styles/sources.json": "a4e444dba4e7fae5aa705f85c469916c29f586ceea2c22a6b40e34ce2c491fdc",
+  "reports/run_country_styles.py": "e694aafc17e866e0310c09fef3280b4c40f2871b3a76815517a037b3de75b5ff",
+  "src/country_styles.py": "e39134543aec0b72f50f1901e485cc26c33e948440066c2a21821890179159a4",
+  "src/global_factors.py": "16d3d8953889fea39bbb8faf059df9b94ef9bdccadfa944d7d579485aeb72893",
+  "src/global_factors_inference.py": "aa2107101e7e5ec9de631dda2075891814ad312939ad2e6c72f8f36a6cf8a3f0"
+}

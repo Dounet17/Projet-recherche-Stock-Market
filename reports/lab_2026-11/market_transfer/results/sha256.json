@@ -1,0 +1,16 @@
+{
+  "data/global_factors/us_factors.csv": "61144e30ccb241fda96dc001ac51dbd2b7fb5c528a2fc3176869baaf61e1ca98",
+  "data/market_transfer/terciles.csv": "00b9a403f5da4ed90bff68876dd3a0e3fa5604dfa0e5b5df0bbdd1bacdaf262f",
+  "reports/lab_2026-11/market_transfer/PROTOCOLE.md": "b86fa2df334f15db86d52622d5de5c32e9f107c58f44694645dcfa313a6d75ca",
+  "reports/lab_2026-11/market_transfer/results/capital.csv": "7f877caf3d6b0b4346acf2dc2f6c7fa221c048af6402e5a577511d9e69285a72",
+  "reports/lab_2026-11/market_transfer/results/coverage.csv": "8ea9cef2c9482349e83de9b68ceb6bcb5ca79c802c476392449fbc36186d77cb",
+  "reports/lab_2026-11/market_transfer/results/decision.csv": "6439cccca27b0dfd2f5064c68aa98db6a7291a3f70c6290e28f31cffce519be4",
+  "reports/lab_2026-11/market_transfer/results/leave_one_out.csv": "bdc7a4aca8b422cda70350ff0417cc58adb25fa4a02dc3a5b2b151d4358e0c2a",
+  "reports/lab_2026-11/market_transfer/results/monthly.csv": "c9c3c93832964764477254b05fc302732a866d2859578b99053b3176c9e32b5a",
+  "reports/lab_2026-11/market_transfer/results/tests.csv": "e90e2cb28b229d5bfd274512d86c1dc73e8e2a9cb79c741b7a22a7c0aed8402a",
+  "reports/lab_2026-11/market_transfer/sources.json": "d2f48f742ca708dbead2c69f3d90cc19299e52044368e3826c96ac4903328210",
+  "reports/run_market_transfer.py": "5023fd62d96ddd24d3060161d13b51b43c88c1e199a7aa679e20eb70e5717268",
+  "src/country_styles.py": "e39134543aec0b72f50f1901e485cc26c33e948440066c2a21821890179159a4",
+  "src/global_factors.py": "16d3d8953889fea39bbb8faf059df9b94ef9bdccadfa944d7d579485aeb72893",
+  "src/global_factors_inference.py": "aa2107101e7e5ec9de631dda2075891814ad312939ad2e6c72f8f36a6cf8a3f0"
+}

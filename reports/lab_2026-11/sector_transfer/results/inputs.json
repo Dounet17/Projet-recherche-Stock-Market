@@ -1,0 +1,7 @@
+{
+  "reports/run_sector_transfer.py": "d03c87b782bd6a47369e84c65835c5df3f3824533619c7610b8323ed64c82d87",
+  "src/index_rotation.py": "ae394628f526a1866039a5268a26597bc10a15e63566e38ed9508dc3c13df4b5",
+  "data/french/ind12_value.parquet": "36e898804c8c25f2fb35e39734cacdeaa4bb8acdb526c56580d94eae925d5ae8",
+  "data/french/factors_data.parquet": "d5d5175d471a9b430cafa471a7fc7333704fc70c2354919a597cd8c2b974b0fe",
+  "reports/lab_2026-11/sector_transfer/PROTOCOLE.md": "d7265f190b733023f622a3aab11b24374de369d3099eea855e94ec0805fe2d5f"
+}

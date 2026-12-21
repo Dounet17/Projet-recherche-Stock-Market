@@ -1,0 +1,14 @@
+{
+  "sp500": "https://finance.yahoo.com/quote/%5ESP500TR/history/",
+  "developed": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Developed_5_Factors_CSV.zip",
+  "etfs": "../index_rotation/sources.json",
+  "regions": "../global_factors/sources.json",
+  "sha256": {
+    "sp500.csv": "448877cf747c87eb2a59df6397757318088908e86451375e2d98ef32119ece26",
+    "developed.csv": "46cb679140855bb2eb20288451e28ea9af9ec146cc4dc7d6f1ce85f2f36ab75e",
+    "ex_us": "e7e7fee42a87c3d65bc21bfc6b294efbc56fc1fa9fbdf85f728ff927c52dbf76",
+    "em": "e6e203d6a45f9cf2bda94500f2ed6d7ac9b3ad4fc37b4ea1b15dbccb9dcad57e",
+    "DIA": "6c247933ad2f4efe44ce67fe1ee09ad158ae2f4c827d699088f8c3fd6c973575",
+    "QQQ": "4b17ba87e8101699356341c95d75c6a71b5bc6ce750acd9ff18103c259500f2a"
+  }
+}
