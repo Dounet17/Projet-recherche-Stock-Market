@@ -1,0 +1,10 @@
+{
+  "outputs": {
+    "accounts.csv": "29811520708ebe95a077afc4a8002cce80ff10aed624b5ea5b521b86b996e26b",
+    "daily.csv.gz": "ca7943a0d27ff8f00f708f6919461687c2b4f9c18bc5bba177af07a4b253020b",
+    "decisions.csv": "506b12276153c79c2886c1e049ae1400ad7ead402c47ba9f0f28eee1488ec79e",
+    "monthly.csv": "292b584be93439801c3b67274aa834fdc475266eb409d1a167ebd4cd8b4d99b0",
+    "orders.csv": "79856768fb8d3dfb5ca852343949b41029a3851326ad06925129b1adfd91fda3"
+  },
+  "sources": "139bba3d134e0ede668667a3500076dac78cce67bfd8beb1af6157eb501ada00"
+}
