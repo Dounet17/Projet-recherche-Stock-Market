@@ -1,0 +1,13 @@
+{
+  "release": "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/",
+  "sources": {
+    "membership_intervals.parquet": "c6397dfba383aa5eee97caaf6bed2f4a84d6f94224c1988915651086fbe8dd9a",
+    "prices.parquet": "d078a56d7b1c36ebe5119023adc65dbce778eabf29304529607d8be417e6b395"
+  },
+  "saved": {
+    "membership.parquet": "eaee47be3e7d7c7ed364d06e7b0ec4fd60d2a319b1d2e74a3bd7eb4aa229b786",
+    "prices.parquet": "0106891b35f69a88c43e3c4bdb4c499dca2c8c21ee0f20d86cada2f680f93a51",
+    "benchmark.csv": "111a143a32e90cc031cbfc83cae079c10e6f73c0e898808b3a02ad322f898f24"
+  },
+  "annual": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+}
