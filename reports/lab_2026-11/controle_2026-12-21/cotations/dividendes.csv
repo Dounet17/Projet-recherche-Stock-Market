@@ -1,0 +1,15 @@
+ticker,date,record,gross,archive,source
+PM,2016-09-26,2016-09-28,1.04,,https://echanges.dila.gouv.fr/OPENDATA/AMF/BWR/2016/09/FCBWR095464_20160914.pdf#page=1
+TT,2023-06-01,2023-06-02,0.75,0.5625,https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2023/Trane-Technologies-Declares-Quarterly-Dividend/default.aspx
+ETN,2023-08-04,2023-08-07,0.86,0.645,https://www.eaton.com/us/en-us/company/news-insights/news-releases/2023/eaton-declares-quarterly-dividend-payable-august-25--2023.html
+ETN,2023-11-03,2023-11-06,0.86,0.645,https://www.eaton.com/us/en-us/company/news-insights/news-releases/2023/eaton-declares-quarterly-dividend-payable-november-24--2023.html
+ETN,2024-03-08,2024-03-11,0.94,0.705,https://www.eaton.com/us/en-us/company/news-insights/news-releases/2024/eaton-increases-quarterly-dividend-by-9-.html
+ETN,2024-05-03,2024-05-06,0.94,0.705,https://markets.financialcontent.com/buffnews.buffalonewscom/article/bizwire-2024-4-23-eaton-declares-quarterly-dividend-payable-may-24-2024
+ETN,2024-08-05,2024-08-05,0.94,0.705,https://www.eaton.com/us/en-us/company/news-insights/news-releases/2024/eaton-declares-quarterly-dividend-payable-august-23--2024.html
+TT,2024-09-06,2024-09-06,0.84,0.63,https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2024/Trane-Technologies-Declares-Quarterly-Dividend-8c778982a/default.aspx
+ALL,2024-11-29,2024-11-29,0.92,,https://www.allstatenewsroom.com/news/allstate-announces-quarterly-dividend-payable-jan-2-2025/
+HIG,2024-12-02,2024-12-02,0.52,,https://ir.thehartford.com/news/news-details/2024/The-Hartford-Announces-Excellent-Third-Quarter-2024-Financial-Performance/
+TT,2024-12-06,2024-12-06,0.84,0.63,https://investors.tranetechnologies.com/news-and-events/news-releases/news-release-details/2024/Trane-Technologies-Declares-Quarterly-Dividend-c0a55bd0b/default.aspx
+MSI,2024-12-13,2024-12-13,1.09,,https://www.motorolasolutions.com/newsroom/press-releases/motorola-solutions-increases-quarterly-dividend-11-percent.html
+IRM,2024-12-16,2024-12-16,0.715,,https://www.sec.gov/Archives/edgar/data/1020569/000102056924000255/irm-20240930.htm
+GE,2024-12-27,2024-12-27,0.28,,https://www.geaerospace.com/news/press-releases/ge-aerospace-board-directors-authorizes-regular-quarterly-dividend-q4-2024

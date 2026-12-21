@@ -1,0 +1,422 @@
+{
+  "composantes_depuis_1992": {
+    "cas_Ford": {
+      "ecart_pb_cours_retablis": 200.054064,
+      "ecart_pb_cours_ronds": 200.053817,
+      "facteur_quotite_publiee": 1.014497996183,
+      "facteur_source": 1.034503377863,
+      "prix_filiale_implicite": 88.749723
+    },
+    "ecarts_scissions_avant_2016_apres_filiale_pb": {
+      "ABT": 0.000561,
+      "F": 200.054064,
+      "MRO": -7.2e-05
+    },
+    "ecarts_sup_1pb": 8,
+    "montants_implicites_par_action": {
+      "GD_avril_1994": 0.69995,
+      "GD_juin_1993": 17.999944,
+      "GD_mars_1993": 20.35467,
+      "GD_septembre_1993": 12.0,
+      "GQ_fevrier_1994": 0.3,
+      "GQ_mars_1994": 0.5833,
+      "NEM_8_ou_9_octobre_1987": [
+        33.000002,
+        33.000003
+      ]
+    },
+    "variations": 166342
+  },
+  "couverture": {
+    "H53": {
+      "bloques": 4,
+      "mouvement_30_pct": 8,
+      "ordres": 2846,
+      "ordres_sans_volume_positif": 2708,
+      "raccord_max_pct": 7.336957,
+      "raccords": 28,
+      "retraits": 32,
+      "retraits_sans_cours": 24,
+      "sans_cours_hors_retraits": 172,
+      "seances_titres": 126579,
+      "sources": {
+        "crsp": 37937,
+        "crsp-patch": 4,
+        "crsp-splice": 82184,
+        "tiingo": 820,
+        "wiki": 318,
+        "yahoo": 4241
+      },
+      "titres": 459,
+      "variations": 125504
+    },
+    "H55": {
+      "bloques": 4,
+      "mouvement_30_pct": 10,
+      "ordres": 6172,
+      "ordres_sans_volume_positif": 3109,
+      "raccord_max_pct": 15.843806,
+      "raccords": 490,
+      "retraits": 58,
+      "retraits_sans_cours": 46,
+      "sans_cours_hors_retraits": 185,
+      "seances_titres": 268029,
+      "sources": {
+        "archive-patch": 6,
+        "crsp": 54421,
+        "crsp-patch": 558,
+        "crsp-splice": 82998,
+        "kaggle": 125,
+        "kaggle-splice": 307,
+        "tiingo": 15987,
+        "wiki": 3417,
+        "yahoo": 107988
+      },
+      "titres": 845,
+      "variations": 265807
+    },
+    "H55_18": {
+      "bloques": 0,
+      "mouvement_30_pct": 0,
+      "ordres": 846,
+      "ordres_sans_volume_positif": 0,
+      "raccord_max_pct": null,
+      "raccords": 0,
+      "retraits": 4,
+      "retraits_sans_cours": 4,
+      "sans_cours_hors_retraits": 3,
+      "seances_titres": 35384,
+      "sources": {
+        "kaggle": 125,
+        "tiingo": 2179,
+        "yahoo": 32783
+      },
+      "titres": 230,
+      "variations": 35087
+    },
+    "H55_97": {
+      "bloques": 0,
+      "mouvement_30_pct": 2,
+      "ordres": 3333,
+      "ordres_sans_volume_positif": 407,
+      "raccord_max_pct": 15.843806,
+      "raccords": 462,
+      "retraits": 26,
+      "retraits_sans_cours": 22,
+      "sans_cours_hors_retraits": 13,
+      "seances_titres": 141419,
+      "sources": {
+        "archive-patch": 6,
+        "crsp": 16654,
+        "crsp-patch": 554,
+        "crsp-splice": 814,
+        "kaggle": 125,
+        "kaggle-splice": 307,
+        "tiingo": 15163,
+        "wiki": 3099,
+        "yahoo": 103543
+      },
+      "titres": 568,
+      "variations": 140265
+    },
+    "H55_97_17": {
+      "bloques": 0,
+      "mouvement_30_pct": 2,
+      "ordres": 2498,
+      "ordres_sans_volume_positif": 407,
+      "raccord_max_pct": 15.843806,
+      "raccords": 462,
+      "retraits": 22,
+      "retraits_sans_cours": 18,
+      "sans_cours_hors_retraits": 10,
+      "seances_titres": 106006,
+      "sources": {
+        "archive-patch": 6,
+        "crsp": 16654,
+        "crsp-patch": 554,
+        "crsp-splice": 814,
+        "kaggle-splice": 307,
+        "tiingo": 12919,
+        "wiki": 3099,
+        "yahoo": 70785
+      },
+      "titres": 468,
+      "variations": 105138
+    }
+  },
+  "crsp": {
+    "arretes": 48,
+    "couples": 953,
+    "crsp_commun": 932,
+    "ecarts_sans_sortie_sup_10pb": 29,
+    "ecarts_sup_10pb": 90,
+    "paires": 562,
+    "paires_sans_sortie": 278,
+    "permno": 391,
+    "prix_brut_ok": 618,
+    "prix_negatifs": 8,
+    "prix_negatifs_sur_ordres": 0,
+    "quantites_ecart_relatif_median_pct": 0.225561,
+    "rapports_echelle": {
+      "1.4715": 1,
+      "1.5": 5,
+      "1.5344": 1,
+      "2.0": 18,
+      "2.0165": 1,
+      "3.0": 3
+    }
+  },
+  "empreintes_sources_et_journaux": 10,
+  "lectures_manuelles_sha256": {
+    "dividendes.csv": "0dc93cfdef2c0cb2cad1d006068e92bdae07ba841fdd3c3a07819dc346ce46cb",
+    "noms_spy.csv": "c00e6581f6e6355c50926f4276dc5b483ecef579035628964305a6698bdad3cf"
+  },
+  "observations_depuis_2016": {
+    "H55": {
+      "avis": 14,
+      "barres": 45510,
+      "distributions": 591,
+      "divisions": 6,
+      "ecarts_avant_avis_sup_1pb": 80,
+      "ecarts_sup_100pb": 2,
+      "ecarts_sup_10pb": 12,
+      "ecarts_sup_1pb": 66,
+      "ecarts_sup_1pb_encheres": 32,
+      "ecarts_sup_1pb_ordres": 0,
+      "encheres": 45295,
+      "max_pb": 113.433337,
+      "max_pb_distributions": 2.199167,
+      "max_pb_divisions_scissions": 0.002618,
+      "max_pb_ordres": 0.001115,
+      "ordres": 1094,
+      "ordres_barre_seule": 5,
+      "paires": 45130,
+      "paires_encheres": 44896,
+      "scissions": 5,
+      "seances_titres": 45523,
+      "titres": 275
+    },
+    "H55_18": {
+      "avis": 13,
+      "barres": 35377,
+      "distributions": 457,
+      "divisions": 5,
+      "ecarts_avant_avis_sup_1pb": 67,
+      "ecarts_sup_100pb": 2,
+      "ecarts_sup_10pb": 12,
+      "ecarts_sup_1pb": 54,
+      "ecarts_sup_1pb_encheres": 20,
+      "ecarts_sup_1pb_ordres": 0,
+      "encheres": 35162,
+      "max_pb": 113.433337,
+      "max_pb_distributions": 0.291247,
+      "max_pb_divisions_scissions": 0.002618,
+      "max_pb_ordres": 0.001026,
+      "ordres": 846,
+      "ordres_barre_seule": 5,
+      "paires": 35087,
+      "paires_encheres": 34853,
+      "scissions": 5,
+      "seances_titres": 35384,
+      "titres": 230
+    },
+    "H55_97": {
+      "avis": 14,
+      "barres": 45510,
+      "distributions": 591,
+      "divisions": 6,
+      "ecarts_avant_avis_sup_1pb": 80,
+      "ecarts_sup_100pb": 2,
+      "ecarts_sup_10pb": 12,
+      "ecarts_sup_1pb": 66,
+      "ecarts_sup_1pb_encheres": 32,
+      "ecarts_sup_1pb_ordres": 0,
+      "encheres": 45295,
+      "max_pb": 113.433337,
+      "max_pb_distributions": 2.199167,
+      "max_pb_divisions_scissions": 0.002618,
+      "max_pb_ordres": 0.001115,
+      "ordres": 1094,
+      "ordres_barre_seule": 5,
+      "paires": 45130,
+      "paires_encheres": 44896,
+      "scissions": 5,
+      "seances_titres": 45523,
+      "titres": 275
+    },
+    "H55_97_17": {
+      "avis": 1,
+      "barres": 10104,
+      "distributions": 134,
+      "divisions": 1,
+      "ecarts_avant_avis_sup_1pb": 13,
+      "ecarts_sup_100pb": 0,
+      "ecarts_sup_10pb": 0,
+      "ecarts_sup_1pb": 12,
+      "ecarts_sup_1pb_encheres": 12,
+      "ecarts_sup_1pb_ordres": 0,
+      "encheres": 10104,
+      "max_pb": 6.608134,
+      "max_pb_distributions": 2.199167,
+      "max_pb_divisions_scissions": 0.000516,
+      "max_pb_ordres": 0.001115,
+      "ordres": 259,
+      "ordres_barre_seule": 0,
+      "paires": 10003,
+      "paires_encheres": 10003,
+      "scissions": 0,
+      "seances_titres": 10110,
+      "titres": 94
+    },
+    "ensemble": {
+      "avis": 14,
+      "barres": 45947,
+      "distributions": 596,
+      "divisions": 6,
+      "ecarts_avant_avis_sup_1pb": 80,
+      "ecarts_sup_100pb": 2,
+      "ecarts_sup_10pb": 12,
+      "ecarts_sup_1pb": 66,
+      "ecarts_sup_1pb_encheres": 32,
+      "ecarts_sup_1pb_ordres": 0,
+      "encheres": 45732,
+      "max_pb": 113.433337,
+      "max_pb_distributions": 2.199167,
+      "max_pb_divisions_scissions": 0.002618,
+      "max_pb_ordres": 0.001115,
+      "ordres": 1125,
+      "ordres_barre_seule": 5,
+      "paires": 45563,
+      "paires_encheres": 45329,
+      "scissions": 5,
+      "seances_titres": 45960,
+      "titres": 277
+    }
+  },
+  "presse_cours_et_raccords": {
+    "AAPL": -51.869199,
+    "EKDKQ-201309": -30.235784,
+    "GQ-199404": 37.199498,
+    "LSI-201405": -32.90653,
+    "MCK-199411": 33.788396,
+    "TGR-198902": -34.234234,
+    "TT": -30.29316
+  },
+  "preuves": {
+    "couples_ordres": 1125,
+    "ecart_barre_sur_enchere_sup_1pb_ordres": 3,
+    "ecarts_sup_1pb_barres_seules": 34,
+    "ecarts_sup_1pb_dates": 37,
+    "ecarts_sup_1pb_deux_jours_aout_2019": 28,
+    "ecarts_sup_1pb_distributions": 2,
+    "ecarts_sup_1pb_ordres": 0,
+    "ecarts_sup_1pb_titres": 30,
+    "empreinte_observations": "bc2b40bdbfab3bb6e4b9430e4c50be1414e6401dd106deef58baa070e8f3dfe0",
+    "encheres_brutes_verifiees": 45732,
+    "encheres_hors_rapprochement": 5,
+    "identites_depuis_2018": {
+      "alias": 14,
+      "classe": 18,
+      "directe": 801,
+      "reutilisation": 13
+    },
+    "lignes_des_quatre_comptes": 3293,
+    "max_barre_sur_enchere_pb_ordres": 4.042854,
+    "max_pb_avis": 0.000732,
+    "max_pb_hors_avis": 113.433337,
+    "max_pb_prix_ajuste_temoin_sur_scission": 288.466297,
+    "max_pb_si_barres_sans_enchere": 557.3591,
+    "max_pb_variation_sur_les_ordres": 0.789559,
+    "ordre_enchere_taille_sup_volume_journalier": 0,
+    "ordre_horodatage_max_s_apres_16h": 455.381,
+    "ordres_ancrage_suivant": 364,
+    "ordres_ancrage_veille": 761,
+    "ordres_horodates_apres_16h01": 437,
+    "ordres_horodates_avant_16h": 28,
+    "ordres_par_debut": {
+      "design": 846,
+      "full": 1094,
+      "historical": 259,
+      "post": 1094
+    },
+    "ordres_variation_suivante_sup_1pb": 0,
+    "prix_temoins_bruts_manquants": 13
+  },
+  "sec": {
+    "1994_1996": {
+      "arretes": 3,
+      "couples": 59,
+      "diagnostic": {
+        "direct": 32,
+        "divisions": 19,
+        "ecart": 8
+      },
+      "ecart_max_pb": 41.840641,
+      "ecarts_sup_10pb": 1,
+      "paires_sans_sortie": 1,
+      "titres": 57
+    },
+    "1997_2015": {
+      "arretes": 25,
+      "couples": 498,
+      "diagnostic": {
+        "direct": 306,
+        "divisions": 147,
+        "ecart": 45
+      },
+      "ecart_max_pb": 13.429606,
+      "ecarts_sup_10pb": 2,
+      "paires_sans_sortie": 56,
+      "titres": 320
+    },
+    "2016_2017": {
+      "arretes": 4,
+      "couples": 79,
+      "diagnostic": {
+        "direct": 64,
+        "divisions": 12,
+        "ecart": 3
+      },
+      "ecart_max_pb": 0.000779,
+      "ecarts_sup_10pb": 0,
+      "paires_sans_sortie": 17,
+      "titres": 62
+    },
+    "2018_2024": {
+      "arretes": 14,
+      "couples": 281,
+      "diagnostic": {
+        "direct": 236,
+        "divisions": 34,
+        "ecart": 11
+      },
+      "ecart_max_pb": 0.000833,
+      "ecarts_sup_10pb": 0,
+      "paires_sans_sortie": 56,
+      "titres": 185
+    },
+    "croisements": {
+      "ancien": 40,
+      "ancien_max_usd": 0.25,
+      "ancien_ok": 35,
+      "recent": 360,
+      "recent_encheres": 359,
+      "recent_max_usd": 7e-06,
+      "recent_ok": 360
+    },
+    "deja_dans_dix_premieres_lignes": 49,
+    "ensemble": {
+      "arretes": 46,
+      "couples": 917,
+      "diagnostic": {
+        "direct": 638,
+        "divisions": 212,
+        "ecart": 67
+      },
+      "ecart_max_pb": 41.840641,
+      "ecarts_sup_10pb": 4,
+      "paires_sans_sortie": 136,
+      "titres": 465
+    }
+  }
+}
