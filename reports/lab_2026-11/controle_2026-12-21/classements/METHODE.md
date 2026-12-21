@@ -20,3 +20,7 @@ La première extraction de 67 divergences a donné une modification de la fronti
 ## Mesure ciblée après découverte du cas Ford
 
 Le contrôle complémentaire a isolé un changement de maintien au 1er avril 1999. Un deuxième calcul limité à cette date va reprendre directement les prix de 1997–1999, la pente et les notes par une autre méthode numérique. L’objectif est de séparer un problème de prix, de date ou de convention de l’effet d’un arrondi. On examinera le droit publié, la presse financière contemporaine, les fourchettes de cours documentées et la différence de valorisation sur les montants réellement investis au soir précédent. Le niveau d’AFS qui rendrait Ford à égalité avec le quarantième autre titre est un seuil comptable dérivé des notes figées. Il ne sert à aucun choix ni à aucun nouveau paramétrage. Aucun capital de remplacement n’est calculé.
+
+## Pièces complémentaires des contrôles de presse
+
+Le relevé des 68 premières variations et les trois tables de résultats sont figés dans la révision `7384415`. Les rapprochements supplémentaires de la [seconde liste](../cotations/complement.csv), dont la distribution de General Dynamics en mars 1993, utilisent les mêmes critères. Examiner uniquement les trimestres où intervient au moins une variation supplémentaire, à la fois isolément et avec les autres observations déjà recensées qui entrent dans la même fenêtre. Conserver les résultats du premier passage en l’état. Le chevauchement de ces fenêtres interdit d’additionner les décomptes de la deuxième liste à ceux de la première.
