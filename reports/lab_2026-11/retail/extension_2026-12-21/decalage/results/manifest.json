@@ -1,0 +1,23 @@
+{
+  "historical": {
+    "daily_rows": 1762,
+    "net_cents": 4640891,
+    "orders": 54,
+    "signals": 84
+  },
+  "inputs": {
+    "after_central": true,
+    "central_manifest": "6bf7f09903826f459d47bc104fc233c09a9cd2c4ffd283c28e3a2e96298ffaf8",
+    "delay": 1,
+    "historical_manifest": "81e5acd428394e0c0827f6cd6f2c58e230fd7bfcae38fd618aafb3866535f348",
+    "program": "7ff3f207580a3151f1e04707aa05343e9c6ede3d6cc6940d79156a786579041f",
+    "protocol": "ea90d46eb93e2f193377b9428cfb4d433b4bd2b50e95dfc5a83dbf95a6d82545",
+    "source_manifest": "139bba3d134e0ede668667a3500076dac78cce67bfd8beb1af6157eb501ada00"
+  },
+  "outputs": {
+    "accounts.csv": "440dfb747380f4cab2bbadc6cd5d0318ddfcfd8bce0cbe5cff247ce7f518790c",
+    "daily.csv.gz": "52e4716a497b1bc784f5de17074e4774a0b28d204506235390564e82415063d8",
+    "monthly.csv": "df5e663526870f727023a1728ef18eab3137f2a4024c87f372471ae19541298a",
+    "orders.csv": "e4adf79104d35be17f3affa39de925904c6a6184b0f2a942771cc6c0f1f09ebd"
+  }
+}
