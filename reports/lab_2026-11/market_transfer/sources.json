@@ -1,0 +1,1143 @@
+{
+  "source": "Jensen, Kelly et Pedersen, Global Factor Data, https://jkpfactors.com/data",
+  "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "date": "2026-12-21",
+  "period": "2004-01 to 2024-12",
+  "codes": [
+    "are",
+    "arg",
+    "bgd",
+    "bhr",
+    "bra",
+    "chl",
+    "chn",
+    "col",
+    "egy",
+    "hrv",
+    "idn",
+    "ind",
+    "isl",
+    "isr",
+    "jam",
+    "jor",
+    "ken",
+    "kor",
+    "kwt",
+    "lka",
+    "lux",
+    "mar",
+    "mex",
+    "mys",
+    "nga",
+    "omn",
+    "pak",
+    "per",
+    "phl",
+    "pol",
+    "qat",
+    "rou",
+    "rus",
+    "sau",
+    "svn",
+    "tha",
+    "tto",
+    "tur",
+    "twn",
+    "ukr",
+    "ven",
+    "vnm",
+    "zaf",
+    "zwe"
+  ],
+  "series_unavailable": [
+    "bgr",
+    "bmu",
+    "bwa",
+    "civ",
+    "cyp",
+    "cze",
+    "ecu",
+    "est",
+    "ggy",
+    "gha",
+    "hun",
+    "irn",
+    "kaz",
+    "lbn",
+    "ltu",
+    "lva",
+    "mlt",
+    "mus",
+    "mwi",
+    "nam",
+    "pse",
+    "srb",
+    "svk",
+    "tun",
+    "tza",
+    "uga",
+    "ury",
+    "zmb"
+  ],
+  "catalog_sha256": "3a5647ad2c053c88410b4cdcddd0377405bb2cb30c3e3932905064d7ba322ca2",
+  "slice_sha256": "00b9a403f5da4ed90bff68876dd3a0e3fa5604dfa0e5b5df0bbdd1bacdaf262f",
+  "us_factors_sha256": "61144e30ccb241fda96dc001ac51dbd2b7fb5c528a2fc3176869baaf61e1ca98",
+  "files": [
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bare%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "7237b81b7223a401c6bb72e5ba6ed45b04c8431817c137b63067fda02fbb8b6e",
+      "slice_rows": 753,
+      "source_rows_1991_2024": 753
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bare%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "941a2e50789b4bb99c30db1d0e3c0c807fd6d25f55b98de159d7b533f532d4f8",
+      "slice_rows": 693,
+      "source_rows_1991_2024": 693
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bare%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "74dc4aad275fe4de2a45a8a3b4c281e740945f74627d68688a0cc946a8ac39b9",
+      "slice_rows": 741,
+      "source_rows_1991_2024": 741
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bare%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "312b68909de1f6ebff5e4584aead0182f29825c6126bbd01d8f58e0cd0553080",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 283
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Barg%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "3f037cf0873119169e00d8364fce0cc22c4609897db08d9577c02d693a58546d",
+      "slice_rows": 735,
+      "source_rows_1991_2024": 1158
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Barg%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f6fa75f435defb744f4b8cb7478f4f14b75863f5a6034260888f22c3585cbff6",
+      "slice_rows": 636,
+      "source_rows_1991_2024": 825
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Barg%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "db14a0b65568a6def67a08bbd433e6a41b827584494bdeeef784e266366b27b1",
+      "slice_rows": 735,
+      "source_rows_1991_2024": 1023
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Barg%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "fbb383ba2668dce986a62cb0cd5dc415b7bf59df5f66253b32c367ea64af3c83",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbgd%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "65711eab3dede225f7c3a856385c6991c4e2f18a326b738e28dd22ff7cfadf7a",
+      "slice_rows": 219,
+      "source_rows_1991_2024": 219
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbgd%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "acb7f5c2178a56877088f64b5b4a1585963886c30c55a4394ea590cfeee68fcf",
+      "slice_rows": 228,
+      "source_rows_1991_2024": 228
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbgd%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6b0ae4d06540cdb4daf94833d9e57399a85a4e6d2390914c8cce827a57ac5b63",
+      "slice_rows": 228,
+      "source_rows_1991_2024": 228
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bbgd%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "0890a956a6eea2f3d26e32be55eec55e9e21550da4c1b199a35cac6ed43b2807",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 272
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbhr%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "03b089b736df1b96a8fe97701d85b1fd6883ff1e5033a50c20c69dc374372e1f",
+      "slice_rows": 36,
+      "source_rows_1991_2024": 36
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbhr%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "34216dd59e486440feaaf14e2d85aafe75461c4fd58940cc3e7a9546a8d71a24",
+      "slice_rows": 21,
+      "source_rows_1991_2024": 21
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbhr%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c0ee9e4ca68a28d97bb831a9b76569e6384c649dd0caa1ea28c02d1711b21534",
+      "slice_rows": 57,
+      "source_rows_1991_2024": 57
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bbhr%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "988242d4eb1806d9f62e41c79d8691d4593afc97ed5126c73723aafdfe06c04a",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 284
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbra%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "096445227bd99338cb316779109268dd6ae5cb25941f94c8346008f4484427bf",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1092
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbra%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "e8093c49997d15f23da394d7a4348f5c80724755066b2ca73c32f85d63ba3768",
+      "slice_rows": 738,
+      "source_rows_1991_2024": 873
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbra%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b7649016bc7d6ed2a31583f6c1cde871ada292a3b84b762e828443b7746a0565",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 945
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bbra%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "cb6475c4c1d2255bc53a96e4530658d4f0df1e6c94ee99196856ce63ca664e2c",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bchl%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "91b60e8fc9188f42b7f27b43ae75e273b28cb7d490c2a5d8f5092d8138f8f395",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bchl%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "2381b01a65777189ab6cd6e4a381d5d1554ba1835d91f780f51dd0490ee2cc21",
+      "slice_rows": 735,
+      "source_rows_1991_2024": 1137
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bchl%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "81bdb76b2a0c5da00bcb0f644a3f559c83e55bd871a30ccd416449a8362187a5",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1158
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bchl%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "9c1451b49404d9b7d0569f1219c1719a8b2cbfdfc89269ae831f238efbc08387",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bchn%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "047f2d38dfda6d80873683e7006adb4b666ab067e91b9e17722f7afadba1fd1e",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1041
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bchn%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c3e1569d482443f25bd629349bfb701820c7c9b2e6c5638e44a9e7ce470d5979",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 942
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bchn%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "d73bf329d9d8fb63550d207fc7618f6b1a33f208cb5238aaa8d20e13b1f7eee2",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1026
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bchn%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "13476ac1c158e475e5838342fee7234f81cc322ea4d9434aef1a1006f3079335",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 407
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bcol%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "5e5f943ef3a00e31efb41d4a556250deaf1384fccb9a5bb7cff7880fb7cafe6b",
+      "slice_rows": 717,
+      "source_rows_1991_2024": 849
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bcol%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "df7b7de1ddabd7c1af03adb67898c79076c437819f0302110ac9cd6e9626f4dd",
+      "slice_rows": 672,
+      "source_rows_1991_2024": 672
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bcol%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c3c640e0a2d3125524b27766f9e51778fc895104a5eca4293a146b197d79471b",
+      "slice_rows": 684,
+      "source_rows_1991_2024": 684
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bcol%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "46fbf20f018dd3826e66246cd2144bd3497eac7e9e43a42541fd71541d4b604f",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Begy%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "3e0177a535b7af95380c31326eccc8b900092727acf8b0825cc1ac901b119a36",
+      "slice_rows": 702,
+      "source_rows_1991_2024": 777
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Begy%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "8ecc5f6738e5ef5b9a49b2aa69afc7e3c29010683eb854de42d0b0fd06b04508",
+      "slice_rows": 681,
+      "source_rows_1991_2024": 681
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Begy%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c6c128ed160cc23ff435aeaded32ab734f888fff64e87e4aea70d8726e532902",
+      "slice_rows": 684,
+      "source_rows_1991_2024": 684
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Begy%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "bf7776bb57c24fe3ab710e4952d56b5eb7b962748fb97f489ccd2c4c21d3b80a",
+      "slice_rows": 250,
+      "source_rows_1991_2024": 335
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bhrv%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "887374b0a48a996371865147a34706e6c56587206e71cd1b0fa9dbb4e09fee3b",
+      "slice_rows": 141,
+      "source_rows_1991_2024": 141
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bhrv%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "4fcc3a3cd1c9531fbcbd4d925a2a0336164ce308b351d7b9466af21c26ff4167",
+      "slice_rows": 147,
+      "source_rows_1991_2024": 147
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bhrv%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "29a8ad88dbeb388b4da096528a3b05e4fd122b0e51ae3f54bc00dea5a9b03063",
+      "slice_rows": 147,
+      "source_rows_1991_2024": 147
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bhrv%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "7afb5342fe949ee8d4e756600b86aa00964e7096ca1049e209bc6fa697ee5f98",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 326
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bidn%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "dbe4e70c50e57cb3661847f5a8860c18ebe7ac8c948580152a6e112dd492efa9",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1218
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bidn%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "441a4c880cd85af9b9e13ac045f42a07cdceec72434221b002527f8594c9af55",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1149
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bidn%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "9a09a7865459e606180f8e6dd56cfadf74aff64196bd529acf752dd450e03cda",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1167
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bidn%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "f5285b545fb6cd1a663f5ab87a3a5c3df008ce2f6e059cc075ffdb3f72a62e00",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bind%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "dcd7dcf520d84cbfe87e8da5551cd459975f2db5cc209bc3abdc7a7737d68d84",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bind%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f2c3195f8231032c03766953a37d42e5f3712887bb12f0911c556a218d12b98c",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 873
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bind%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "d1d7e8b86d2a97e7ed5e3552ce8af8d1bc58f9f8ce543fda94a575ca6a107bf5",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 915
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bind%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "991f908fbc163b7e404926f4d64e353bea43176d01d4c898b431063d16d5a2be",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bisl%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "4e615eca1be15d65b64dc42f30935656a2ddc6b7910d82d5db08e59f22db6c9c",
+      "slice_rows": 87,
+      "source_rows_1991_2024": 87
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bisl%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6ef41d4f7b1262eba2aaefe565178de61a8990592ea5f4c4097c011f86478376",
+      "slice_rows": 108,
+      "source_rows_1991_2024": 108
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bisl%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a240028b0b3d24d0d90e1b137635cf319bb45bfaf93d25ae59d869aaebc2dd37",
+      "slice_rows": 108,
+      "source_rows_1991_2024": 108
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bisl%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "b398da3de582479afc7f2d0889275fc507adde71fe5af9bbe59d7ecd5ce197ad",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 349
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bisr%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "1fe74c1e366421a6dec5daf653f46ab604b0948909027e4d6104672248c32c7b",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1041
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bisr%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "175d21e88c894191d257128b06de6086310cb025c79db66fdcc7b895518e27c8",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1032
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bisr%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "67058c61a6fa248253fa7cfb3aa9f94ab59282ed03daa4719a3069af3203d3c0",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1068
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bisr%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "bc04aac3309aac7b940ee663eb637f91e8a9eb1a3166cd23c554a508bcecef41",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 361
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjam%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "5fd2b8cdf9fb739c5ce9d20084cde8b8ddbcec4c0438b1a78f15b342da1a766e",
+      "slice_rows": 9,
+      "source_rows_1991_2024": 9
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjam%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6057303b16a4ff814c982115fa99aee45d12da197966299914fe1b00b84543e7",
+      "slice_rows": 9,
+      "source_rows_1991_2024": 9
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjam%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b3ab256a2d0f1cf73e17e61e79f6cc05e7c26041972ad74a40d8055367ab0d14",
+      "slice_rows": 9,
+      "source_rows_1991_2024": 9
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bjam%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "5e8ca87c133632b182d0c22709dfcaecc39e99593d45b92e1edebe6116f78ce3",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 368
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjor%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "869e050836c4a85a8d175a78849d1e2a9deda63a6351a505a093d64086a1ab41",
+      "slice_rows": 108,
+      "source_rows_1991_2024": 108
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjor%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c3104d17c2e00cbd077501e1f2e761fa90a0a1a5a5b9d8a5ffa49ec0368dff4f",
+      "slice_rows": 105,
+      "source_rows_1991_2024": 105
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjor%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "0d6bcc617cb7463fb83397b9346c342a44e83166932d924b7956406e839be73d",
+      "slice_rows": 108,
+      "source_rows_1991_2024": 108
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bjor%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "f76e6a893783d191f52acc7023cb9d2ccc604a5efb101c8ebd72d13f0fced671",
+      "slice_rows": 250,
+      "source_rows_1991_2024": 375
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bken%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "8e8758ecb39a551f1e3b40651c0b038eb5c7fb45c3dfe4a66921322533e1681e",
+      "slice_rows": 51,
+      "source_rows_1991_2024": 51
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bken%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "19b2d64facd8832f71dd482f03a669d83494722f57b92942c76016d02c325c92",
+      "slice_rows": 60,
+      "source_rows_1991_2024": 60
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bken%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f3c6577734ac7e9b1376858acd08f6e188b921226a08be774a663a7857342e25",
+      "slice_rows": 60,
+      "source_rows_1991_2024": 60
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bken%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "d27d9094c5efd307527eaf5c2284e88ad50c2bba840c874dbbae7d2e3abad286",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 374
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bkor%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "95e9b2ee9ed0c41a39fa8662b4303b09647970c5acda8ce0bf5907bd3133a654",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bkor%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "ba5aaa3bd5e0f35b94647fb3a742043f6aefe88ad75db4ed4f73c5491034540e",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1104
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bkor%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "00b99f52536ea281cff5652bb39456b3797ff81c8add366b47749d5d7759480f",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1104
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bkor%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "dfcfd0cb2b38d0ef3b0717602e56dd419c999d3501be228e5cceda349581e408",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bkwt%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "9c103640b097e397d4eb932723ac43a9eaeade8994ccea2b2ecddd7c22459c43",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 825
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bkwt%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "8fc3e1e317ed4be69d923f375e5e5dad2370d97ba79f34559c38748f62e5e511",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 852
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bkwt%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6b517ede181782a268a5deedabab2fa56c5a0653d81a7c6373a7ea961d4a1024",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 852
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bkwt%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "0ebe94d5736d422f9bb58b2876a55f177b24418bcc4a52fa8077259a318080d0",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 285
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Blka%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b8f4e4b9edc63f73ab0620d5802629efbca4a28a458a2baedc0c380b675c3e31",
+      "slice_rows": 18,
+      "source_rows_1991_2024": 18
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Blka%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "5324d8cf19625dfd06390b7dec6a03b3f5d57866b1ef3b6c23f1e7d53a7ef2e0",
+      "slice_rows": 18,
+      "source_rows_1991_2024": 18
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Blka%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b98e1a5aa8a7f8dcf3c9429688f7ef912f6bf805dfe49db45ebdcf056d0943d3",
+      "slice_rows": 21,
+      "source_rows_1991_2024": 21
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Blka%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "6299a2887c4ae572d2b8c4c603d276b44bda280c8a7f21f6d14b224e724a1f9f",
+      "slice_rows": 250,
+      "source_rows_1991_2024": 406
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Blux%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "65951e487dd7506edc88d4f0f08791e6daa1749a10dc2678f8b8ff6a85f056c9",
+      "slice_rows": 6,
+      "source_rows_1991_2024": 24
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Blux%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "27c8cfa0bf3815195c531bd66003ffe3a9bf45c922319e052ae0b173cf262bda",
+      "slice_rows": 12,
+      "source_rows_1991_2024": 12
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Blux%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "ee07d03ee4b16158f94146da149e116c3867c1d3171969d308d23a803c71b0ec",
+      "slice_rows": 12,
+      "source_rows_1991_2024": 12
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Blux%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "9add85d5d026b5a7c826d149745d739e9589a386d817d3445a05c0826e0b2ab9",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmar%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "d8c60715088d310301b53550a497cb6b101ad17576d538fd935e7e524091e9a6",
+      "slice_rows": 702,
+      "source_rows_1991_2024": 915
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmar%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b02e471aa38632427b57ab9b9e3703b3c68075905cf3e1da43bbdaf6a8367d4d",
+      "slice_rows": 666,
+      "source_rows_1991_2024": 702
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmar%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "5b62aa3faebc06b12eec16a26ecdfe81d814d277f88d1297d7e25a8a5f2422c5",
+      "slice_rows": 741,
+      "source_rows_1991_2024": 837
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bmar%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "3369cbd8d93679e9e1e98ade699b54f9725dd71a0df09dc6216f8535876cf86e",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 352
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmex%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a08e6d2e49b39a4272053e369f8c85dd16054455b9ba8465e6b96db043b42eee",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmex%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "9281ae82c9d6e89d7d9c771e6e9cd11f77ad2b3fbbcd8ea46b6eaf37bd1dd1c8",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1176
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmex%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a03c46c28c6b21e63f888a846a1f31c48c1c7990e25e24647b80fd4183cc70bd",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1176
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bmex%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "f63ca2563578e3d8f6e61da82e265fb0669b6de49b27a72d0e64e58950bf6448",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmys%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "663bace113f20de5fb40eeb37495c11dd23706e79cc6d0d8ff60d7c3dab72bfd",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmys%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "e903a5b887149acb54e07a2a276677222124b4f1a2882951538a46729ac44d02",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bmys%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "992706658d781fd7bc0a0a98093522ef08da6710148d6058451abea0280d48b9",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bmys%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "6d638abc36c055f5473b7a6ec2cefd07c8885ae784451548b11b61eef233d9ef",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnga%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "426862e9f46c33f09705339f2b28a08f76985f647d1e5e81d6ccb13443e2237d",
+      "slice_rows": 576,
+      "source_rows_1991_2024": 576
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnga%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "5a7bfe3727d1f4deadd824249b2fdec39f8319198b07daa3b727c2db6981fd77",
+      "slice_rows": 585,
+      "source_rows_1991_2024": 585
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnga%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "bf99279d575b31a72926069d64cf158b2b2215a470d48ad398e3b9bf828c0222",
+      "slice_rows": 588,
+      "source_rows_1991_2024": 588
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bnga%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "76d5e9a1688e4c9a670036b43cbe6f205d151dec0474c573a58b0771e84f60a9",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 338
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bomn%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "28989a70ccfe05746199d6d733d34eb207106553de4865445e797cb431b2934a",
+      "slice_rows": 219,
+      "source_rows_1991_2024": 219
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bomn%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "fb8b7ba3ea58c18e912634fbd76fa494eb3414547b4b5e351de12041a5254924",
+      "slice_rows": 255,
+      "source_rows_1991_2024": 255
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bomn%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6bd406726939be7e5ecb2aff2208f7212f62e619d09cbcc3b93e8d6a7ef4efbc",
+      "slice_rows": 255,
+      "source_rows_1991_2024": 255
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bomn%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "22aea1a7b4597745aa327f2d67cb92362b9e7dac151c2be342c16b6d4ca5d994",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 299
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bpak%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "8079da39ebf492aac2de71010eb0744eec962c3159fc4f4ca74ff083437d024c",
+      "slice_rows": 666,
+      "source_rows_1991_2024": 714
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bpak%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b89d21ca0e403b1ddefc8ac04e86685f0986563d6ccacd005cdd7739ab3156f6",
+      "slice_rows": 642,
+      "source_rows_1991_2024": 642
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bpak%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "bb7ba9eed8e406febab5b1e821ce5787824dc201473fc82ba5372e5b8776127a",
+      "slice_rows": 648,
+      "source_rows_1991_2024": 648
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bpak%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "b58dcaeb48997f7b666e15342b07f84eec64fd16c933495f427fd731a6c9a415",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 388
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bper%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f4e051c7add2e7ade472de492b838445c147a7cca652f9ab7fbacd5b1e6ed3c0",
+      "slice_rows": 669,
+      "source_rows_1991_2024": 669
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bper%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a61822417939c50775f66c24f8b20bb34e13d90d9c51ee661a77c982fd0ffd55",
+      "slice_rows": 669,
+      "source_rows_1991_2024": 669
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bper%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6a8f8122f4b3504a6bfe64bb777b4da9ae893222295eb190cddfbe32a0e8353c",
+      "slice_rows": 669,
+      "source_rows_1991_2024": 669
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bper%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "2c7b73eb95c55dd433fb00200c74f6e21982ab0d5b901eafe32cc7de38281042",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bphl%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "2348c97bff14f82e7abd1c049232f394f1a0f422a13630a2d02a9d8f6bfc806e",
+      "slice_rows": 726,
+      "source_rows_1991_2024": 1077
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bphl%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "12b86a12eebc9a8b1480071ce7472ab2b5b22381f7426a57db3cdc3f43f8cedb",
+      "slice_rows": 711,
+      "source_rows_1991_2024": 966
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bphl%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "d5bea99c3c44dc9f7032c355d128c9b232876b078dab2aacaddbbdf10a068c91",
+      "slice_rows": 732,
+      "source_rows_1991_2024": 1011
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bphl%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "796a0b69b46b94e4d04d60e71f84b2a8bd829b026b44fb1685f7d1695c27adb5",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bpol%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6b3643bd2fae74c5fad9a8df3591c3273bf5bfd2d1fc1b1b2b9266c442d6cdd6",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 978
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bpol%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "75162934b9ddf35799e75b79b965455c83f10b18ec4359b65b07cda1788cb787",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 954
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bpol%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "57038a5a58d7c07ae158644ff98dac4208f255f8d4e515f41bd1b9602b289715",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 957
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bpol%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "4339cc6ec47f162c3518effb1c5f72e72bdfad60f021bb8216f98a3b43358ab9",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 378
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bqat%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c9ff8da68f550bf97fe119b1bfd04f9be06ced2f7b39207f76a287158884b989",
+      "slice_rows": 726,
+      "source_rows_1991_2024": 726
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bqat%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "97399b4357dea9ac288b122d03a3c6a0ec39baaa4718c116a4787164c9f60d3d",
+      "slice_rows": 741,
+      "source_rows_1991_2024": 741
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bqat%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b949c0460f3a48edea6baaf45ece73ce47a173ba8e68a25c0ff0b4740957a316",
+      "slice_rows": 741,
+      "source_rows_1991_2024": 741
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bqat%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "6f2f27e194956bf6915af73b4cdca677588dd31ef8bd30edd545fd3d2c27ebd6",
+      "slice_rows": 248,
+      "source_rows_1991_2024": 273
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Brou%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "ed2985cf771a883d115a193d008f1a93e4546c0cc8462188902c39572dc0395c",
+      "slice_rows": 123,
+      "source_rows_1991_2024": 123
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Brou%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f2ec4f986adc7cd3afb2d3187f9158f35874abaeb6c170120b7f03670814eb20",
+      "slice_rows": 135,
+      "source_rows_1991_2024": 135
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Brou%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "d1bcc8282f7e04b1ca6be688760648691c57f1a690df2df2af82dbd7d6d9a59c",
+      "slice_rows": 144,
+      "source_rows_1991_2024": 144
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Brou%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "3ef7a21378c0b6be9c6509f71079c9ac15890b3543c4b6fd28820f5fb37b0a8f",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 326
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Brus%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "928ede21e7b14785163b0a01173006e0f29d420b5276d8ea8077ce9c30025681",
+      "slice_rows": 669,
+      "source_rows_1991_2024": 930
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Brus%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "25327472d239a61f23a359714426579bb523b8409b812cdd521ff8f71cb7c1b4",
+      "slice_rows": 669,
+      "source_rows_1991_2024": 804
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Brus%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "782220d0ba90123ccc3c7c0a576b10ebb034b84b6f764783df08987de1996c4f",
+      "slice_rows": 669,
+      "source_rows_1991_2024": 849
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Brus%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "2a229cb7977e128d015aa438732901b3975ec7c57be8161c5214ef2ff4f3835b",
+      "slice_rows": 223,
+      "source_rows_1991_2024": 324
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsau%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "9a3d84b6194330c5bea886e37610f36a2cb965750b0e58d366e7719f2d0814c9",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 825
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsau%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6c8d7dfd2215382c47de3a7d9bb628731aeab0af1214655c22b82295c9821a02",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 834
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsau%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "7e51d5a85a2d679346ea94a2ab50047f7f06140a32d9e800b47c9b5fd4548da3",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 834
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bsau%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "07857e23ba933649af2ac80de0a8a22bf32ee043d0f1bef094b2fe0d02611f04",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 297
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsvn%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "7529f28854a519ee6e22fc0ab8367e8440f15d61210295134f152196657cd12c",
+      "slice_rows": 30,
+      "source_rows_1991_2024": 30
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsvn%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f8a6a408f066b41e3c9a65f2738d42d1020204fa65fb39fa9a9fb31d0e46acea",
+      "slice_rows": 66,
+      "source_rows_1991_2024": 66
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsvn%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "19915c7d69ac41c4f852ec942c7aacd392db5bfba18b14f78e8f9d7b26eae1ae",
+      "slice_rows": 66,
+      "source_rows_1991_2024": 66
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bsvn%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "e069aee66df443ef9985bb0ad290508f267d78fbc99cc5b1df2779d2df4e78b7",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 358
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btha%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "2bd9945108c504a383f833dd94de9d3f10c071665290a8c83d4e3e32334c7cca",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btha%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "4e00dc576ea48353aaf9cb81a6d6fd4b8d69527e765a6af8a8450b1b53bc4804",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1173
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btha%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "cf6c7927dee12ca04bdd4294982a9e9332b9c03eaebfecccd308b67d5d6ee2d0",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1173
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Btha%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "428b7a4bb9b79738579936a9aaf6e5721ddfe8ee5d3e38e240193fb3a5d835f2",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btto%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "5bc6575e2a2f284fd48cb20b4162361f10062951da2a37cc513671a8088c6db7",
+      "slice_rows": 93,
+      "source_rows_1991_2024": 93
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btto%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a07634193c94737e4bfc91e5b7384d9c28bc8a35fb683819fd6ca433ad45d436",
+      "slice_rows": 96,
+      "source_rows_1991_2024": 96
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btto%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "3bd5cb343d526a74b5e7ddf612d898ac524b8d4fb2adff2326008eb9e54a10fb",
+      "slice_rows": 105,
+      "source_rows_1991_2024": 105
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Btto%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "e43ef6a6a7592887cafe9d1595e39ec2bcd858d170ee531e5acc297c3ec646f4",
+      "slice_rows": 240,
+      "source_rows_1991_2024": 277
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btur%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "aa189daac2b12829a96f65b696f2c85c2c528d92b508ab3049e153b24ab2ae5e",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1191
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btur%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "fc4df1a8d8d859671f2aba41bee5ab5faf99e0a93841cd6ff617e5b51a008a1a",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 996
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btur%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "e57f2781bc92985582a2dfcffb184cd692e7e328a7a608fbc601a47ec8f9409e",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 996
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Btur%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "758779698fe884b84f20babec721736beb4015a461b33c4a38117ebfc207b5e2",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btwn%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "e8fe1a845099143a913c8124d2d0b4f9e54b70df5b568ba697a547209cab7f07",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btwn%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f3ffd336bcfa1587ef48d1efd0363e639149814c576db4d551e4936d59082c5a",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1068
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Btwn%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "da62b2a43f3e5d7e789b9ba1c4e29feafc2ca9730a2132e9311d4fe61e827ff8",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1068
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Btwn%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "2f7e8f15483187ea535beefa9f73b8b54a3d23c5ade6be8830b5dc2636646cdb",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bukr%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "546b2826b87a625cd666c368e6a3186471c282102eb39a7c36b672bee2dbd429",
+      "slice_rows": 60,
+      "source_rows_1991_2024": 60
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bukr%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a539143ad3b75d3c340f9df531b6ff0883999af8b0444ad804c646d55fcccb5b",
+      "slice_rows": 48,
+      "source_rows_1991_2024": 48
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bukr%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "0a5f9cd6633a3f5fcf17a1b24b34e5bdf61f27a7f32af58aa45b3a09db64dfac",
+      "slice_rows": 48,
+      "source_rows_1991_2024": 48
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bukr%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "3c065817de3d030334177ffd91f4b8fd0c93f3796ff1465c48f471e3b0765f81",
+      "slice_rows": 169,
+      "source_rows_1991_2024": 169
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bven%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "998bfc7e399ece13927c2658d2594a826d8105216e6a31268196a958742d5d00",
+      "slice_rows": 108,
+      "source_rows_1991_2024": 183
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bven%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "1487415283125c4aff9c8720cf2dee4dac9d51a8a92ed5eb2ce7b61ceb463785",
+      "slice_rows": 9,
+      "source_rows_1991_2024": 9
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bven%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "222290002415996e1814d75acf7bfe704f235b6dc4194b8ea6af86603a5a1c60",
+      "slice_rows": 9,
+      "source_rows_1991_2024": 9
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bven%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "9a3bd1677147c408a02a76e9f9a7491558b5343e9fe03d3496d0ae5320925516",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bvnm%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "1fa2647db8ad0a5b5f9af8e986d17ce6985305e0cc03319922ca70239c2094e2",
+      "slice_rows": 561,
+      "source_rows_1991_2024": 561
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bvnm%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "24312a1680625edd68a00be7b58bf0015268a48dc73fe30d17cfe85012a22b87",
+      "slice_rows": 585,
+      "source_rows_1991_2024": 585
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bvnm%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "16baa3a0579f18c91016298c24fbab46ac9fa0aaed80cbb48b384111839186a7",
+      "slice_rows": 585,
+      "source_rows_1991_2024": 585
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bvnm%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "235c906f5708d6d5fa7865e5ddc6e1f9ce30cb829516f8441dcc0449a34b893d",
+      "slice_rows": 221,
+      "source_rows_1991_2024": 221
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bzaf%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f57a24310ea1527d7695c4439a4060a08fcc684880ca97cf514db11bf31b9013",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bzaf%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c57e25d3881280750182916b7e1340fb2c92a3406fc5a467df7f05654bec8781",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bzaf%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a5cb146596b0f7355ca1218a78fffb9c9a28b42f95067d82f51a8f194936271c",
+      "slice_rows": 756,
+      "source_rows_1991_2024": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bzaf%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "385fc22d45b6bc48aea162e0f99795770a9408a99eb133d169c142d5c634fbbe",
+      "slice_rows": 252,
+      "source_rows_1991_2024": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bzwe%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c70c98d398bdf7c72ab44b33dfa069f608c09d7ebfda71cd500f2565117270e1",
+      "slice_rows": 96,
+      "source_rows_1991_2024": 105
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bzwe%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c4b8db476024b27b85813b4793c890910e68979dbf775fcbc2b1fcde6ed74d3b",
+      "slice_rows": 90,
+      "source_rows_1991_2024": 93
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bzwe%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "ce8adaf9374fd4c02dcf5fed7d66ff9a89a84e7f6cf4a94615d91e24760f89bb",
+      "slice_rows": 90,
+      "source_rows_1991_2024": 93
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bzwe%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "45ad54f9732a467f976c47d8b88572fd5893d4fefa9df3fe18aeeabd51d0e772",
+      "slice_rows": 247,
+      "source_rows_1991_2024": 348
+    }
+  ]
+}
