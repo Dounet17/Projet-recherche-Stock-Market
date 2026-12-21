@@ -1,0 +1,100 @@
+{
+  "sources": {
+    "MTUM": "https://www.ishares.com/us/products/251614/ishares-msci-usa-momentum-factor-etf",
+    "QUAL": "https://www.ishares.com/us/products/256101/ishares-msci-usa-quality-factor-etf",
+    "VLUE": "https://www.ishares.com/us/products/251616/ishares-msci-usa-value-factor-etf",
+    "ITOT": "https://www.ishares.com/us/products/239724/ishares-core-s-p-total-u-s-stock-market-etf-itot",
+    "IMTM": "https://www.ishares.com/us/products/271538/ishares-msci-intl-momentum-factor-etf",
+    "IQLT": "https://www.ishares.com/us/products/271540/ishares-msci-intl-quality-factor-etf",
+    "IVLU": "https://www.ishares.com/us/products/275382/ishares-msci-intl-value-factor-etf",
+    "IEFA": "https://www.ishares.com/us/products/244049/ishares-core-msci-eafe-etf",
+    "IDEV": "https://www.ishares.com/us/products/286762/fund",
+    "SPY": "https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx",
+    "minutes": "Alpaca SIP 1Min, asof=-, adjustment=raw, America/New_York",
+    "marks": "data/universe_clean/prices_dev.parquet",
+    "rates": "data/global_factors/us_factors.csv",
+    "calendar": "data/french/factors_data.parquet"
+  },
+  "from": "2018-01-02",
+  "to": "2024-12-31",
+  "sessions": 1761,
+  "distributions": {
+    "IDEV": 15,
+    "IEFA": 15,
+    "IMTM": 15,
+    "IQLT": 14,
+    "ITOT": 29,
+    "IVLU": 15,
+    "MTUM": 28,
+    "QUAL": 29,
+    "SPY": 28,
+    "VLUE": 28
+  },
+  "reconciliation": {
+    "ishares_gap_max": 2.0000000000575113e-06,
+    "spy_gap_yahoo_max": 0.003430999999999962
+  },
+  "coverage": {
+    "opening_auctions_missing": {
+      "MTUM": 0,
+      "QUAL": 0,
+      "VLUE": 0,
+      "ITOT": 0,
+      "IMTM": 19,
+      "IQLT": 8,
+      "IVLU": 13,
+      "IEFA": 0,
+      "IDEV": 7,
+      "SPY": 0
+    },
+    "first_30_min_missing": {
+      "IDEV": 2,
+      "IEFA": 0,
+      "IMTM": 9,
+      "IQLT": 3,
+      "ITOT": 0,
+      "IVLU": 8,
+      "MTUM": 0,
+      "QUAL": 0,
+      "SPY": 0,
+      "VLUE": 0
+    },
+    "windows_missing": {
+      "all": 0,
+      "buy": 5,
+      "sell": 4
+    },
+    "minutes": 91696,
+    "days": 85,
+    "first_volume": {
+      "MTUM": 333434,
+      "QUAL": 299807,
+      "VLUE": 46803,
+      "ITOT": 925801,
+      "IMTM": 6069,
+      "IQLT": 12929,
+      "IVLU": 28459,
+      "IEFA": 1490555,
+      "IDEV": 249593,
+      "SPY": 17998647
+    },
+    "last_volume": {
+      "MTUM": 581617,
+      "QUAL": 289775,
+      "VLUE": 122781,
+      "ITOT": 475758,
+      "IMTM": 67242,
+      "IQLT": 438392,
+      "IVLU": 311228,
+      "IEFA": 4174188,
+      "IDEV": 448837,
+      "SPY": 9849369
+    }
+  },
+  "sha256": {
+    "closes": "218fd42ac1bcb13bde23ae26d028a9c5959f657a27b71f78a9871c9ae5265bbe",
+    "distributions": "d0189aa6558db02f6ca9dcdbb4564ddef40d3da3cd266a1afdfd2890c181a25b",
+    "windows": "f7654cdd37df16a467b6bd7a90f2f48c727ebe4ed6e0a1900353beb7a92adbf5",
+    "rates": "71cfab3e4bfba05440ca1bff2ab496a0341d674e3a67a10701065227a9221ff3"
+  }
+}
