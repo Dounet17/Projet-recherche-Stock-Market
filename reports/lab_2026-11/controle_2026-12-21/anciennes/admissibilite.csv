@@ -1,0 +1,225 @@
+id,groupe,statut,date_limite,titre,seances_connues,seances_total,vingtieme_seance
+H04,liquid500,retenu,2017-12-01,APTV#0,10,1790,2017-12-15
+H04,liquid500,retenu,2018-02-01,WP#0,13,387,2018-02-12
+H04,liquid500,retenu,2018-02-01,ADT#1,10,1749,2018-02-15
+H04,liquid500,retenu,2018-10-01,NIO#1,14,1586,2018-10-09
+H04,liquid500,retenu,2018-12-03,ETRN#0,14,1428,2018-12-12
+H04,liquid500,retenu,2019-03-01,CVET#0,15,927,2019-03-08
+H04,liquid500,retenu,2019-05-01,ALC#0,16,1443,2019-05-07
+H04,liquid500,retenu,2019-05-01,JMIA#0,13,1440,2019-05-10
+H04,liquid500,retenu,2019-06-03,UBER#0,16,1421,2019-06-07
+H04,liquid500,retenu,2019-06-03,AVTR#0,11,1416,2019-06-14
+H04,liquid500,retenu,2019-06-03,LK#0,11,251,2019-06-14
+H04,liquid500,retenu,2019-07-01,CHWY#0,12,1397,2019-07-12
+H04,liquid500,retenu,2019-07-01,CRWD#0,14,1399,2019-07-10
+H04,liquid500,retenu,2019-07-01,AMCR#0,15,1400,2019-07-09
+H04,liquid500,retenu,2019-07-01,RVLV#0,17,1402,2019-07-05
+H04,liquid500,retenu,2020-01-02,VIAC#0,19,555,2020-01-03
+H04,liquid500,retenu,2020-09-01,RKT#0,19,1108,2020-09-02
+H04,liquid500,retenu,2020-09-01,BEKE#0,14,1103,2020-09-10
+H04,liquid500,retenu,2020-09-01,CVAC#0,13,1102,2020-09-11
+H04,liquid500,retenu,2020-10-01,SNOW#0,12,1080,2020-10-13
+H04,liquid500,retenu,2020-10-01,U#0,10,1078,2020-10-15
+H04,liquid500,retenu,2020-10-01,FROG#0,12,1080,2020-10-13
+H04,liquid500,retenu,2020-11-02,VNT#0,17,1063,2020-11-05
+H04,liquid500,retenu,2020-11-02,ARRY#0,13,1059,2020-11-11
+H04,liquid500,retenu,2020-12-01,VTRS#0,13,1039,2020-12-10
+H04,liquid500,retenu,2021-01-04,ABNB#0,16,1020,2021-01-08
+H04,liquid500,retenu,2021-01-04,AI#0,17,1021,2021-01-07
+H04,liquid500,retenu,2021-01-04,DASH#0,17,1021,2021-01-07
+H04,liquid500,retenu,2021-01-04,LOGC#0,12,1016,2021-01-14
+H04,liquid500,retenu,2021-02-01,AFRM#0,13,998,2021-02-10
+H04,liquid500,retenu,2021-03-01,BMBL#0,12,978,2021-03-11
+H04,liquid500,retenu,2021-04-01,RBLX#0,17,960,2021-04-07
+H04,liquid500,retenu,2021-04-01,CPNG#0,16,959,2021-04-08
+H04,liquid500,retenu,2021-05-03,COIN#0,14,936,2021-05-11
+H04,liquid500,retenu,2021-10-01,BROS#0,13,829,2021-10-12
+H04,liquid500,retenu,2021-12-01,RIVN#0,15,789,2021-12-08
+H04,liquid500,retenu,2022-03-01,CEG#0,19,732,2022-03-02
+H04,liquid500,retenu,2022-05-02,WBD#0,15,685,2022-05-09
+H04,liquid500,retenu,2022-09-01,GCT#0,11,596,2022-09-15
+H04,liquid500,retenu,2023-01-03,BN#0,15,516,2023-01-10
+H04,liquid500,retenu,2023-10-02,ARM#0,13,327,2023-10-11
+H04,liquid500,retenu,2023-10-02,CART#1,10,324,2023-10-16
+H04,liquid500,retenu,2024-11-01,NBIS#1,10,50,2024-11-15
+H08,ml_rank,retenu,2020-04-01,BFYT#0,19,117,2020-04-02
+H08,ml_rank,retenu,2020-07-01,LEGN#0,19,1151,2020-07-02
+H11,analysts,retenu,2018-10-30,COOP#0,14,1565,2018-11-07
+H11,analysts,retenu,2018-10-31,COOP#0,15,1565,2018-11-07
+H11,analysts,retenu,2018-11-01,COOP#0,16,1565,2018-11-07
+H11,analysts,retenu,2018-11-02,COOP#0,17,1565,2018-11-07
+H11,analysts,retenu,2018-11-05,COOP#0,18,1565,2018-11-07
+H11,analysts,retenu,2018-11-06,COOP#0,19,1565,2018-11-07
+H11,analysts,retenu,2019-06-17,CTVA#0,11,1406,2019-06-28
+H11,analysts,retenu,2019-06-18,CTVA#0,12,1406,2019-06-28
+H11,analysts,retenu,2019-06-19,CTVA#0,13,1406,2019-06-28
+H11,analysts,retenu,2019-06-20,CTVA#0,14,1406,2019-06-28
+H11,analysts,retenu,2019-06-21,CTVA#0,15,1406,2019-06-28
+H11,analysts,retenu,2019-06-24,CTVA#0,16,1406,2019-06-28
+H11,analysts,retenu,2019-06-25,CTVA#0,17,1406,2019-06-28
+H11,analysts,retenu,2019-06-26,CTVA#0,18,1406,2019-06-28
+H11,analysts,retenu,2019-06-27,CTVA#0,19,1406,2019-06-28
+H11,analysts,retenu,2020-10-20,KDNY#0,11,716,2020-11-02
+H11,analysts,retenu,2020-10-21,KDNY#0,12,716,2020-11-02
+H11,analysts,retenu,2020-10-22,KDNY#0,13,716,2020-11-02
+H11,analysts,retenu,2020-10-23,KDNY#0,14,716,2020-11-02
+H11,analysts,retenu,2020-10-26,KDNY#0,15,716,2020-11-02
+H11,analysts,retenu,2020-10-27,KDNY#0,16,716,2020-11-02
+H11,analysts,retenu,2020-10-28,KDNY#0,17,716,2020-11-02
+H11,analysts,retenu,2020-10-29,KDNY#0,18,716,2020-11-02
+H11,analysts,retenu,2020-10-30,KDNY#0,19,716,2020-11-02
+H11,analysts,retenu,2020-12-16,USAT#1,19,101,2020-12-17
+H11,analysts,retenu,2021-02-16,XOG#1,18,198,2021-02-18
+H11,analysts,retenu,2021-02-17,XOG#1,19,198,2021-02-18
+H11,analysts,retenu,2021-07-28,DTM#0,19,881,2021-07-29
+H11,analysts,retenu,2022-07-01,STR#1,19,647,2022-07-05
+H11,analysts,retenu,2023-10-16,VLTO#0,11,315,2023-10-27
+H11,analysts,retenu,2023-10-17,VLTO#0,12,315,2023-10-27
+H11,analysts,retenu,2023-10-18,VLTO#0,13,315,2023-10-27
+H11,analysts,retenu,2023-10-19,VLTO#0,14,315,2023-10-27
+H11,analysts,retenu,2023-10-20,VLTO#0,15,315,2023-10-27
+H11,analysts,retenu,2023-10-23,VLTO#0,16,315,2023-10-27
+H11,analysts,retenu,2023-10-24,VLTO#0,17,315,2023-10-27
+H11,analysts,retenu,2023-10-25,VLTO#0,18,315,2023-10-27
+H11,analysts,retenu,2023-10-26,VLTO#0,19,315,2023-10-27
+H08,1 M$,exclu par durée,2016-01-15,BDBD#0,10,10,
+H08,1 M$,exclu par durée,2016-01-15,BMR#0,10,17,
+H08,1 M$,exclu par durée,2016-01-15,BRCM#0,10,19,
+H08,1 M$,exclu par durée,2016-01-15,DYAX#0,10,13,
+H08,1 M$,exclu par durée,2016-01-15,MDAS#0,10,17,
+H08,1 M$,exclu par durée,2016-01-15,OVTI#0,10,17,
+H08,1 M$,exclu par durée,2016-01-15,PCP#0,10,19,
+H08,1 M$,exclu par durée,2016-01-15,SYA#0,10,19,
+H08,1 M$,exclu par durée,2016-01-15,UTIW#0,10,13,
+H08,1 M$,exclu par durée,2016-01-19,BMR#0,11,17,
+H08,1 M$,exclu par durée,2016-01-19,BRCM#0,11,19,
+H08,1 M$,exclu par durée,2016-01-19,DYAX#0,11,13,
+H08,1 M$,exclu par durée,2016-01-19,MDAS#0,11,17,
+H08,1 M$,exclu par durée,2016-01-19,OVTI#0,11,17,
+H08,1 M$,exclu par durée,2016-01-19,PCP#0,11,19,
+H08,1 M$,exclu par durée,2016-01-19,SYA#0,11,19,
+H08,1 M$,exclu par durée,2016-01-19,UTIW#0,11,13,
+H08,1 M$,exclu par durée,2016-01-20,BMR#0,12,17,
+H08,1 M$,exclu par durée,2016-01-20,BRCM#0,12,19,
+H08,1 M$,exclu par durée,2016-01-20,DYAX#0,12,13,
+H08,1 M$,exclu par durée,2016-01-20,MDAS#0,12,17,
+H08,1 M$,exclu par durée,2016-01-20,OVTI#0,12,17,
+H08,1 M$,exclu par durée,2016-01-20,PCP#0,12,19,
+H08,1 M$,exclu par durée,2016-01-20,SYA#0,12,19,
+H08,1 M$,exclu par durée,2016-01-20,UTIW#0,12,13,
+H08,1 M$,exclu par durée,2016-01-21,BMR#0,13,17,
+H08,1 M$,exclu par durée,2016-01-21,BRCM#0,13,19,
+H08,1 M$,exclu par durée,2016-01-21,DYAX#0,13,13,
+H08,1 M$,exclu par durée,2016-01-21,MDAS#0,13,17,
+H08,1 M$,exclu par durée,2016-01-21,OVTI#0,13,17,
+H08,1 M$,exclu par durée,2016-01-21,PCP#0,13,19,
+H08,1 M$,exclu par durée,2016-01-21,SYA#0,13,19,
+H08,1 M$,exclu par durée,2016-01-21,UTIW#0,13,13,
+H08,1 M$,exclu par durée,2016-01-22,BMR#0,14,17,
+H08,1 M$,exclu par durée,2016-01-22,BRCM#0,14,19,
+H08,1 M$,exclu par durée,2016-01-22,MDAS#0,14,17,
+H08,1 M$,exclu par durée,2016-01-22,OVTI#0,14,17,
+H08,1 M$,exclu par durée,2016-01-22,PCP#0,14,19,
+H08,1 M$,exclu par durée,2016-01-22,SYA#0,14,19,
+H08,1 M$,exclu par durée,2016-01-25,BMR#0,15,17,
+H08,1 M$,exclu par durée,2016-01-25,BRCM#0,15,19,
+H08,1 M$,exclu par durée,2016-01-25,MDAS#0,15,17,
+H08,1 M$,exclu par durée,2016-01-25,OVTI#0,15,17,
+H08,1 M$,exclu par durée,2016-01-25,PCP#0,15,19,
+H08,1 M$,exclu par durée,2016-01-25,SYA#0,15,19,
+H08,1 M$,exclu par durée,2016-01-26,BMR#0,16,17,
+H08,1 M$,exclu par durée,2016-01-26,BRCM#0,16,19,
+H08,1 M$,exclu par durée,2016-01-26,MDAS#0,16,17,
+H08,1 M$,exclu par durée,2016-01-26,OVTI#0,16,17,
+H08,1 M$,exclu par durée,2016-01-26,PCP#0,16,19,
+H08,1 M$,exclu par durée,2016-01-26,SYA#0,16,19,
+H08,1 M$,exclu par durée,2016-01-27,BMR#0,17,17,
+H08,1 M$,exclu par durée,2016-01-27,BRCM#0,17,19,
+H08,1 M$,exclu par durée,2016-01-27,MDAS#0,17,17,
+H08,1 M$,exclu par durée,2016-01-27,OVTI#0,17,17,
+H08,1 M$,exclu par durée,2016-01-27,PCP#0,17,19,
+H08,1 M$,exclu par durée,2016-01-27,SYA#0,17,19,
+H08,1 M$,exclu par durée,2016-01-28,BRCM#0,18,19,
+H08,1 M$,exclu par durée,2016-01-28,PCP#0,18,19,
+H08,1 M$,exclu par durée,2016-01-28,SYA#0,18,19,
+H08,1 M$,exclu par durée,2016-01-29,BRCM#0,19,19,
+H08,1 M$,exclu par durée,2016-01-29,PCP#0,19,19,
+H08,1 M$,exclu par durée,2016-01-29,SYA#0,19,19,
+H08,1 M$,exclu par durée,2022-02-01,EXCVV#0,10,10,
+H08,1 M$,exclu par durée,2024-12-13,MRLN#0,9,15,
+H08,1 M$,exclu par durée,2024-12-16,MRLN#0,10,15,
+H08,1 M$,exclu par durée,2024-12-18,LNKS#0,10,18,
+H08,1 M$,exclu par durée,2024-12-18,MRLN#0,11,15,
+H08,1 M$,exclu par durée,2024-12-18,ZSPC#0,10,18,
+H08,1 M$,exclu par durée,2024-12-19,LNKS#0,11,18,
+H08,1 M$,exclu par durée,2024-12-19,MRLN#0,12,15,
+H08,1 M$,exclu par durée,2024-12-19,ZSPC#0,11,18,
+H08,1 M$,exclu par durée,2024-12-20,LNKS#0,12,18,
+H08,1 M$,exclu par durée,2024-12-20,MRLN#0,13,15,
+H08,1 M$,exclu par durée,2024-12-20,ZSPC#0,12,18,
+H08,1 M$,exclu par durée,2024-12-23,LNKS#0,13,18,
+H08,1 M$,exclu par durée,2024-12-23,ZSPC#0,13,18,
+H08,1 M$,exclu par durée,2024-12-24,LNKS#0,14,18,
+H08,1 M$,exclu par durée,2024-12-24,ZSPC#0,14,18,
+H08,1 M$,exclu par durée,2024-12-26,TTAN#0,10,13,
+H08,1 M$,exclu par durée,2024-12-26,ZSPC#0,15,18,
+H08,1 M$,exclu par durée,2024-12-27,TTAN#0,11,13,
+H08,1 M$,exclu par durée,2024-12-27,ZSPC#0,16,18,
+H08,1 M$,exclu par durée,2024-12-30,TTAN#0,12,13,
+H08,1 M$,exclu par durée,2024-12-30,ZSPC#0,17,18,
+H08,1 M$,exclu par durée,2024-12-31,TTAN#0,13,13,
+H08,1 M$,exclu par durée,2024-12-31,ZSPC#0,18,18,
+H24,100 M$,exclu par durée,2016-01-15,BMR#0,10,17,
+H24,100 M$,exclu par durée,2016-01-15,BRCM#0,10,19,
+H24,100 M$,exclu par durée,2016-01-15,DYAX#0,10,13,
+H24,100 M$,exclu par durée,2016-01-15,PCP#0,10,19,
+H24,100 M$,exclu par durée,2016-01-19,BMR#0,11,17,
+H24,100 M$,exclu par durée,2016-01-19,BRCM#0,11,19,
+H24,100 M$,exclu par durée,2016-01-19,DYAX#0,11,13,
+H24,100 M$,exclu par durée,2016-01-19,PCP#0,11,19,
+H24,100 M$,exclu par durée,2016-01-20,BMR#0,12,17,
+H24,100 M$,exclu par durée,2016-01-20,BRCM#0,12,19,
+H24,100 M$,exclu par durée,2016-01-20,DYAX#0,12,13,
+H24,100 M$,exclu par durée,2016-01-20,PCP#0,12,19,
+H24,100 M$,exclu par durée,2016-01-21,BMR#0,13,17,
+H24,100 M$,exclu par durée,2016-01-21,BRCM#0,13,19,
+H24,100 M$,exclu par durée,2016-01-21,DYAX#0,13,13,
+H24,100 M$,exclu par durée,2016-01-21,PCP#0,13,19,
+H24,100 M$,exclu par durée,2016-01-22,BMR#0,14,17,
+H24,100 M$,exclu par durée,2016-01-22,BRCM#0,14,19,
+H24,100 M$,exclu par durée,2016-01-22,PCP#0,14,19,
+H24,100 M$,exclu par durée,2016-01-25,BMR#0,15,17,
+H24,100 M$,exclu par durée,2016-01-25,BRCM#0,15,19,
+H24,100 M$,exclu par durée,2016-01-25,PCP#0,15,19,
+H24,100 M$,exclu par durée,2016-01-26,BMR#0,16,17,
+H24,100 M$,exclu par durée,2016-01-26,BRCM#0,16,19,
+H24,100 M$,exclu par durée,2016-01-26,PCP#0,16,19,
+H24,100 M$,exclu par durée,2016-01-27,BMR#0,17,17,
+H24,100 M$,exclu par durée,2016-01-27,BRCM#0,17,19,
+H24,100 M$,exclu par durée,2016-01-27,PCP#0,17,19,
+H24,100 M$,exclu par durée,2016-01-28,BRCM#0,18,19,
+H24,100 M$,exclu par durée,2016-01-28,PCP#0,18,19,
+H24,100 M$,exclu par durée,2016-01-29,BRCM#0,19,19,
+H24,100 M$,exclu par durée,2016-01-29,PCP#0,19,19,
+H23,H23,retenu,2019-06-28,RVLV#0,16,1402,2019-07-05
+H23,H23,retenu,2019-12-31,VIAC#0,18,555,2020-01-03
+H23,H23,retenu,2020-06-30,ZI#0,19,1152,2020-07-01
+H23,H23,retenu,2020-08-31,CMRC#0,19,1109,2020-09-01
+H23,H23,retenu,2020-08-31,RKT#0,18,1108,2020-09-02
+H23,H23,retenu,2024-07-31,TLN#0,16,122,2024-08-06
+H24,H24,retenu,2022-02-14,SHEL#0,10,733,2022-03-01
+H24,H24,retenu,2022-02-15,CEG#0,10,732,2022-03-02
+H24,H24,retenu,2022-09-19,SHPH#0,13,587,2022-09-28
+H24,H24,retenu,2022-12-23,BN#0,10,516,2023-01-10
+H24,H24,retenu,2023-10-02,CART#1,10,324,2023-10-16
+H24,H24,retenu,2024-04-04,RDDT#0,10,197,2024-04-18
+H24,H24,retenu,2024-04-12,RDDT#0,16,197,2024-04-18
+H24,H24,retenu,2024-04-17,RDDT#0,19,197,2024-04-18
+H25,H25,retenu,2022-02-14,SHEL#0,10,733,2022-03-01
+H25,H25,retenu,2022-02-28,SHEL#0,19,733,2022-03-01
+H25,H25,retenu,2022-09-19,SHPH#0,13,587,2022-09-28
+H25,H25,retenu,2022-12-23,BN#0,10,516,2023-01-10
+H25,H25,retenu,2023-10-02,CART#1,10,324,2023-10-16
+H25,H25,retenu,2024-04-12,RDDT#0,16,197,2024-04-18
+H25,H25,retenu,2024-11-06,NBIS#1,13,50,2024-11-15
+H25,H25,retenu,2024-11-07,NBIS#1,14,50,2024-11-15

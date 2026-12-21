@@ -1,0 +1,934 @@
+id,compte,jour,titre,evenement,montant_avant_usd,taux,montant_apres_usd,frais_sur_ligne_figee_usd,source,qualification
+H04,momentum,2018-02-07,RXDX#0,retrait à la dernière clôture,199.83334987,0.0,199.83334987,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2018-02-27,STRP#0,retrait à la dernière clôture,200.52334016,0.0,200.52334016,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2018-03-05,JUNO#0,retrait à la dernière clôture,202.06776137,0.0,202.06776137,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2018-07-30,FMI#0,retrait à la dernière clôture,235.85877172,0.0,235.85877172,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2018-12-17,ABCD#0,retrait à la dernière clôture,195.56055816,0.0,195.56055816,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2018-12-20,ECYT#0,retrait à la dernière clôture,196.84435115,0.0,196.84435115,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2019-02-14,LOXO#0,retrait à la dernière clôture,197.88862234,0.0,197.88862234,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2019-12-16,ONCE#0,retrait à la dernière clôture,222.24922742,0.0,222.24922742,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2020-01-03,AVP#0,retrait à la dernière clôture,243.38595218,0.0,243.38595218,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2020-01-03,MDCO#0,retrait à la dernière clôture,244.95131279,0.0,244.95131279,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2020-01-15,ARQL#0,retrait à la dernière clôture,245.61565457,0.0,245.61565457,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2020-01-22,THOR#0,retrait à la dernière clôture,241.37684541,0.0,241.37684541,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2020-01-27,ACHN#0,retrait à la dernière clôture,273.89109112,0.0,273.89109112,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2020-04-06,FTSV#0,retrait à la dernière clôture,181.30153925,0.0,181.30153925,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,momentum,2020-09-30,MNTA#0,retrait à la dernière clôture,279.40767163,0.00038109756097570724,279.51415321,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2020-10-07,VSLR#0,retrait à la dernière clôture,285.03124487,-0.003539925719591386,284.02225544,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,momentum,2020-10-22,IMMU#0,retrait à la dernière clôture,290.14189771,0.0015934441156384427,290.60422261,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2020-10-29,LVGO#0,retrait à la dernière clôture,288.03333452,-0.046784860842813414,274.55773505,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,momentum,2021-04-14,MIK#0,retrait à la dernière clôture,476.68770113,0.001365498406918686,477.33861743,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2021-04-15,FPRX#0,retrait à la dernière clôture,477.86641841,0.0,477.86641841,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2021-09-14,SPRT#0,retrait à la dernière clôture,176.23922495,0.0,176.23922495,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,momentum,2022-02-25,RRD#0,retrait à la dernière clôture,281.79184731,0.0009225092250921829,282.05180289,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2022-02-28,STFC#0,retrait à la dernière clôture,290.61164209,-0.0001922707171697624,290.55576598,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2022-04-06,HMHC#0,retrait à la dernière clôture,346.10112066,-0.0014265335235378318,345.60739581,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2022-05-02,HBP#0,retrait à la dernière clôture,346.90423407,0.0,346.90423407,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2022-06-30,SRRA#0,retrait à la dernière clôture,363.26145103,0.00018185124568104172,363.32751057,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2022-09-14,USAK#0,retrait à la dernière clôture,320.2845446,0.000315357931251814,320.38554887,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2022-10-04,GBT#0,retrait à la dernière clôture,300.63768446,0.00014600671630904394,300.68157958,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2022-10-05,BRG#0,retrait à la dernière clôture,297.46260403,-0.08834586466165417,271.18301308,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2022-10-19,CCXI#0,retrait à la dernière clôture,301.46356304,0.0001923446816696206,301.52154795,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2023-01-19,AVEO#0,retrait à la dernière clôture,294.72465192,0.0,294.72465192,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2023-03-03,CNCE#0,retrait à la dernière clôture,318.25310026,0.0,318.25310026,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,momentum,2023-04-26,PRVB#0,retrait à la dernière clôture,313.64669488,0.0008006405124099114,313.89781313,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2023-06-15,RXDX#1,retrait à la dernière clôture,321.98366046,0.0004001600640257674,322.11250546,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2023-07-10,ISEE#0,retrait à la dernière clôture,309.93693,0.0012515644555692873,310.32483605,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2023-08-08,DICE#0,retrait à la dernière clôture,320.82965613,0.009463722397476504,323.86589893,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2023-09-25,RETA#0,retrait à la dernière clôture,316.39211442,0.000812253423067899,316.649105,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2023-10-17,CIR#0,retrait à la dernière clôture,280.57571476,0.0,280.57571476,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2023-11-02,TRHC#0,retrait à la dernière clôture,265.50087724,0.0,265.50087724,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2024-01-23,ORTX#0,retrait à la dernière clôture,316.27545735,0.0,316.27545735,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,momentum,2024-02-09,IMGN#0,retrait à la dernière clôture,333.02416005,0.0009606147934677622,333.34406798,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2024-02-21,GRCL#0,retrait à la dernière clôture,315.85660721,0.0,315.85660721,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,momentum,2024-03-21,CBAY#0,retrait à la dernière clôture,375.79971574,0.0006157635467980427,376.03111951,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2024-05-17,ALPN#0,retrait à la dernière clôture,329.02438348,0.0004617515776512704,329.17631101,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,momentum,2024-06-03,FUSN#0,retrait à la dernière clôture,327.25189565,0.0,327.25189565,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,momentum,2024-09-17,GTHX#0,retrait à la dernière clôture,291.70728831,0.0,291.70728831,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2018-01-02,BCR#0,achat empêché,0.0,,,,data/universe_clean/prices_dev.parquet,ligne de cotation absente
+H04,liquid500,2018-01-12,VNTV#0,retrait à la dernière clôture,21.30971594,0.0,21.30971594,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-03-05,JUNO#0,retrait à la dernière clôture,19.72952293,0.0,19.72952293,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-03-08,BIVV#0,retrait à la dernière clôture,19.75571021,0.0,19.75571021,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-04-03,CSRA#0,retrait à la dernière clôture,19.45936958,0.0,19.45936958,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-05-10,CBI#0,retrait à la dernière clôture,20.44574902,0.0,20.44574902,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-05-14,AVXS#0,retrait à la dernière clôture,20.00985762,0.0,20.00985762,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-06-06,MON#0,retrait à la dernière clôture,20.64519248,0.0,20.64519248,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-06-14,TWX#0,retrait à la dernière clôture,21.7040477,0.0,21.7040477,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-08-27,GGP#0,retrait à la dernière clôture,21.60946062,0.0,21.60946062,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-09-28,ANDV#0,retrait à la dernière clôture,21.0939906,0.0,21.0939906,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-10-18,ETP#0,retrait à la dernière clôture,19.96549577,0.0,19.96549577,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2018-10-25,PF#0,retrait à la dernière clôture,22.199932,0.0,22.199932,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2018-10-30,PX#0,retrait à la dernière clôture,21.26280813,0.0,21.26280813,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-11-02,CA#0,retrait à la dernière clôture,20.22005843,0.0,20.22005843,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-11-26,COL#0,retrait à la dernière clôture,21.74480814,0.0,21.74480814,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-11-28,AET#0,retrait à la dernière clôture,21.40024098,0.0,21.40024098,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-12-20,ESRX#0,retrait à la dernière clôture,18.62402378,0.0,18.62402378,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2018-12-27,DVMT#0,retrait à la dernière clôture,15.46685443,0.0,15.46685443,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2019-01-04,SHPG#0,retrait à la dernière clôture,18.78211523,0.0,18.78211523,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2019-01-18,TSRO#0,retrait à la dernière clôture,18.22288978,0.0,18.22288978,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-02-07,DNB#0,retrait à la dernière clôture,20.08632408,0.0,20.08632408,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2019-02-13,NFX#0,retrait à la dernière clôture,18.96819474,0.0,18.96819474,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-02-14,LOXO#0,retrait à la dernière clôture,20.07340739,0.0,20.07340739,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-04-17,GG#0,retrait à la dernière clôture,20.8667386,0.0,20.8667386,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2019-05-02,ULTI#0,retrait à la dernière clôture,21.39651678,0.0,21.39651678,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-06-28,LLL#0,retrait à la dernière clôture,20.1595758,0.0,20.1595758,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-07-08,RHT#0,retrait à la dernière clôture,21.69155719,0.0,21.69155719,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-07-26,FDC#0,retrait à la dernière clôture,25.15247063,0.0,25.15247063,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-07-30,WP#0,retrait à la dernière clôture,23.26729362,0.0,23.26729362,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-07-31,DATA#0,retrait à la dernière clôture,21.95257998,0.0,21.95257998,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-08-08,APC#0,retrait à la dernière clôture,21.21754512,0.0,21.21754512,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-09-17,TSS#0,retrait à la dernière clôture,20.73863394,0.0,20.73863394,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-11-20,CELG#0,retrait à la dernière clôture,22.25898388,0.0,22.25898388,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-12-04,CBS#0,retrait à la dernière clôture,22.97664548,0.0,22.97664548,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2019-12-04,VIAB#0,retrait à la dernière clôture,22.82288097,0.0,22.82288097,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2020-01-03,MDCO#0,retrait à la dernière clôture,23.15119813,0.0,23.15119813,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2020-01-23,WCG#0,retrait à la dernière clôture,25.10931173,0.0,25.10931173,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2020-03-06,ZAYO#0,retrait à la dernière clôture,22.18820526,0.0,22.18820526,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2020-03-12,INXN#0,retrait à la dernière clôture,18.81661623,0.0,18.81661623,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2020-04-02,RTN#0,retrait à la dernière clôture,16.16075099,0.0,16.16075099,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2020-04-06,FTSV#0,retrait à la dernière clôture,16.68633422,0.0,16.68633422,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2020-04-15,CY#0,retrait à la dernière clôture,16.98434314,0.0012594458438288658,17.005734,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2020-04-24,MLNX#0,retrait à la dernière clôture,17.3760019,0.0008807750820722937,17.39130625,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2020-05-04,LK#0,vente empêchée,18.49134854,,,0.00297004,data/universe_clean/prices_dev.parquet,séance non traitée
+H04,liquid500,2020-05-08,AGN#0,retrait à la dernière clôture,19.65412865,0.0011113874209924823,19.675972,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,liquid500,2020-05-28,WBC#0,retrait à la dernière clôture,19.61463667,0.00029312619082499936,19.62038624,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2020-09-30,MNTA#0,retrait à la dernière clôture,25.40471671,0.00038109756097570724,25.41439839,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2020-10-02,NBL#0,retrait à la dernière clôture,25.25056791,0.002213829787233834,25.30646837,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2020-10-05,AMTD#0,retrait à la dernière clôture,24.16848392,0.0015481110833124312,24.20589941,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2020-10-22,IMMU#0,retrait à la dernière clôture,25.1277156,0.0015934441156384427,25.16775521,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2020-10-29,LVGO#0,retrait à la dernière clôture,24.94510365,-0.046784860842813414,23.77805045,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,liquid500,2020-11-16,MYOK#0,retrait à la dernière clôture,24.95081842,0.0004001600640255454,24.96080274,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2020-12-14,DNKN#0,retrait à la dernière clôture,28.1896621,0.00018782870022526765,28.19495693,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2020-12-23,HDS#0,retrait à la dernière clôture,28.24820795,0.0001786033220216865,28.25325318,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2021-01-06,TIF#0,retrait à la dernière clôture,29.05568166,0.00030427506465846577,29.06452258,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2021-02-26,ACIA#0,retrait à la dernière clôture,32.14680945,8.696408383346288e-05,32.14960507,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2021-04-20,IPHI#0,retrait à la dernière clôture,31.35480201,0.012178266674406357,31.73664915,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,liquid500,2021-04-30,APHA#0,retrait à la dernière clôture,27.58150983,0.01629161248374489,28.0308571,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2021-07-20,ALXN#0,retrait à la dernière clôture,34.43621733,-0.0014672767123289354,34.38568987,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,liquid500,2021-07-20,WORK#0,retrait à la dernière clôture,35.63322435,0.004923362831858347,35.80865965,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,liquid500,2021-08-02,LB#0,retrait à la dernière clôture,37.79898582,0.0,37.79898582,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2021-08-25,MXIM#0,retrait à la dernière clôture,35.08914081,0.0017452006980802626,35.1503784,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2021-08-30,PFPT#0,retrait à la dernière clôture,34.28447283,0.0005685048322909836,34.30396372,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2021-08-31,QTS#0,retrait à la dernière clôture,34.17131726,0.0002564760194920801,34.18008138,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2021-09-14,SPRT#0,retrait à la dernière clôture,15.97164824,0.0,15.97164824,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2021-11-19,XLRN#0,retrait à la dernière clôture,36.79594312,0.006993006993007089,37.05325741,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2021-12-13,KSU#0,retrait à la dernière clôture,34.02727419,0.0016412003133623454,34.08311976,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H04,liquid500,2022-01-28,RDS.A#0,retrait à la dernière clôture,38.66134414,0.0,38.66134414,,data/universe_clean/securities_dev.parquet,unknown
+H04,liquid500,2022-02-11,XLNX#0,retrait à la dernière clôture,28.9902306,0.0006895752103428521,29.01022155,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2022-02-16,VIAC#0,retrait à la dernière clôture,28.83590762,0.0,28.83590762,,data/universe_clean/securities_dev.parquet,renamed
+H04,liquid500,2022-02-22,VCRA#0,retrait à la dernière clôture,32.76106721,0.0015164918488563828,32.8107491,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-02-25,INFO#0,retrait à la dernière clôture,30.19203968,-0.004727170610441034,30.04931676,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2022-02-25,YNDX#0,retrait à la dernière clôture,12.58299086,-0.55,5.66234589,,data/universe_clean/securities_dev.parquet,unknown_distress
+H04,liquid500,2022-03-03,NUAN#0,retrait à la dernière clôture,31.62211055,0.0001786033220216865,31.62775837,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-03-24,CONE#0,retrait à la dernière clôture,31.6435064,0.001549358123063227,31.69253352,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-04-08,DISCA#0,retrait à la dernière clôture,31.90937032,0.0,31.90937032,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2022-05-20,ZNGA#0,retrait à la dernière clôture,29.59760018,0.0,29.59760018,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2022-06-07,CERN#0,retrait à la dernière clôture,29.40121536,0.0008428150021069225,29.42599515,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-06-21,PLAN#0,retrait à la dernière clôture,28.57212898,0.00031382394476708875,28.58109559,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-09-30,DRE#0,retrait à la dernière clôture,23.33579654,0.0012448132780082943,23.36484525,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2022-10-04,BHVN#0,achat empêché,0.0,,,,data/universe_clean/prices_dev.parquet,"alerte quotidienne, ouverture 7,30 $ et clôture 8,30 $"
+H04,liquid500,2022-10-04,GBT#0,retrait à la dernière clôture,26.84656503,0.00014600671630904394,26.85048481,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-10-11,NLSN#0,retrait à la dernière clôture,26.91961341,0.0007147962830593713,26.93885545,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-10-18,AVLR#0,retrait à la dernière clôture,27.10651915,0.00021394950791608913,27.11231858,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-10-27,TWTR#0,retrait à la dernière clôture,33.67087246,0.009310986964618184,33.98438151,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-11-21,ZEN#0,retrait à la dernière clôture,27.9146059,0.0002581311306142364,27.92181153,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-11-22,CLR#0,retrait à la dernière clôture,27.76750089,0.00013464386697181752,27.77123961,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2022-12-21,ABMD#0,retrait à la dernière clôture,29.47757635,0.0,29.47757635,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H04,liquid500,2023-02-27,COUP#0,retrait à la dernière clôture,31.51982376,0.0003705075954056891,31.53150209,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-03-09,SIVB#0,retrait à la dernière clôture,11.19562428,-1.0,0.0,,data/universe_clean/securities_dev.parquet,bankruptcy
+H04,liquid500,2023-04-28,FRCB#0,retrait à la dernière clôture,7.20345573,-1.0,0.0,,data/universe_clean/securities_dev.parquet,failed_bank
+H04,liquid500,2023-05-01,OSH#0,retrait à la dernière clôture,29.78748591,0.0,29.78748591,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-06-15,RXDX#1,retrait à la dernière clôture,29.61981211,0.0004001600640257674,29.63166478,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-07-10,ISEE#0,retrait à la dernière clôture,31.60181667,0.0012515644555692873,31.64136838,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-09-25,RETA#0,retrait à la dernière clôture,32.34374882,0.000812253423067899,32.37002014,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-10-05,HZNP#0,retrait à la dernière clôture,29.42664508,0.0017196904557179593,29.4772498,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-10-12,ATVI#0,retrait à la dernière clôture,29.60016517,0.00614276636305866,29.78199207,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-11-01,DEN#0,retrait à la dernière clôture,26.94704463,0.0008752537784795233,26.97063013,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2023-11-21,VMW#0,retrait à la dernière clôture,28.07303457,0.00014037057832694266,28.0769752,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-12-05,ABCM#0,retrait à la dernière clôture,32.09126051,0.00041684035014588616,32.10463744,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2023-12-13,SGEN#0,retrait à la dernière clôture,34.49367756,0.0011366617119874523,34.5328852,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2024-02-09,IMGN#0,retrait à la dernière clôture,36.04633082,0.0009606147934677622,36.08095746,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2024-03-15,KRTX#0,retrait à la dernière clôture,37.62912517,0.0005154170330170516,37.64851986,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2024-03-15,SPLK#0,retrait à la dernière clôture,36.18095472,0.0006373486297004405,36.2040146,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2024-05-02,PXD#0,retrait à la dernière clôture,35.41197046,0.0016764928417771774,35.47133837,,data/universe_clean/securities_dev.parquet,stock_merger
+H04,liquid500,2024-05-17,ALPN#0,retrait à la dernière clôture,35.58396385,0.0004617515776512704,35.6003948,,data/universe_clean/securities_dev.parquet,cash_merger
+H04,liquid500,2024-05-30,SWAV#0,retrait à la dernière clôture,35.92238618,0.0007468259895444529,35.94921395,,data/universe_clean/securities_dev.parquet,cash_merger
+H08,ml_rank,2018-02-06,ALDW#0,retrait à la dernière clôture,201.33878553,0.0,201.33878553,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H08,ml_rank,2018-11-29,EGN#0,retrait à la dernière clôture,186.92415842,0.0,186.92415842,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H08,ml_rank,2019-03-07,NTRI#0,retrait à la dernière clôture,182.47630273,0.0,182.47630273,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H08,ml_rank,2019-03-29,IDTI#0,retrait à la dernière clôture,186.18955789,0.0,186.18955789,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H08,ml_rank,2019-07-01,HF#0,retrait à la dernière clôture,188.40685876,0.0,188.40685876,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H08,ml_rank,2022-06-30,WLL#0,retrait à la dernière clôture,120.08739742,0.0,120.08739742,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H08,ml_rank,2022-09-30,DRE#0,retrait à la dernière clôture,133.89212942,0.0012448132780082943,134.05880012,,data/universe_clean/securities_dev.parquet,stock_merger
+H08,ml_rank,2022-12-28,MNRL#0,retrait à la dernière clôture,145.77612815,0.0,145.77612815,,data/universe_clean/securities_dev.parquet,stock_merger
+H08,ml_rank,2023-03-28,SGFY#0,retrait à la dernière clôture,171.42349259,0.0003279763857002571,171.47971545,,data/universe_clean/securities_dev.parquet,cash_merger
+H08,ml_rank,2023-04-03,APEN#0,retrait à la dernière clôture,162.78017662,0.0,162.78017662,,data/universe_clean/securities_dev.parquet,cash_merger
+H08,ml_rank,2023-07-10,ISEE#0,retrait à la dernière clôture,167.75108889,0.0012515644555692873,167.96104019,,data/universe_clean/securities_dev.parquet,cash_merger
+H08,ml_rank,2023-09-27,SYNH#0,retrait à la dernière clôture,165.86227361,0.00046533271288984324,165.93945475,,data/universe_clean/securities_dev.parquet,cash_merger
+H08,ml_rank,2024-03-15,SPLK#0,retrait à la dernière clôture,175.83802708,0.0006373486297004405,175.95009721,,data/universe_clean/securities_dev.parquet,cash_merger
+H08,ml_rank,2024-03-27,PGTI#0,retrait à la dernière clôture,175.81248882,0.000238151940938236,175.85435891,,data/universe_clean/securities_dev.parquet,cash_merger
+H08,ml_rank,2024-10-16,SQSP#0,retrait à la dernière clôture,196.12945451,-0.0015031135924414851,195.83464966,,data/universe_clean/securities_dev.parquet,cash_merger
+H08,ml_rank,2024-11-18,RCM#0,retrait à la dernière clôture,193.84087038,-0.0006988120195666747,193.70541205,,data/universe_clean/securities_dev.parquet,cash_merger
+H11,analysts,2018-06-04,GXP#0,retrait à la dernière clôture,50.90212353,0.0,50.90212353,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H11,analysts,2020-03-24,MFA#0,cible figée,15.59383651,,,0.00255132,data/universe_clean/prices_dev.parquet,"rapport ouverture 2,92 $ sur clôture 0,60 $ hors bande"
+H11,analysts,2020-06-03,APY#0,retrait à la dernière clôture,52.87782266,0.0,52.87782266,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H11,analysts,2020-11-06,BIIB#0,cible figée,50.7238687,,,0.00943854,data/universe_clean/prices_dev.parquet,séance non traitée
+H11,analysts,2021-10-01,COG#0,retrait à la dernière clôture,83.12449368,0.0,83.12449368,,data/universe_clean/securities_dev.parquet,renamed
+H11,analysts,2021-10-28,BXS#0,retrait à la dernière clôture,80.78963492,0.0,80.78963492,,data/universe_clean/securities_dev.parquet,renamed
+H11,analysts,2022-02-16,VIAC#0,retrait à la dernière clôture,57.55821628,0.0,57.55821628,,data/universe_clean/securities_dev.parquet,renamed
+H11,analysts,2022-02-25,HHR#0,retrait à la dernière clôture,60.62616663,-0.55,27.28177499,,data/universe_clean/securities_dev.parquet,unknown_distress
+H12,eps_growth,2018-03-23,LNCE#0,retrait à la dernière clôture,100.1062927,0.0,100.1062927,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2018-09-28,ANDV#0,retrait à la dernière clôture,108.98042752,0.0,108.98042752,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2018-11-28,AET#0,retrait à la dernière clôture,117.72236938,0.0,117.72236938,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2018-11-29,EGN#0,retrait à la dernière clôture,104.20223135,0.0,104.20223135,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2019-02-11,ATHN#0,retrait à la dernière clôture,103.7944145,0.0,103.7944145,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2019-05-02,ULTI#0,retrait à la dernière clôture,104.42995323,0.0,104.42995323,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2019-06-10,BMS#0,retrait à la dernière clôture,97.15927673,0.0,97.15927673,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2019-11-20,CELG#0,retrait à la dernière clôture,110.83573502,0.0,110.83573502,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2019-12-04,CBS#0,retrait à la dernière clôture,109.18073427,0.0,109.18073427,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2019-12-20,CRZO#0,retrait à la dernière clôture,128.39114652,0.0,128.39114652,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2020-11-16,MYL#0,retrait à la dernière clôture,111.93924207,-0.023021128981393857,109.36227434,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eps_growth,2020-12-18,GLIBA#0,retrait à la dernière clôture,116.05894316,0.0,116.05894316,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2021-02-26,ACIA#0,retrait à la dernière clôture,192.69193729,8.696408383346288e-05,192.70869457,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eps_growth,2021-06-03,CLGX#0,retrait à la dernière clôture,135.03553266,0.0,135.03553266,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eps_growth,2022-07-19,PSB#0,retrait à la dernière clôture,127.56238422,-0.027688860435339246,124.03032716,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eps_growth,2022-07-28,WBT#0,retrait à la dernière clôture,128.41713616,-0.0004164931278634043,128.36365131,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eps_growth,2022-08-02,MTOR#0,retrait à la dernière clôture,128.0217863,0.0,128.0217863,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eps_growth,2022-11-22,CLR#0,retrait à la dernière clôture,129.7359901,0.00013464386697181752,129.75345826,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eps_growth,2022-12-05,SWCH#0,retrait à la dernière clôture,125.69782984,0.0,125.69782984,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eps_growth,2022-12-21,ABMD#0,retrait à la dernière clôture,127.03136992,0.0,127.03136992,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eps_growth,2023-08-04,PDCE#0,retrait à la dernière clôture,131.24546119,0.004156831415030426,131.79102645,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eps_growth,2023-10-10,NATI#0,retrait à la dernière clôture,141.33146848,0.0003334444814939719,141.37859468,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eps_growth,2024-01-03,LTHM#0,retrait à la dernière clôture,161.81454081,0.0,161.81454081,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eps_sector,2018-09-28,ANDV#0,retrait à la dernière clôture,104.81236246,0.0,104.81236246,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eps_sector,2019-02-13,NFX#0,retrait à la dernière clôture,94.086474,0.0,94.086474,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eps_sector,2019-11-20,CELG#0,retrait à la dernière clôture,105.59896901,0.0,105.59896901,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eps_sector,2019-12-04,CBS#0,retrait à la dernière clôture,107.9668155,0.0,107.9668155,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eps_sector,2019-12-20,CRZO#0,retrait à la dernière clôture,126.96363806,0.0,126.96363806,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eps_sector,2020-04-02,RTN#0,retrait à la dernière clôture,60.93751572,0.0,60.93751572,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eps_sector,2020-11-16,MYL#0,retrait à la dernière clôture,100.62670589,-0.023021128981393857,98.31016552,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eps_sector,2020-12-18,GLIBA#0,retrait à la dernière clôture,105.88005045,0.0,105.88005045,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eps_sector,2021-06-03,CLGX#0,retrait à la dernière clôture,129.56722409,0.0,129.56722409,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eps_sector,2022-02-16,VIAC#0,retrait à la dernière clôture,130.99764873,0.0,130.99764873,,data/universe_clean/securities_dev.parquet,renamed
+H13,eps_sector,2022-08-02,MTOR#0,retrait à la dernière clôture,124.1097507,0.0,124.1097507,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eps_sector,2022-11-22,CLR#0,retrait à la dernière clôture,123.64890969,0.00013464386697181752,123.66555825,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eps_sector,2022-12-05,SWCH#0,retrait à la dernière clôture,120.5648542,0.0,120.5648542,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eps_sector,2023-05-10,SICP#0,retrait à la dernière clôture,20.25644732,-0.55,9.11540129,,data/universe_clean/securities_dev.parquet,unknown_distress
+H13,eps_sector,2023-08-04,PDCE#0,retrait à la dernière clôture,126.11374668,0.004156831415030426,126.63798026,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eps_sector,2024-01-03,LTHM#0,retrait à la dernière clôture,156.13228171,0.0,156.13228171,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eps_sector,2024-06-27,AIRC#0,retrait à la dernière clôture,156.54949293,0.0010235414534287557,156.70972782,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2018-03-06,SNI#0,retrait à la dernière clôture,15.21802903,0.0,15.21802903,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-03-23,LNCE#0,retrait à la dernière clôture,15.19095832,0.0,15.19095832,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-04-16,DST#0,retrait à la dernière clôture,15.29991938,0.0,15.29991938,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-06-04,WR#0,retrait à la dernière clôture,16.13392241,0.0,16.13392241,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-06-06,MON#0,retrait à la dernière clôture,16.51343939,0.0,16.51343939,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-06-14,TWX#0,retrait à la dernière clôture,17.36038433,0.0,17.36038433,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-07-18,FNGN#0,retrait à la dernière clôture,16.60779148,0.0,16.60779148,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-08-21,DCT#0,retrait à la dernière clôture,16.66636584,0.0,16.66636584,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-08-31,ILG#0,retrait à la dernière clôture,16.28491891,0.0,16.28491891,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-09-28,ANDV#0,retrait à la dernière clôture,17.25613064,0.0,17.25613064,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-10-30,PX#0,retrait à la dernière clôture,18.44661944,0.0,18.44661944,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-11-02,CA#0,retrait à la dernière clôture,17.73387202,0.0,17.73387202,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-11-14,KMG#0,retrait à la dernière clôture,17.26554538,0.0,17.26554538,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-11-15,LPNT#0,retrait à la dernière clôture,17.63884897,0.0,17.63884897,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-11-26,COL#0,retrait à la dernière clôture,18.19297257,0.0,18.19297257,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-11-28,AET#0,retrait à la dernière clôture,18.64034333,0.0,18.64034333,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-11-29,EGN#0,retrait à la dernière clôture,16.49954361,0.0,16.49954361,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-11-30,LHO#0,retrait à la dernière clôture,16.0150813,0.0,16.0150813,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2018-12-20,ESRX#0,retrait à la dernière clôture,14.80560909,0.0,14.80560909,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-02-11,ATHN#0,retrait à la dernière clôture,16.42903839,0.0,16.42903839,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-02-13,NFX#0,retrait à la dernière clôture,15.40707078,0.0,15.40707078,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-03-13,ESL#0,retrait à la dernière clôture,15.92194845,0.0,15.92194845,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-04-03,ARRS#0,retrait à la dernière clôture,15.84174875,0.0,15.84174875,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-04-16,ELLI#0,retrait à la dernière clôture,15.77050596,0.0,15.77050596,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-05-02,ULTI#0,retrait à la dernière clôture,15.83219053,0.0,15.83219053,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-06-10,BMS#0,retrait à la dernière clôture,15.69264656,0.0,15.69264656,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-06-28,LLL#0,retrait à la dernière clôture,15.6412341,0.0,15.6412341,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-07-08,RHT#0,retrait à la dernière clôture,16.04147839,0.0,16.04147839,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-07-26,FDC#0,retrait à la dernière clôture,20.07522448,0.0,20.07522448,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-09-17,TSS#0,retrait à la dernière clôture,16.2662544,0.0,16.2662544,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-09-18,TRCO#0,retrait à la dernière clôture,16.71148629,0.0,16.71148629,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-10-28,MDSO#0,retrait à la dernière clôture,16.80100497,0.0,16.80100497,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-11-20,CELG#0,retrait à la dernière clôture,18.60128253,0.0,18.60128253,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-12-04,CBS#0,retrait à la dernière clôture,18.4039827,0.0,18.4039827,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-12-04,VIAB#0,retrait à la dernière clôture,18.28081941,0.0,18.28081941,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-12-20,CRZO#0,retrait à la dernière clôture,21.64217392,0.0,21.64217392,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2019-12-27,GWR#0,retrait à la dernière clôture,17.80540018,0.0,17.80540018,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2020-01-23,WCG#0,retrait à la dernière clôture,19.46307206,0.0,19.46307206,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2020-04-02,RTN#0,retrait à la dernière clôture,9.80781671,0.0,9.80781671,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2020-04-15,CY#0,retrait à la dernière clôture,16.73599733,0.0012594458438288658,16.75707541,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2020-04-24,MLNX#0,retrait à la dernière clôture,16.8138589,0.0008807750820722937,16.82866813,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2020-05-28,WBC#0,retrait à la dernière clôture,16.30091812,0.00029312619082499936,16.30569635,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2020-06-29,TECD#0,retrait à la dernière clôture,17.26394137,0.0006901311249136732,17.27585576,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2020-10-01,ETFC#0,retrait à la dernière clôture,18.84271006,0.0008451481932600924,18.85863494,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2020-10-05,AMTD#0,retrait à la dernière clôture,21.58909069,0.0015481110833124312,21.62251301,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2020-11-16,MYL#0,retrait à la dernière clôture,21.3597714,-0.023021128981393857,20.86804535,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2020-12-14,DNKN#0,retrait à la dernière clôture,24.0139132,0.00018782870022526765,24.0184237,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2020-12-18,GLIBA#0,retrait à la dernière clôture,23.78851688,0.0,23.78851688,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2020-12-23,HDS#0,retrait à la dernière clôture,24.06378663,0.0001786033220216865,24.0680845,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2021-01-06,TIF#0,retrait à la dernière clôture,24.00156419,0.00030427506465846577,24.00886726,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2021-02-26,ACIA#0,retrait à la dernière clôture,39.49592577,8.696408383346288e-05,39.4993605,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2021-02-26,EV#0,retrait à la dernière clôture,27.47226756,0.00025004789927485227,27.47913694,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H12,eligible_eps,2021-04-14,VAR#0,retrait à la dernière clôture,27.67410577,0.0024284181397187243,27.74131007,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2021-04-21,RP#0,retrait à la dernière clôture,27.96422545,0.0003381424706943026,27.97368134,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2021-05-13,FLIR#0,retrait à la dernière clôture,29.20123656,0.0009703174049529029,29.22957102,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H12,eligible_eps,2021-06-03,CLGX#0,retrait à la dernière clôture,28.38167023,0.0,28.38167023,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2021-06-30,PRAH#0,retrait à la dernière clôture,27.29032019,0.00035031172447186343,27.2998803,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H12,eligible_eps,2021-07-20,ALXN#0,retrait à la dernière clôture,29.41908907,-0.0014672767123289354,29.37592312,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H12,eligible_eps,2021-08-25,MXIM#0,retrait à la dernière clôture,28.72637408,0.0017452006980802626,28.77650736,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2021-10-04,STMP#0,retrait à la dernière clôture,30.67165757,0.001183216528624742,30.70794878,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2021-12-10,HRC#0,retrait à la dernière clôture,30.510573,0.0002564760194920801,30.51839823,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2021-12-13,KSU#0,retrait à la dernière clôture,31.0327013,0.0016412003133623454,31.08363218,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H12,eligible_eps,2022-02-11,XLNX#0,retrait à la dernière clôture,27.42886159,0.0006895752103428521,27.44777586,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2022-02-16,VIAC#0,retrait à la dernière clôture,30.49109012,0.0,30.49109012,,data/universe_clean/securities_dev.parquet,renamed
+H12,eligible_eps,2022-03-24,CONE#0,retrait à la dernière clôture,26.74937777,0.001549358123063227,26.79082213,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-04-01,PBCT#0,retrait à la dernière clôture,26.28364688,0.0010242143225140943,26.31056696,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2022-06-07,CERN#0,retrait à la dernière clôture,24.81458306,0.0008428150021069225,24.83549716,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-06-10,REGI#0,retrait à la dernière clôture,24.88311637,0.0,24.88311637,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-07-05,CDK#0,retrait à la dernière clôture,24.98656583,0.0020087655222791323,25.03675798,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-07-19,PSB#0,retrait à la dernière clôture,24.97972675,-0.027688860435339246,24.28806659,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-07-28,WBT#0,retrait à la dernière clôture,25.14710737,-0.0004164931278634043,25.13663377,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-08-02,MTOR#0,retrait à la dernière clôture,25.06968853,0.0,25.06968853,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-09-29,CTXS#0,retrait à la dernière clôture,23.52664541,0.0009624639076033503,23.54928896,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-10-11,NLSN#0,retrait à la dernière clôture,23.40650791,0.0007147962830593713,23.4232388,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-10-18,Y#0,retrait à la dernière clôture,23.51059661,0.00027129359865063485,23.51697488,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-11-22,CLR#0,retrait à la dernière clôture,24.9343361,0.00013464386697181752,24.93769335,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-12-05,SWCH#0,retrait à la dernière clôture,23.30380181,0.0,23.30380181,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2022-12-21,ABMD#0,retrait à la dernière clôture,23.55103403,0.0,23.55103403,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H12,eligible_eps,2023-02-21,LHCG#0,retrait à la dernière clôture,24.47192501,0.0011188975914258048,24.49930659,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-03-09,SIVB#0,retrait à la dernière clôture,8.65338576,-1.0,0.0,,data/universe_clean/securities_dev.parquet,bankruptcy
+H12,eligible_eps,2023-03-20,IAA#0,retrait à la dernière clôture,22.20958607,0.03475417397844072,22.98146188,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H12,eligible_eps,2023-03-24,AIMC#0,retrait à la dernière clôture,22.73814569,0.00032268473701191347,22.74548294,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-05-10,SICP#0,retrait à la dernière clôture,3.66625227,-0.55,1.64981352,,data/universe_clean/securities_dev.parquet,unknown_distress
+H12,eligible_eps,2023-05-23,AQUA#0,retrait à la dernière clôture,23.62521258,0.0021491579791499404,23.6759869,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2023-07-19,LSI#0,retrait à la dernière clôture,23.64851068,0.0016468820435764364,23.68745699,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2023-07-27,AJRD#0,retrait à la dernière clôture,23.90662752,0.00017244352474565794,23.91075006,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-07-31,UNVR#0,retrait à la dernière clôture,22.74038177,0.00027670171555049805,22.74667407,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-08-04,PDCE#0,retrait à la dernière clôture,23.72472046,0.004156831415030426,23.82334012,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2023-09-01,BKI#0,retrait à la dernière clôture,30.09525838,0.0014125064677930066,30.13776813,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-09-27,SYNH#0,retrait à la dernière clôture,24.24796342,0.00046533271288984324,24.25924679,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-09-27,TRTN#0,retrait à la dernière clôture,23.12506752,-0.31350144563167814,15.87532542,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-10-05,HZNP#0,retrait à la dernière clôture,24.27747445,0.0017196904557179593,24.31922419,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-10-10,NATI#0,retrait à la dernière clôture,24.14879825,0.0003334444814939719,24.15685053,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-10-12,ATVI#0,retrait à la dernière clôture,24.76028489,0.00614276636305866,24.91238154,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2023-11-01,DEN#0,retrait à la dernière clôture,22.81071098,0.0008752537784795233,22.83067614,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2023-11-21,VMW#0,retrait à la dernière clôture,21.22811402,0.00014037057832694266,21.23109382,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2024-01-03,LTHM#0,retrait à la dernière clôture,28.40286574,0.0,28.40286574,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2024-01-22,SRC#0,retrait à la dernière clôture,24.84538589,0.0009917277239421818,24.87002575,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2024-04-18,MDC#0,retrait à la dernière clôture,26.13651667,0.0003175611305177295,26.14481661,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2024-05-02,PXD#0,retrait à la dernière clôture,29.56416092,0.0016764928417771774,29.61372502,,data/universe_clean/securities_dev.parquet,stock_merger
+H12,eligible_eps,2024-05-30,SWAV#0,retrait à la dernière clôture,33.01987611,0.0007468259895444529,33.04453621,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2024-06-27,AIRC#0,retrait à la dernière clôture,26.76634643,0.0010235414534287557,26.7937429,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2024-07-01,WIRE#0,retrait à la dernière clôture,26.65486907,0.0005520287054927575,26.66958332,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2024-07-24,HIBB#0,retrait à la dernière clôture,26.81235686,0.00011429877700308566,26.81542148,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2024-11-01,SRCL#0,retrait à la dernière clôture,28.47059952,0.00032268473701191347,28.47978654,,data/universe_clean/securities_dev.parquet,cash_merger
+H12,eligible_eps,2024-11-21,MRO#0,retrait à la dernière clôture,27.84960741,-0.0005429071803852992,27.83448766,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2018-03-06,SNI#0,retrait à la dernière clôture,15.21802903,0.0,15.21802903,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-03-23,LNCE#0,retrait à la dernière clôture,15.19095832,0.0,15.19095832,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-04-16,DST#0,retrait à la dernière clôture,15.29991938,0.0,15.29991938,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-06-04,WR#0,retrait à la dernière clôture,16.13392241,0.0,16.13392241,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-06-06,MON#0,retrait à la dernière clôture,16.51343939,0.0,16.51343939,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-06-14,TWX#0,retrait à la dernière clôture,17.36038433,0.0,17.36038433,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-07-18,FNGN#0,retrait à la dernière clôture,16.60779148,0.0,16.60779148,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-08-21,DCT#0,retrait à la dernière clôture,16.66636584,0.0,16.66636584,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-08-31,ILG#0,retrait à la dernière clôture,16.28491891,0.0,16.28491891,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-09-28,ANDV#0,retrait à la dernière clôture,17.25613064,0.0,17.25613064,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-10-30,PX#0,retrait à la dernière clôture,18.44661944,0.0,18.44661944,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-11-02,CA#0,retrait à la dernière clôture,17.73387202,0.0,17.73387202,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-11-14,KMG#0,retrait à la dernière clôture,17.26554538,0.0,17.26554538,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-11-15,LPNT#0,retrait à la dernière clôture,17.63884897,0.0,17.63884897,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-11-26,COL#0,retrait à la dernière clôture,18.19297257,0.0,18.19297257,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-11-28,AET#0,retrait à la dernière clôture,18.64034333,0.0,18.64034333,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-11-29,EGN#0,retrait à la dernière clôture,16.49954361,0.0,16.49954361,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-11-30,LHO#0,retrait à la dernière clôture,16.0150813,0.0,16.0150813,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2018-12-20,ESRX#0,retrait à la dernière clôture,14.80560909,0.0,14.80560909,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-02-11,ATHN#0,retrait à la dernière clôture,16.42903839,0.0,16.42903839,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-02-13,NFX#0,retrait à la dernière clôture,15.40707078,0.0,15.40707078,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-03-13,ESL#0,retrait à la dernière clôture,15.92194845,0.0,15.92194845,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-04-03,ARRS#0,retrait à la dernière clôture,15.84174875,0.0,15.84174875,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-04-16,ELLI#0,retrait à la dernière clôture,15.77050596,0.0,15.77050596,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-05-02,ULTI#0,retrait à la dernière clôture,15.83219053,0.0,15.83219053,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-06-10,BMS#0,retrait à la dernière clôture,15.69264656,0.0,15.69264656,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-06-28,LLL#0,retrait à la dernière clôture,15.6412341,0.0,15.6412341,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-07-08,RHT#0,retrait à la dernière clôture,16.04147839,0.0,16.04147839,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-07-26,FDC#0,retrait à la dernière clôture,20.07522448,0.0,20.07522448,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-09-17,TSS#0,retrait à la dernière clôture,16.2662544,0.0,16.2662544,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-09-18,TRCO#0,retrait à la dernière clôture,16.71148629,0.0,16.71148629,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-10-28,MDSO#0,retrait à la dernière clôture,16.80100497,0.0,16.80100497,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-11-20,CELG#0,retrait à la dernière clôture,18.60128253,0.0,18.60128253,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-12-04,CBS#0,retrait à la dernière clôture,18.4039827,0.0,18.4039827,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-12-04,VIAB#0,retrait à la dernière clôture,18.28081941,0.0,18.28081941,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-12-20,CRZO#0,retrait à la dernière clôture,21.64217392,0.0,21.64217392,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2019-12-27,GWR#0,retrait à la dernière clôture,17.80540018,0.0,17.80540018,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2020-01-23,WCG#0,retrait à la dernière clôture,19.46307206,0.0,19.46307206,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2020-04-02,RTN#0,retrait à la dernière clôture,9.80781671,0.0,9.80781671,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2020-04-15,CY#0,retrait à la dernière clôture,16.73599733,0.0012594458438288658,16.75707541,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2020-04-24,MLNX#0,retrait à la dernière clôture,16.8138589,0.0008807750820722937,16.82866813,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2020-05-28,WBC#0,retrait à la dernière clôture,16.30091812,0.00029312619082499936,16.30569635,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2020-06-29,TECD#0,retrait à la dernière clôture,17.26394137,0.0006901311249136732,17.27585576,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2020-10-01,ETFC#0,retrait à la dernière clôture,18.84271006,0.0008451481932600924,18.85863494,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2020-10-05,AMTD#0,retrait à la dernière clôture,21.58909069,0.0015481110833124312,21.62251301,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2020-11-16,MYL#0,retrait à la dernière clôture,21.3597714,-0.023021128981393857,20.86804535,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2020-12-14,DNKN#0,retrait à la dernière clôture,24.0139132,0.00018782870022526765,24.0184237,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2020-12-18,GLIBA#0,retrait à la dernière clôture,23.78851688,0.0,23.78851688,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2020-12-23,HDS#0,retrait à la dernière clôture,24.06378663,0.0001786033220216865,24.0680845,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2021-01-06,TIF#0,retrait à la dernière clôture,24.00156419,0.00030427506465846577,24.00886726,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2021-02-26,ACIA#0,retrait à la dernière clôture,39.49592577,8.696408383346288e-05,39.4993605,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2021-02-26,EV#0,retrait à la dernière clôture,27.47226756,0.00025004789927485227,27.47913694,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H13,eligible_sector,2021-04-14,VAR#0,retrait à la dernière clôture,27.67410577,0.0024284181397187243,27.74131007,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2021-04-21,RP#0,retrait à la dernière clôture,27.96422545,0.0003381424706943026,27.97368134,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2021-05-13,FLIR#0,retrait à la dernière clôture,29.20123656,0.0009703174049529029,29.22957102,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H13,eligible_sector,2021-06-03,CLGX#0,retrait à la dernière clôture,28.38167023,0.0,28.38167023,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2021-06-30,PRAH#0,retrait à la dernière clôture,27.29032019,0.00035031172447186343,27.2998803,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H13,eligible_sector,2021-07-20,ALXN#0,retrait à la dernière clôture,29.41908907,-0.0014672767123289354,29.37592312,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H13,eligible_sector,2021-08-25,MXIM#0,retrait à la dernière clôture,28.72637408,0.0017452006980802626,28.77650736,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2021-10-04,STMP#0,retrait à la dernière clôture,30.67165757,0.001183216528624742,30.70794878,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2021-12-10,HRC#0,retrait à la dernière clôture,30.510573,0.0002564760194920801,30.51839823,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2021-12-13,KSU#0,retrait à la dernière clôture,31.0327013,0.0016412003133623454,31.08363218,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H13,eligible_sector,2022-02-11,XLNX#0,retrait à la dernière clôture,27.42886159,0.0006895752103428521,27.44777586,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2022-02-16,VIAC#0,retrait à la dernière clôture,30.49109012,0.0,30.49109012,,data/universe_clean/securities_dev.parquet,renamed
+H13,eligible_sector,2022-03-24,CONE#0,retrait à la dernière clôture,26.74937777,0.001549358123063227,26.79082213,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-04-01,PBCT#0,retrait à la dernière clôture,26.28364688,0.0010242143225140943,26.31056696,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2022-06-07,CERN#0,retrait à la dernière clôture,24.81458306,0.0008428150021069225,24.83549716,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-06-10,REGI#0,retrait à la dernière clôture,24.88311637,0.0,24.88311637,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-07-05,CDK#0,retrait à la dernière clôture,24.98656583,0.0020087655222791323,25.03675798,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-07-19,PSB#0,retrait à la dernière clôture,24.97972675,-0.027688860435339246,24.28806659,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-07-28,WBT#0,retrait à la dernière clôture,25.14710737,-0.0004164931278634043,25.13663377,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-08-02,MTOR#0,retrait à la dernière clôture,25.06968853,0.0,25.06968853,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-09-29,CTXS#0,retrait à la dernière clôture,23.52664541,0.0009624639076033503,23.54928896,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-10-11,NLSN#0,retrait à la dernière clôture,23.40650791,0.0007147962830593713,23.4232388,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-10-18,Y#0,retrait à la dernière clôture,23.51059661,0.00027129359865063485,23.51697488,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-11-22,CLR#0,retrait à la dernière clôture,24.9343361,0.00013464386697181752,24.93769335,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-12-05,SWCH#0,retrait à la dernière clôture,23.30380181,0.0,23.30380181,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2022-12-21,ABMD#0,retrait à la dernière clôture,23.55103403,0.0,23.55103403,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H13,eligible_sector,2023-02-21,LHCG#0,retrait à la dernière clôture,24.47192501,0.0011188975914258048,24.49930659,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-03-09,SIVB#0,retrait à la dernière clôture,8.65338576,-1.0,0.0,,data/universe_clean/securities_dev.parquet,bankruptcy
+H13,eligible_sector,2023-03-20,IAA#0,retrait à la dernière clôture,22.20958607,0.03475417397844072,22.98146188,,data/universe_clean/securities_dev.parquet,stock_and_cash_merger
+H13,eligible_sector,2023-03-24,AIMC#0,retrait à la dernière clôture,22.73814569,0.00032268473701191347,22.74548294,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-05-10,SICP#0,retrait à la dernière clôture,3.66625227,-0.55,1.64981352,,data/universe_clean/securities_dev.parquet,unknown_distress
+H13,eligible_sector,2023-05-23,AQUA#0,retrait à la dernière clôture,23.62521258,0.0021491579791499404,23.6759869,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2023-07-19,LSI#0,retrait à la dernière clôture,23.64851068,0.0016468820435764364,23.68745699,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2023-07-27,AJRD#0,retrait à la dernière clôture,23.90662752,0.00017244352474565794,23.91075006,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-07-31,UNVR#0,retrait à la dernière clôture,22.74038177,0.00027670171555049805,22.74667407,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-08-04,PDCE#0,retrait à la dernière clôture,23.72472046,0.004156831415030426,23.82334012,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2023-09-01,BKI#0,retrait à la dernière clôture,30.09525838,0.0014125064677930066,30.13776813,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-09-27,SYNH#0,retrait à la dernière clôture,24.24796342,0.00046533271288984324,24.25924679,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-09-27,TRTN#0,retrait à la dernière clôture,23.12506752,-0.31350144563167814,15.87532542,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-10-05,HZNP#0,retrait à la dernière clôture,24.27747445,0.0017196904557179593,24.31922419,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-10-10,NATI#0,retrait à la dernière clôture,24.14879825,0.0003334444814939719,24.15685053,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-10-12,ATVI#0,retrait à la dernière clôture,24.76028489,0.00614276636305866,24.91238154,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2023-11-01,DEN#0,retrait à la dernière clôture,22.81071098,0.0008752537784795233,22.83067614,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2023-11-21,VMW#0,retrait à la dernière clôture,21.22811402,0.00014037057832694266,21.23109382,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2024-01-03,LTHM#0,retrait à la dernière clôture,28.40286574,0.0,28.40286574,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2024-01-22,SRC#0,retrait à la dernière clôture,24.84538589,0.0009917277239421818,24.87002575,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2024-04-18,MDC#0,retrait à la dernière clôture,26.13651667,0.0003175611305177295,26.14481661,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2024-05-02,PXD#0,retrait à la dernière clôture,29.56416092,0.0016764928417771774,29.61372502,,data/universe_clean/securities_dev.parquet,stock_merger
+H13,eligible_sector,2024-05-30,SWAV#0,retrait à la dernière clôture,33.01987611,0.0007468259895444529,33.04453621,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2024-06-27,AIRC#0,retrait à la dernière clôture,26.76634643,0.0010235414534287557,26.7937429,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2024-07-01,WIRE#0,retrait à la dernière clôture,26.65486907,0.0005520287054927575,26.66958332,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2024-07-24,HIBB#0,retrait à la dernière clôture,26.81235686,0.00011429877700308566,26.81542148,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2024-11-01,SRCL#0,retrait à la dernière clôture,28.51234788,0.00032268473701191347,28.52154838,,data/universe_clean/securities_dev.parquet,cash_merger
+H13,eligible_sector,2024-11-21,MRO#0,retrait à la dernière clôture,27.89044517,-0.0005429071803852992,27.87530325,,data/universe_clean/securities_dev.parquet,stock_merger
+H05,low_pe,2019-02-13,NFX#0,retrait à la dernière clôture,169.2805811,0.0,169.2805811,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H05,low_pe,2019-12-04,CBS#0,retrait à la dernière clôture,179.89292958,0.0,179.89292958,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H05,low_pe,2019-12-04,VIAB#0,retrait à la dernière clôture,178.68904857,0.0,178.68904857,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H05,low_pe,2020-12-18,GLIBA#0,retrait à la dernière clôture,159.18253722,0.0,159.18253722,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H05,low_pe,2021-04-14,MIK#0,retrait à la dernière clôture,208.46248447,0.001365498406918686,208.74713966,,data/universe_clean/securities_dev.parquet,cash_merger
+H05,low_pe,2021-07-22,HOME#0,retrait à la dernière clôture,219.95469976,0.0002703433360367047,220.01416305,,data/universe_clean/securities_dev.parquet,cash_merger
+H05,low_pe,2022-02-16,VIAC#0,retrait à la dernière clôture,201.97569285,0.0,201.97569285,,data/universe_clean/securities_dev.parquet,renamed
+H05,low_pe,2023-08-04,PDCE#0,retrait à la dernière clôture,245.07577577,0.004156831415030426,246.09451445,,data/universe_clean/securities_dev.parquet,stock_merger
+H17,model,2024-03-01,CPSI#0,retrait à la dernière clôture,203.23035976,0.0,203.23035976,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2023-01-04,POSH#0,retrait à la dernière clôture,3.37393098,0.0,3.37393098,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-01-04,SPNE#0,retrait à la dernière clôture,3.64318458,-0.006814675052410624,3.61835746,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-01-06,LPI#0,retrait à la dernière clôture,3.44438609,0.0,3.44438609,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2023-01-10,IMGO#0,retrait à la dernière clôture,3.37579595,-0.00027770063871146444,3.37485849,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-01-11,USER#0,retrait à la dernière clôture,3.3720461,0.0,3.3720461,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-01-12,SWIR#0,retrait à la dernière clôture,3.61590688,0.00032268473701191347,3.61707368,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-01-19,AVEO#0,retrait à la dernière clôture,3.38106227,0.0,3.38106227,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-01-23,BNFT#0,retrait à la dernière clôture,3.38494112,0.0,3.38494112,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-01-23,TTM#0,retrait à la dernière clôture,3.65401892,0.0,3.65401892,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,monthly_all,2023-01-30,MFGP#0,retrait à la dernière clôture,3.45741436,0.0,3.45741436,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,monthly_all,2023-01-31,KNBE#0,retrait à la dernière clôture,3.38701483,0.0004017677782242046,3.38837562,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-01-31,PFHD#0,retrait à la dernière clôture,3.39814002,0.007198987783595179,3.42260319,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-01-31,SJI#0,retrait à la dernière clôture,3.43777243,-0.0024937655860349794,3.42919943,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-02-02,STOR#0,retrait à la dernière clôture,3.73946193,0.0012418503570319483,3.74410578,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-02-02,ZNH#0,retrait à la dernière clôture,3.73949245,0.0,3.73949245,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,monthly_all,2023-02-17,WEBR#0,retrait à la dernière clôture,3.69062671,-0.008620689655172264,3.65881097,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-02-21,LHCG#0,retrait à la dernière clôture,4.00072541,0.0011188975914258048,4.00520181,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-02-21,ONEM#0,retrait à la dernière clôture,3.85291176,0.09289617486338808,4.21083252,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-02-21,PAYA#0,retrait à la dernière clôture,3.74446731,0.0010266940451744144,3.74831173,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-02-23,CINC#0,retrait à la dernière clôture,3.76003117,0.0,3.76003117,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-02-27,COUP#0,retrait à la dernière clôture,3.78834566,0.0003705075954056891,3.78974927,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-02-28,COWN#0,retrait à la dernière clôture,3.7599154,0.0002564760194920801,3.76087973,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-02-28,RFP#0,retrait à la dernière clôture,3.76812747,0.0,3.76812747,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-02-28,UMPQ#0,retrait à la dernière clôture,3.50819969,0.003008720271800769,3.51875488,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-03-01,OPNT#0,retrait à la dernière clôture,3.8487226,0.0,3.8487226,,data/remaining/monthly/exits.parquet,merger_terms_unknown
+H17 et H18,monthly_all,2023-03-02,ALBO#0,retrait à la dernière clôture,3.50277566,0.0,3.50277566,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-03-03,CNCE#0,retrait à la dernière clôture,3.55378748,0.0,3.55378748,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-03-06,CAJ#0,retrait à la dernière clôture,3.59888366,0.0,3.59888366,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,monthly_all,2023-03-08,FSTX#0,retrait à la dernière clôture,4.56176762,0.0,4.56176762,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-03-09,MYOV#0,retrait à la dernière clôture,3.56360004,0.000741289844329085,3.5662417,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-03-09,SIVB#0,retrait à la dernière clôture,1.36670678,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,monthly_all,2023-03-10,SBNY#0,retrait à la dernière clôture,2.34184396,-1.0,0.0,,data/remaining/monthly/exits.parquet,failed_bank
+H17 et H18,monthly_all,2023-03-17,AAWW#0,retrait à la dernière clôture,3.62704792,0.0001951600312255497,3.62775577,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-03-17,MCG#0,retrait à la dernière clôture,3.82378421,0.0,3.82378421,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2023-03-20,IAA#0,retrait à la dernière clôture,3.50775901,0.03475417397844072,3.62966828,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-03-23,EVOP#0,retrait à la dernière clôture,3.57912711,0.0002942041776992088,3.58018011,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-03-24,AIMC#0,retrait à la dernière clôture,3.59123917,0.00032268473701191347,3.59239801,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-03-27,ATCO#0,retrait à la dernière clôture,3.61596841,0.0012919896640826156,3.6206402,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-03-28,SGFY#0,retrait à la dernière clôture,3.77787454,0.0003279763857002571,3.77911359,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-03-29,DCT#1,retrait à la dernière clôture,3.57734966,0.0005265929436546468,3.57923347,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-03-30,STAR#0,retrait à la dernière clôture,3.72821682,-0.3755176933158584,2.32820544,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-03-31,AUY#0,retrait à la dernière clôture,4.03081883,-0.5028444444444444,2.00394398,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-04-03,APEN#0,retrait à la dernière clôture,3.58739094,0.0,3.58739094,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-04-03,SJR#0,retrait à la dernière clôture,3.73817312,-0.010075700463883286,3.70050841,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-04-18,ATCX#0,retrait à la dernière clôture,3.48705071,0.0,3.48705071,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-04-26,PRVB#0,retrait à la dernière clôture,3.56999959,0.0008006405124099114,3.57285787,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-04-27,CSII#0,retrait à la dernière clôture,3.49202399,0.0,3.49202399,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-04-27,NESR#0,retrait à la dernière clôture,1.77663462,0.0,1.77663462,,data/remaining/monthly/exits.parquet,relisted
+H17 et H18,monthly_all,2023-04-28,FRCB#0,retrait à la dernière clôture,0.84415448,-1.0,0.0,,data/remaining/monthly/exits.parquet,failed_bank
+H17 et H18,monthly_all,2023-05-01,OSH#0,retrait à la dernière clôture,3.49071898,0.0,3.49071898,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-05-02,MAXR#0,retrait à la dernière clôture,3.47547149,0.00018871485185889547,3.47612736,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-05-11,SUMO#0,retrait à la dernière clôture,3.47770407,0.0008305647840531893,3.48059253,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-05-12,TA#0,retrait à la dernière clôture,3.47037676,0.0,3.47037676,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-05-22,ABBNY#0,retrait à la dernière clôture,3.60592241,0.0,3.60592241,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2023-05-23,AQUA#0,retrait à la dernière clôture,3.49795767,0.0021491579791499404,3.50547534,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-05-31,KBAL#0,retrait à la dernière clôture,3.47481561,0.013802195121951133,3.5227757,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-05-31,MGI#0,retrait à la dernière clôture,4.04965255,0.0009099181073703999,4.05333741,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-05-31,MNTV#0,retrait à la dernière clôture,3.49701891,0.0010582010582012025,3.50071946,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-12,HSKA#0,retrait à la dernière clôture,3.49720403,8.334027835665836e-05,3.49749549,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-13,RUTH#0,retrait à la dernière clôture,3.49474984,0.00046533271288984324,3.49637606,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-14,CVT#1,retrait à la dernière clôture,3.50340356,-0.0023474178403755097,3.4951796,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-14,DCP#0,retrait à la dernière clôture,3.49815815,0.001439194051331416,3.50319267,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-15,RXDX#1,retrait à la dernière clôture,3.51368691,0.0004001600640257674,3.51509295,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-16,HSC#0,retrait à la dernière clôture,3.68651454,0.0,3.68651454,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2023-06-16,ROCC#1,retrait à la dernière clôture,3.38560119,-0.0011262343207898429,3.38178821,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-06-23,CTIC#0,retrait à la dernière clôture,3.50856284,0.0011001100110010764,3.51242264,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-27,XM#1,retrait à la dernière clôture,3.50859703,0.0005512679162071876,3.51053121,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-28,BLU#0,retrait à la dernière clôture,3.50979155,0.0006784260515604323,3.51217269,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-28,INDT#0,retrait à la dernière clôture,3.51199686,0.00014927601134506752,3.51252112,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-06-30,USX#0,retrait à la dernière clôture,3.52180279,0.0016286644951140072,3.52753863,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-07-05,DSEY#0,retrait à la dernière clôture,3.61513913,0.0011918951132299238,3.619448,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-07-10,ISEE#0,retrait à la dernière clôture,3.65632426,0.0012515644555692873,3.66090038,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-07-12,GLOP#0,retrait à la dernière clôture,3.6150043,-0.3777520278099653,2.2494291,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-07-19,LSI#0,retrait à la dernière clôture,3.60284443,0.0016468820435764364,3.60877789,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-07-27,AJRD#0,retrait à la dernière clôture,3.81097833,0.00017244352474565794,3.81163551,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-07-31,UNVR#0,retrait à la dernière clôture,3.65049254,0.00027670171555049805,3.65150264,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-08-04,PDCE#0,retrait à la dernière clôture,3.74627504,0.004156831415030426,3.76184767,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-08-08,DICE#0,retrait à la dernière clôture,3.82017815,0.009463722397476504,3.85633125,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-08-10,KDNY#0,retrait à la dernière clôture,3.79328091,-0.009655855409754888,3.75665354,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-08-17,ARNC#0,retrait à la dernière clôture,3.79876188,0.0003334444814939719,3.80002856,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-08-17,UBA#0,retrait à la dernière clôture,3.54345763,0.0,3.54345763,,data/remaining/monthly/exits.parquet,merger_terms_unknown
+H17 et H18,monthly_all,2023-08-18,FRG#0,retrait à la dernière clôture,3.80136719,0.004016064257028162,3.81663373,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-08-22,FORG#0,retrait à la dernière clôture,4.24581287,0.0017233950883239757,4.25313008,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-08-30,FOCS#0,retrait à la dernière clôture,3.84505482,0.00018871485185889547,3.84578044,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-08-31,NEX#0,retrait à la dernière clôture,3.43222477,0.056769085768143324,3.62706903,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-08-31,NUVA#0,retrait à la dernière clôture,3.70558942,0.023207547169811216,3.79158707,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-08-31,SCHN#0,retrait à la dernière clôture,3.54660752,0.0,3.54660752,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2023-09-01,BKI#0,retrait à la dernière clôture,4.09626576,0.0014125064677930066,4.10205176,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-09-11,RTL#1,retrait à la dernière clôture,4.17946418,-0.021852825229960682,4.08813108,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-09-20,RADI#0,retrait à la dernière clôture,3.75463133,0.0,3.75463133,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-09-22,MMP#0,retrait à la dernière clôture,3.88319315,-0.6376811594202898,1.40695404,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-09-25,RETA#0,retrait à la dernière clôture,3.81630876,0.000812253423067899,3.81940857,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-09-27,SYNH#0,retrait à la dernière clôture,3.75557774,0.00046533271288984324,3.75732534,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-09-27,TRTN#0,retrait à la dernière clôture,3.58166116,-0.31350144563167814,2.45880521,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-05,HZNP#0,retrait à la dernière clôture,3.52703561,0.0017196904557179593,3.53310102,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-10,NATI#0,retrait à la dernière clôture,3.54263178,0.0003334444814939719,3.54381305,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-12,ATVI#0,retrait à la dernière clôture,3.54783348,0.00614276636305866,3.56962699,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-13,THRN#0,retrait à la dernière clôture,3.5318447,0.0009813542688910104,3.53531069,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-16,HCCI#0,retrait à la dernière clôture,3.53890972,-0.0002197319270489384,3.53813211,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-17,CIR#0,retrait à la dernière clôture,3.5407195,0.0,3.5407195,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-20,SCPL#0,retrait à la dernière clôture,3.55591459,0.00043591979075841003,3.55746468,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-23,PFSW#0,retrait à la dernière clôture,3.54860164,0.001335113484646211,3.55333943,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-27,FRGI#0,retrait à la dernière clôture,3.53741241,0.0011778563015312216,3.54157897,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-10-31,ESTE#0,retrait à la dernière clôture,3.89443967,0.018415682569673963,3.96615844,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-11-01,DEN#0,retrait à la dernière clôture,3.22983424,0.0008752537784795233,3.23266117,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-11-02,CEQP#0,retrait à la dernière clôture,3.61082032,0.0005732484076432787,3.61289021,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-11-02,TRHC#0,retrait à la dernière clôture,3.53764816,0.0,3.53764816,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-06,AVID#0,retrait à la dernière clôture,3.50862303,0.00036982248520711636,3.5099206,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-06,TWNK#0,retrait à la dernière clôture,3.50101733,0.0001922762762764929,3.50169049,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-11-07,ICPT#0,retrait à la dernière clôture,3.51472489,0.0,3.51472489,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-07,NEWR#0,retrait à la dernière clôture,3.51055393,0.00011495574203945758,3.51095749,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-08,NXGN#0,retrait à la dernière clôture,3.51025801,0.0004177109440266502,3.51172429,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-10,APRN#0,retrait à la dernière clôture,3.52087773,0.0007698229407235857,3.52358818,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-14,CCF#0,retrait à la dernière clôture,3.52141222,7.843752451175412e-05,3.52168843,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-15,ARGO#0,retrait à la dernière clôture,3.52023731,0.0003334444814939719,3.52141111,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-16,SCU#0,retrait à la dernière clôture,3.56905439,-0.0015723270440252124,3.56344267,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-21,VMW#0,retrait à la dernière clôture,3.3717275,0.00014037057832694266,3.37220079,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-27,AVTA#0,retrait à la dernière clôture,3.52359447,0.0003847633705271747,3.52495022,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-27,HT#0,retrait à la dernière clôture,3.52851776,0.0010010010010010895,3.53204981,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-29,VRTV#0,retrait à la dernière clôture,3.51933331,5.882698982295764e-05,3.51954034,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-30,GHL#0,retrait à la dernière clôture,3.54039116,0.0006671114076051143,3.542753,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-11-30,HEP#0,retrait à la dernière clôture,3.32829725,0.003970660146699112,3.34151279,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2023-11-30,PACW#0,retrait à la dernière clôture,3.58844521,0.007130503978779901,3.61403263,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2023-12-05,ABCM#0,retrait à la dernière clôture,3.75395316,0.00041684035014588616,3.75551796,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-12-06,ARCE#0,retrait à la dernière clôture,3.74970617,0.0014306151645206988,3.75507056,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-12-13,SGEN#0,retrait à la dernière clôture,4.03498173,0.0011366617119874523,4.03956814,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-12-26,PNT#0,retrait à la dernière clôture,3.41374487,0.0,3.41374487,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2023-12-28,NETI#0,retrait à la dernière clôture,4.09187297,0.0033142100617828962,4.1054343,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-01-03,LTHM#0,retrait à la dernière clôture,3.64865685,0.0,3.64865685,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-01-04,CHS#0,retrait à la dernière clôture,3.86523369,0.0013175230566535578,3.87032623,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-01-16,BVH#0,retrait à la dernière clôture,3.86523369,0.0,3.86523369,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-01-22,MRTX#0,retrait à la dernière clôture,3.84167318,0.0,3.84167318,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2024-01-22,SRC#0,retrait à la dernière clôture,3.70330701,0.0009917277239421818,3.70697968,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-01-23,ORTX#0,retrait à la dernière clôture,3.93114511,0.0,3.93114511,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2024-01-25,ESMT#0,retrait à la dernière clôture,3.89055182,-0.002169197396963196,3.88211244,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-01-31,CDAY#0,retrait à la dernière clôture,4.12766584,0.0,4.12766584,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2024-02-09,IMGN#0,retrait à la dernière clôture,4.12647577,0.0009606147934677622,4.13043972,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-02-09,NTCO#0,retrait à la dernière clôture,3.92116736,0.0,3.92116736,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2024-02-16,ICVX#0,retrait à la dernière clôture,3.90232921,0.0,3.90232921,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2024-02-21,GRCL#0,retrait à la dernière clôture,3.91375399,0.0,3.91375399,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2024-02-23,RYZB#0,retrait à la dernière clôture,3.9024958,0.00016002560409655864,3.9031203,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-02-26,ROVR#0,retrait à la dernière clôture,3.89356061,0.0009099181073703999,3.89710343,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-02-28,MDRX#0,retrait à la dernière clôture,2.89360803,0.0,2.89360803,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,monthly_all,2024-03-01,CPSI#0,retrait à la dernière clôture,3.47481363,0.0,3.47481363,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2024-03-08,HARP#0,retrait à la dernière clôture,4.02831858,-0.0004345936549327023,4.02656789,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-03-13,TGH#0,retrait à la dernière clôture,4.02614819,0.0002000400080015563,4.02695358,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-03-15,KRTX#0,retrait à la dernière clôture,4.20289818,0.0005154170330170516,4.20506442,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-03-15,SPLK#0,retrait à la dernière clôture,4.04114812,0.0006373486297004405,4.04372375,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-03-18,AYX#0,retrait à la dernière clôture,4.04057262,-0.00020721094073761215,4.03973537,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-03-21,CBAY#0,retrait à la dernière clôture,4.0512512,0.0006157635467980427,4.05374582,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-03-27,PGTI#0,retrait à la dernière clôture,4.0405612,0.000238151940938236,4.04152347,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-03-28,CPE#0,retrait à la dernière clôture,4.51215108,0.0022692953020133633,4.52239048,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-03-28,CSTR#0,retrait à la dernière clôture,4.30167369,-0.043246268656716436,4.11564235,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-04-01,DSKE#0,retrait à la dernière clôture,4.04081314,0.0012062726176118588,4.04568746,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-04-08,EGLE#0,retrait à la dernière clôture,4.12478189,-0.0013860223642171432,4.11906485,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-04-18,KAMN#0,retrait à la dernière clôture,4.03708556,0.00021743857360290164,4.03796338,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-04-18,MDC#0,retrait à la dernière clôture,4.02575932,0.0003175611305177295,4.02703774,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-05-02,AEL#0,retrait à la dernière clôture,3.98255819,-0.0014969930936780118,3.97659633,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2024-05-02,NS#0,retrait à la dernière clôture,3.86839505,0.006193078324225887,3.89235232,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-05-02,PXD#0,retrait à la dernière clôture,3.96925089,0.0016764928417771774,3.97590531,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-05-06,AGTI#0,retrait à la dernière clôture,3.94740382,-0.004975124378109541,3.92776499,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-05-14,CPG#0,retrait à la dernière clôture,3.97166624,0.0,3.97166624,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2024-05-14,DOOR#0,retrait à la dernière clôture,3.97182654,0.0012044564890092424,3.97661043,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-05-15,LBAI#0,retrait à la dernière clôture,4.24182983,-0.0008527922561430978,4.23821243,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-05-15,SP#0,retrait à la dernière clôture,4.12679446,0.00018521948508976038,4.12755882,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-05-15,TAST#0,retrait à la dernière clôture,3.97537677,0.0010482180293502896,3.97954383,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-05-17,ALPN#0,retrait à la dernière clôture,3.98852926,0.0004617515776512704,3.99037097,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-05-17,MACK#0,retrait à la dernière clôture,4.00142368,-0.001982815598149501,3.99348959,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-05-20,CZOO#0,retrait à la dernière clôture,2.69526857,0.0,2.69526857,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2024-05-30,ERF#0,retrait à la dernière clôture,4.18310208,0.026021030363365005,4.29195071,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2024-05-30,SWAV#0,retrait à la dernière clôture,4.02646228,0.0007468259895444529,4.02946935,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-06-03,FUSN#0,retrait à la dernière clôture,3.96704264,0.0,3.96704264,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2024-06-10,DCPH#0,retrait à la dernière clôture,3.99259888,0.00039077764751871413,3.9941591,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-06-14,SNPO#0,retrait à la dernière clôture,3.99163137,0.0,3.99163137,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-06-26,MODN#0,retrait à la dernière clôture,4.00259441,0.0,4.00259441,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-06-27,AIRC#0,retrait à la dernière clôture,4.02291803,0.0010235414534287557,4.02703565,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-06-27,HRT#1,retrait à la dernière clôture,4.00745317,-0.0006963788300835549,4.00466246,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-01,EVBG#0,retrait à la dernière clôture,4.01660829,0.0,4.01660829,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-01,SIX#0,retrait à la dernière clôture,5.15570546,-0.05550625000000009,4.86953158,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-07-01,WIRE#0,retrait à la dernière clôture,4.00616324,0.0005520287054927575,4.00837476,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-08,NWLI#0,retrait à la dernière clôture,3.98722094,4.000160006389919e-05,3.98738043,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-09,OLK#0,retrait à la dernière clôture,4.0412882,-0.0030674846625766694,4.02889161,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-12,CATC#0,retrait à la dernière clôture,4.2898736,0.03713004484304938,4.4491568,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-07-19,ETRN#0,retrait à la dernière clôture,3.79716577,0.012266666666666648,3.84374434,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-07-24,BNKD#0,retrait à la dernière clôture,3.4527724,0.000959956116291627,3.45608691,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-24,BNKU#0,retrait à la dernière clôture,4.55912266,0.0011458621644062639,4.56434679,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-24,HIBB#0,retrait à la dernière clôture,3.97908772,0.00011429877700308566,3.97954252,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-24,NRGD#0,retrait à la dernière clôture,4.03177583,3.619715140512625e-06,4.03179042,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-24,NRGU#0,retrait à la dernière clôture,3.81709077,5.771373984941874e-06,3.8171128,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-25,HOLI#0,retrait à la dernière clôture,4.09717838,0.0030280090840271168,4.10958467,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-29,SBOW#0,retrait à la dernière clôture,3.84732096,0.037988864747419804,3.99347632,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-07-31,CERE#1,retrait à la dernière clôture,4.32911803,0.000889679715302405,4.33296955,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-31,MCBC#0,retrait à la dernière clôture,4.01097625,0.002024291497975561,4.01909563,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-07-31,SLCA#0,retrait à la dernière clôture,3.97509109,0.0006455777921239303,3.97765732,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-08-02,ZVRA#0,achat empêché,0.0,,,,data/universe_clean/prices_dev.parquet,séance non traitée
+H17 et H18,monthly_all,2024-08-15,MORF#0,retrait à la dernière clôture,4.00993507,0.00017546938059309625,4.01063869,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-08-20,ATRI#0,retrait à la dernière clôture,4.01281167,0.0001739432944860564,4.01350967,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-09-03,DO#1,retrait à la dernière clôture,3.59983868,-0.5961401000714797,1.45383049,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-09-04,AMK#0,retrait à la dernière clôture,4.14966258,0.0002837684449488176,4.15084012,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-09-09,LSXMA#0,retrait à la dernière clôture,3.94158747,0.0,3.94158747,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-09-09,LSXMK#0,retrait à la dernière clôture,3.95337351,0.0,3.95337351,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-09-16,SILK#0,retrait à la dernière clôture,4.20091887,0.00036376864314302537,4.20244703,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-09-17,GTHX#0,retrait à la dernière clôture,4.18125723,0.0,4.18125723,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-09-17,HA#0,retrait à la dernière clôture,4.34513477,0.0,4.34513477,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-09-30,PWSC#0,retrait à la dernière clôture,4.17581671,-0.0004384042086803541,4.17398601,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-09-30,SWN#0,retrait à la dernière clôture,4.76911884,0.0,4.76911884,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-10-01,AMSWA#0,retrait à la dernière clôture,4.0738883,0.0,4.0738883,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2024-10-01,PRFT#0,retrait à la dernière clôture,4.19676995,0.0005265929436546468,4.19897994,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-10-03,AAN#0,retrait à la dernière clôture,4.2923139,0.0009910802775023875,4.29656793,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-10-04,VGR#0,retrait à la dernière clôture,4.2526163,0.0006671114076051143,4.25545326,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-10-10,CHUY#0,retrait à la dernière clôture,4.24067767,0.0005336179295625243,4.24294057,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-10-16,SQSP#0,retrait à la dernière clôture,4.24826546,-0.0015031135924414851,4.24187984,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-10-17,ORAN#0,retrait à la dernière clôture,4.195133,0.0,4.195133,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2024-10-24,PETQ#0,retrait à la dernière clôture,4.26164536,0.0006455777921239303,4.26439659,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-10-30,STER#0,retrait à la dernière clôture,4.27876575,-0.0005973715651134137,4.27620973,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-10-31,ITI#0,retrait à la dernière clôture,4.25643728,0.0013908205841446364,4.26235722,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-11-01,SRCL#0,retrait à la dernière clôture,4.30358121,0.00032268473701191347,4.30496991,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-11-08,PRMW#0,retrait à la dernière clôture,4.01725453,0.0,4.01725453,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,monthly_all,2024-11-12,INST#1,retrait à la dernière clôture,4.2853857,0.0,4.2853857,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-11-14,AXNX#0,retrait à la dernière clôture,4.31703868,0.00028176951253877647,4.31825509,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-11-15,NVEI#0,retrait à la dernière clôture,4.32704041,0.0002942041776992088,4.32831345,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-11-18,RCM#0,retrait à la dernière clôture,4.29494497,-0.0006988120195666747,4.29194361,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-11-20,HAYN#0,retrait à la dernière clôture,4.30180339,0.00016396130513185447,4.30250872,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-11-21,MRO#0,retrait à la dernière clôture,4.45632374,-0.0005429071803852992,4.45390437,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,monthly_all,2024-11-22,ENV#0,retrait à la dernière clôture,4.30379514,0.00015837820715858264,4.30447676,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-11-26,VSTO#0,retrait à la dernière clôture,4.35011708,0.0,4.35011708,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,monthly_all,2024-11-29,LBPH#0,retrait à la dernière clôture,4.3028946,0.0003334444814939719,4.30432938,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,monthly_all,2024-12-03,VZIO#0,cible figée,4.36830315,,,0.00187918,data/universe_clean/prices_dev.parquet,ligne de cotation absente
+H17 et H18,monthly_all,2024-12-31,AGR#0,prix final reporté,4.47153263,-0.0015,4.46482533,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,monthly_all,2024-12-31,AY#0,prix final reporté,4.49020408,-0.01,4.44530204,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,monthly_all,2024-12-31,CTLT#0,prix final reporté,4.63444495,-0.0005,4.63212773,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,monthly_all,2024-12-31,NAPA#0,prix final reporté,4.50846757,-0.0015,4.50170487,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,monthly_all,2024-12-31,VZIO#0,prix final reporté,4.36642397,-0.01,4.32275973,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,buy_hold,2023-01-04,POSH#0,retrait à la dernière clôture,3.37393098,0.0,3.37393098,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-01-04,SPNE#0,retrait à la dernière clôture,3.64318458,-0.006814675052410624,3.61835746,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-01-06,LPI#0,retrait à la dernière clôture,3.44438609,0.0,3.44438609,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2023-01-10,IMGO#0,retrait à la dernière clôture,3.37579595,-0.00027770063871146444,3.37485849,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-01-11,USER#0,retrait à la dernière clôture,3.3720461,0.0,3.3720461,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-01-12,SWIR#0,retrait à la dernière clôture,3.61590688,0.00032268473701191347,3.61707368,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-01-19,AVEO#0,retrait à la dernière clôture,3.38106227,0.0,3.38106227,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-01-23,BNFT#0,retrait à la dernière clôture,3.38494112,0.0,3.38494112,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-01-23,TTM#0,retrait à la dernière clôture,3.65401892,0.0,3.65401892,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,buy_hold,2023-01-30,MFGP#0,retrait à la dernière clôture,3.45741436,0.0,3.45741436,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,buy_hold,2023-01-31,KNBE#0,retrait à la dernière clôture,3.38701483,0.0004017677782242046,3.38837562,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-01-31,PFHD#0,retrait à la dernière clôture,3.39814002,0.007198987783595179,3.42260319,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-01-31,SJI#0,retrait à la dernière clôture,3.43777243,-0.0024937655860349794,3.42919943,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-02-02,STOR#0,retrait à la dernière clôture,3.38465581,0.0012418503570319483,3.38885905,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-02-17,WEBR#0,retrait à la dernière clôture,3.37620399,-0.008620689655172264,3.34709878,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-02-21,LHCG#0,retrait à la dernière clôture,3.55656614,0.0011188975914258048,3.56054558,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-02-21,ONEM#0,retrait à la dernière clôture,3.32959229,0.09289617486338808,3.63889867,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-02-21,PAYA#0,retrait à la dernière clôture,4.18391453,0.0010266940451744144,4.18821013,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-02-23,CINC#0,retrait à la dernière clôture,8.16597165,0.0,8.16597165,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2023-02-27,COUP#0,retrait à la dernière clôture,3.46798645,0.0003705075954056891,3.46927136,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-02-28,COWN#0,retrait à la dernière clôture,3.41229587,0.0002564760194920801,3.41317105,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-02-28,RFP#0,retrait à la dernière clôture,3.42835114,0.0,3.42835114,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2023-02-28,UMPQ#0,retrait à la dernière clôture,3.45673811,0.003008720271800769,3.46713847,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-03-01,OPNT#0,retrait à la dernière clôture,3.44375628,0.0,3.44375628,,data/remaining/monthly/exits.parquet,merger_terms_unknown
+H17 et H18,buy_hold,2023-03-02,ALBO#0,retrait à la dernière clôture,6.92445746,0.0,6.92445746,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2023-03-03,CNCE#0,retrait à la dernière clôture,4.71973677,0.0,4.71973677,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2023-03-06,CAJ#0,retrait à la dernière clôture,3.37048786,0.0,3.37048786,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,buy_hold,2023-03-08,FSTX#0,retrait à la dernière clôture,3.89124283,0.0,3.89124283,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-03-09,MYOV#0,retrait à la dernière clôture,3.38207449,0.000741289844329085,3.38458159,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-03-09,SIVB#0,retrait à la dernière clôture,1.55398422,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2023-03-10,SBNY#0,retrait à la dernière clôture,2.04984088,-1.0,0.0,,data/remaining/monthly/exits.parquet,failed_bank
+H17 et H18,buy_hold,2023-03-17,AAWW#0,retrait à la dernière clôture,3.41807403,0.0001951600312255497,3.4187411,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-03-20,IAA#0,retrait à la dernière clôture,3.35438701,0.03475417397844072,3.47096596,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2023-03-23,EVOP#0,retrait à la dernière clôture,3.38599253,0.0002942041776992088,3.3869887,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-03-24,AIMC#0,retrait à la dernière clôture,3.50023881,0.00032268473701191347,3.50136829,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-03-27,ATCO#0,retrait à la dernière clôture,3.45915907,0.0012919896640826156,3.46362826,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-03-28,SGFY#0,retrait à la dernière clôture,3.59739978,0.0003279763857002571,3.59857964,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-03-29,DCT#1,retrait à la dernière clôture,5.56343662,0.0005265929436546468,5.56636629,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-03-30,STAR#0,retrait à la dernière clôture,3.25696969,-0.3755176933158584,2.03391995,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-03-31,AUY#0,retrait à la dernière clôture,3.3720461,-0.5028444444444444,1.67643145,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-04-03,APEN#0,retrait à la dernière clôture,3.40610718,0.0,3.40610718,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-04-03,SJR#0,retrait à la dernière clôture,3.60979259,-0.010075700463883286,3.5734214,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-04-26,PRVB#0,retrait à la dernière clôture,8.6838878,0.0008006405124099114,8.69084047,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-04-27,CSII#0,retrait à la dernière clôture,4.95160955,0.0,4.95160955,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-04-27,NESR#0,retrait à la dernière clôture,1.3539276,0.0,1.3539276,,data/remaining/monthly/exits.parquet,relisted
+H17 et H18,buy_hold,2023-04-28,FRCB#0,retrait à la dernière clôture,0.09624145,-1.0,0.0,,data/remaining/monthly/exits.parquet,failed_bank
+H17 et H18,buy_hold,2023-05-01,OSH#0,retrait à la dernière clôture,6.08559917,0.0,6.08559917,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-05-02,MAXR#0,retrait à la dernière clôture,3.47365921,0.00018871485185889547,3.47431474,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-05-10,SICP#0,retrait à la dernière clôture,0.24099815,-0.55,0.10844917,,data/remaining/monthly/exits.parquet,unknown_distress
+H17 et H18,buy_hold,2023-05-11,SUMO#0,retrait à la dernière clôture,5.119727,0.0008305647840531893,5.12397926,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-05-12,TA#0,retrait à la dernière clôture,6.59531419,0.0,6.59531419,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-05-22,ABBNY#0,retrait à la dernière clôture,3.9746687,0.0,3.9746687,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2023-05-23,AQUA#0,retrait à la dernière clôture,4.29513942,0.0021491579791499404,4.30437035,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-05-31,MGI#0,retrait à la dernière clôture,3.39366178,0.0009099181073703999,3.39674974,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-05-31,MNTV#0,retrait à la dernière clôture,4.44432855,0.0010582010582012025,4.44903154,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-12,HSKA#0,retrait à la dernière clôture,6.36382214,8.334027835665836e-05,6.36435251,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-13,RUTH#0,retrait à la dernière clôture,4.58770783,0.00046533271288984324,4.58984264,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-14,CVT#1,retrait à la dernière clôture,5.35006197,-0.0023474178403755097,5.33750314,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-14,DCP#0,retrait à la dernière clôture,3.73843871,0.001439194051331416,3.74381905,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-15,RXDX#1,retrait à la dernière clôture,6.32400992,0.0004001600640257674,6.32654053,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-16,HSC#0,retrait à la dernière clôture,4.76881327,0.0,4.76881327,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2023-06-16,ROCC#1,retrait à la dernière clôture,3.38394043,-0.0011262343207898429,3.38012932,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2023-06-23,CTIC#0,retrait à la dernière clôture,5.2306995,0.0011001100110010764,5.23645385,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-27,XM#1,retrait à la dernière clôture,5.88728742,0.0005512679162071876,5.8905329,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-28,BLU#0,retrait à la dernière clôture,5.79976191,0.0006784260515604323,5.80369662,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-06-28,INDT#0,retrait à la dernière clôture,3.54745756,0.00014927601134506752,3.54798711,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-07-10,ISEE#0,retrait à la dernière clôture,6.71551555,0.0012515644555692873,6.72392045,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-07-12,GLOP#0,retrait à la dernière clôture,4.70519035,-0.3777520278099653,2.92779515,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-07-19,LSI#0,retrait à la dernière clôture,4.74901372,0.0016468820435764364,4.75683479,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-07-27,AJRD#0,retrait à la dernière clôture,3.50062573,0.00017244352474565794,3.5012294,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-07-31,UNVR#0,retrait à la dernière clôture,3.8736728,0.00027670171555049805,3.87474465,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-08-04,PDCE#0,retrait à la dernière clôture,4.38833274,0.004156831415030426,4.4065743,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-08-08,DICE#0,retrait à la dernière clôture,5.08695407,0.009463722397476504,5.13509559,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-08-10,KDNY#0,retrait à la dernière clôture,5.16876441,-0.009655855409754888,5.11885557,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-08-17,ARNC#0,retrait à la dernière clôture,4.74777759,0.0003334444814939719,4.74936071,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-08-17,UBA#0,retrait à la dernière clôture,3.86780361,0.0,3.86780361,,data/remaining/monthly/exits.parquet,merger_terms_unknown
+H17 et H18,buy_hold,2023-08-18,FRG#0,retrait à la dernière clôture,4.00860911,0.004016064257028162,4.02470794,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-08-22,FORG#0,retrait à la dernière clôture,3.50650493,0.0017233950883239757,3.51254802,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-08-30,FOCS#0,retrait à la dernière clôture,4.62793895,0.00018871485185889547,4.62881232,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-08-31,NEX#0,retrait à la dernière clôture,4.3157309,0.056769085768143324,4.560731,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-08-31,NUVA#0,retrait à la dernière clôture,3.22441262,0.023207547169811216,3.29924333,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-08-31,SCHN#0,retrait à la dernière clôture,3.67081271,0.0,3.67081271,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2023-09-01,BKI#0,retrait à la dernière clôture,4.08158193,0.0014125064677930066,4.08734719,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-09-11,RTL#1,retrait à la dernière clôture,4.73782033,-0.021852825229960682,4.63428557,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-09-20,RADI#0,retrait à la dernière clôture,4.23978974,0.0,4.23978974,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-09-22,MMP#0,retrait à la dernière clôture,4.91872798,-0.6376811594202898,1.78214782,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-09-25,RETA#0,retrait à la dernière clôture,15.59446918,0.000812253423067899,15.60713584,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-09-27,SYNH#0,retrait à la dernière clôture,3.93405379,0.00046533271288984324,3.93588443,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-09-27,TRTN#0,retrait à la dernière clôture,3.98104844,-0.31350144563167814,2.732984,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-10-05,HZNP#0,retrait à la dernière clôture,3.45492874,0.0017196904557179593,3.46087015,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-10-10,NATI#0,retrait à la dernière clôture,5.48889703,0.0003334444814939719,5.49072727,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-10-12,ATVI#0,retrait à la dernière clôture,4.15953127,0.00614276636305866,4.1850823,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-10-16,HCCI#0,retrait à la dernière clôture,4.68872038,-0.0002197319270489384,4.68769012,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-10-17,CIR#0,retrait à la dernière clôture,7.90102853,0.0,7.90102853,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-10-20,SCPL#0,retrait à la dernière clôture,4.88659113,0.00043591979075841003,4.88872129,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-10-23,PFSW#0,retrait à la dernière clôture,3.74727379,0.001335113484646211,3.75227682,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-10-31,ESTE#0,retrait à la dernière clôture,5.66925846,0.018415682569673963,5.77366173,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-11-01,DEN#0,retrait à la dernière clôture,3.70511349,0.0008752537784795233,3.7083564,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-11-02,CEQP#0,retrait à la dernière clôture,4.03075217,0.0005732484076432787,4.03306279,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-11-06,AAC#1,retrait à la dernière clôture,3.59529422,-2.9417052826663515e-05,3.59518845,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-06,AVID#0,retrait à la dernière clôture,3.36706524,0.00036982248520711636,3.36831045,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-06,TWNK#0,retrait à la dernière clôture,5.02187546,0.0001922762762764929,5.02284105,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2023-11-07,ICPT#0,retrait à la dernière clôture,5.10102516,0.0,5.10102516,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-07,NEWR#0,retrait à la dernière clôture,5.1607018,0.00011495574203945758,5.16129506,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-08,NXGN#0,retrait à la dernière clôture,4.39449013,0.0004177109440266502,4.39632576,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-14,CCF#0,retrait à la dernière clôture,4.86204657,7.843752451175412e-05,4.86242794,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-15,ARGO#0,retrait à la dernière clôture,3.77060636,0.0003334444814939719,3.77186365,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-16,SCU#0,retrait à la dernière clôture,5.16977377,-0.0015723270440252124,5.16164519,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-21,VMW#0,retrait à la dernière clôture,3.9255587,0.00014037057832694266,3.92610973,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-27,AVTA#0,retrait à la dernière clôture,3.43011656,0.0003847633705271747,3.43143635,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-27,HT#0,retrait à la dernière clôture,4.2005386,0.0010010010010010895,4.20474335,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-29,VRTV#0,retrait à la dernière clôture,4.92372999,5.882698982295764e-05,4.92401964,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-11-30,HEP#0,retrait à la dernière clôture,4.14788733,0.003970660146699112,4.16435718,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2023-11-30,PACW#0,retrait à la dernière clôture,1.12077811,0.007130503978779901,1.12876982,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2023-12-05,ABCM#0,retrait à la dernière clôture,5.2056233,0.00041684035014588616,5.20779321,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-12-06,ARCE#0,retrait à la dernière clôture,3.58761069,0.0014306151645206988,3.59274318,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-12-13,SGEN#0,retrait à la dernière clôture,5.96859727,0.0011366617119874523,5.97538155,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-12-26,PNT#0,retrait à la dernière clôture,5.8219028,0.0,5.8219028,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-12-27,EBIX#0,retrait à la dernière clôture,0.19825512,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2023-12-28,NETI#0,retrait à la dernière clôture,3.946945,0.0033142100617828962,3.960026,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2023-12-29,DISH#0,retrait à la dernière clôture,1.34928613,0.007631176776429882,1.35958277,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-01-03,LTHM#0,retrait à la dernière clôture,2.86971552,0.0,2.86971552,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-01-16,BVH#0,retrait à la dernière clôture,10.16297922,0.0,10.16297922,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-01-16,LAZY#0,retrait à la dernière clôture,1.46634578,0.0,1.46634578,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2024-01-22,MRTX#0,retrait à la dernière clôture,4.24762031,0.0,4.24762031,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2024-01-22,SRC#0,retrait à la dernière clôture,3.83424116,0.0009917277239421818,3.83804368,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-01-25,ESMT#0,retrait à la dernière clôture,4.33736957,-0.002169197396963196,4.32796096,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-01-31,CDAY#0,retrait à la dernière clôture,3.7628354,0.0,3.7628354,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2024-02-13,NSTG#0,retrait à la dernière clôture,0.04483289,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2024-02-16,ICVX#0,retrait à la dernière clôture,5.98909813,0.0,5.98909813,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2024-02-28,MDRX#0,retrait à la dernière clôture,1.32126778,0.0,1.32126778,,data/remaining/monthly/exits.parquet,unknown
+H17 et H18,buy_hold,2024-03-01,CPSI#0,retrait à la dernière clôture,1.14224488,0.0,1.14224488,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2024-03-13,TGH#0,retrait à la dernière clôture,5.58812812,0.0002000400080015563,5.58924597,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-03-15,KRTX#0,retrait à la dernière clôture,5.72120353,0.0005154170330170516,5.72415234,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-03-15,SPLK#0,retrait à la dernière clôture,6.01630696,0.0006373486297004405,6.02014144,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-03-18,AYX#0,retrait à la dernière clôture,3.22183617,-0.00020721094073761215,3.22116857,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-03-21,CBAY#0,retrait à la dernière clôture,18.53198942,0.0006157635467980427,18.54340074,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-03-25,FSR#0,retrait à la dernière clôture,0.04322394,0.0,0.04322394,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2024-03-27,PGTI#0,retrait à la dernière clôture,7.84879245,0.000238151940938236,7.85066166,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-03-28,CPE#0,retrait à la dernière clôture,3.57817118,0.0022692953020133633,3.5862911,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-03-28,CSTR#0,retrait à la dernière clôture,3.9695473,-0.043246268656716436,3.79787919,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-04-01,DSKE#0,retrait à la dernière clôture,4.91287561,0.0012062726176118588,4.91880187,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-04-08,EGLE#0,retrait à la dernière clôture,4.50748929,-0.0013860223642171432,4.50124181,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-04-18,KAMN#0,retrait à la dernière clôture,7.39184362,0.00021743857360290164,7.39345089,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-04-18,MDC#0,retrait à la dernière clôture,6.88211485,0.0003175611305177295,6.88430034,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-05-02,AEL#0,retrait à la dernière clôture,4.14651707,-0.0014969930936780118,4.14030976,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2024-05-02,NS#0,retrait à la dernière clôture,5.15193498,0.006193078324225887,5.18384132,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-05-02,PXD#0,retrait à la dernière clôture,4.52079485,0.0016764928417771774,4.52837393,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-05-06,AGTI#0,retrait à la dernière clôture,1.98529955,-0.004975124378109541,1.97542244,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-05-14,CPG#0,retrait à la dernière clôture,4.74558123,0.0,4.74558123,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2024-05-14,DOOR#0,retrait à la dernière clôture,5.45141298,0.0012044564890092424,5.45797897,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-05-15,LBAI#0,retrait à la dernière clôture,2.70631172,-0.0008527922561430978,2.70400379,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-05-15,SP#0,retrait à la dernière clôture,5.20906349,0.00018521948508976038,5.21002831,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-05-17,MACK#0,retrait à la dernière clôture,4.25158813,-0.001982815598149501,4.24315801,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-05-30,ERF#0,retrait à la dernière clôture,4.3613648,0.026021030363365005,4.47485201,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2024-05-30,SWAV#0,retrait à la dernière clôture,5.81432179,0.0007468259895444529,5.81866408,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-06-06,VTRU#0,retrait à la dernière clôture,1.38078818,0.0,1.38078818,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-06-10,DCPH#0,retrait à la dernière clôture,4.9850179,0.00039077764751871413,4.98696593,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-06-26,MODN#0,retrait à la dernière clôture,2.4607488,0.0,2.4607488,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-06-27,AIRC#0,retrait à la dernière clôture,4.11199309,0.0010235414534287557,4.11620189,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-06-27,HRT#1,retrait à la dernière clôture,4.01513947,-0.0006963788300835549,4.01234342,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-01,EVBG#0,retrait à la dernière clôture,4.04876891,0.0,4.04876891,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-01,SIX#0,retrait à la dernière clôture,4.56239042,-0.05550625000000009,4.30914923,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-07-01,WIRE#0,retrait à la dernière clôture,7.30234886,0.0005520287054927575,7.30637997,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-08,NWLI#0,retrait à la dernière clôture,6.17671837,4.000160006389919e-05,6.17696545,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-09,OLK#0,retrait à la dernière clôture,3.8826915,-0.0030674846625766694,3.8707814,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-12,CATC#0,retrait à la dernière clôture,3.1871471,0.03713004484304938,3.30548602,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-07-19,ETRN#0,retrait à la dernière clôture,7.00619473,0.012266666666666648,7.09213738,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-07-24,HIBB#0,retrait à la dernière clôture,4.44438685,0.00011429877700308566,4.44489483,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-24,NRGU#0,retrait à la dernière clôture,4.12259301,5.771373984941874e-06,4.1226168,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-25,HOLI#0,retrait à la dernière clôture,5.34750649,0.0030280090840271168,5.36369878,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-29,SBOW#0,retrait à la dernière clôture,5.10941307,0.037988864747419804,5.30351387,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-07-31,CERE#1,retrait à la dernière clôture,4.90003855,0.000889679715302405,4.90439802,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-07-31,SLCA#0,retrait à la dernière clôture,4.56981576,0.0006455777921239303,4.57276593,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-08-05,CONN#0,retrait à la dernière clôture,0.04591823,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2024-08-06,TWOU#0,retrait à la dernière clôture,0.02805599,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2024-08-07,DZSI#0,retrait à la dernière clôture,0.13666905,-0.55,0.06150107,,data/remaining/monthly/exits.parquet,unknown_distress
+H17 et H18,buy_hold,2024-08-09,LL#0,retrait à la dernière clôture,0.51083169,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2024-08-15,GRIN#0,retrait à la dernière clôture,3.04475398,0.0035211267605634866,3.05547494,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-08-15,MORF#0,retrait à la dernière clôture,7.28755811,0.00017546938059309625,7.28883686,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-08-20,ATRI#0,retrait à la dernière clôture,2.80902974,0.0001739432944860564,2.80951835,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-09-03,DO#1,retrait à la dernière clôture,5.07803283,-0.5961401000714797,2.05081383,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-09-04,AMK#0,retrait à la dernière clôture,5.03947857,0.0002837684449488176,5.04090862,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-09-06,BIG#0,retrait à la dernière clôture,0.11369505,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2024-09-09,LSXMA#0,retrait à la dernière clôture,1.88095364,0.0,1.88095364,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-09-09,LSXMK#0,retrait à la dernière clôture,1.88614574,0.0,1.88614574,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-09-16,SILK#0,retrait à la dernière clôture,1.83814292,0.00036376864314302537,1.83881158,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-09-17,GTHX#0,retrait à la dernière clôture,4.3441675,0.0,4.3441675,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-09-17,HA#0,retrait à la dernière clôture,6.17151295,0.0,6.17151295,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-09-30,PWSC#0,retrait à la dernière clôture,3.22906682,-0.0004384042086803541,3.22765118,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-09-30,SWN#0,retrait à la dernière clôture,4.39107102,0.0,4.39107102,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-10-01,AMSWA#0,retrait à la dernière clôture,2.57617416,0.0,2.57617416,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2024-10-01,PRFT#0,retrait à la dernière clôture,3.56592819,0.0005265929436546468,3.56780598,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-10-02,EGRX#0,retrait à la dernière clôture,0.24637005,-0.55,0.11086652,,data/remaining/monthly/exits.parquet,unknown_distress
+H17 et H18,buy_hold,2024-10-03,AAN#0,retrait à la dernière clôture,3.09408702,0.0009910802775023875,3.09715351,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-10-03,EVA#0,retrait à la dernière clôture,0.02989807,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2024-10-04,VGR#0,retrait à la dernière clôture,4.62555279,0.0006671114076051143,4.62863855,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-10-07,VTNR#0,retrait à la dernière clôture,0.02967628,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2024-10-10,CHUY#0,retrait à la dernière clôture,4.36108654,0.0005336179295625243,4.3634137,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-10-16,SQSP#0,retrait à la dernière clôture,7.05780616,-0.0015031135924414851,7.04719747,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-10-17,ORAN#0,retrait à la dernière clôture,3.90022756,0.0,3.90022756,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2024-10-24,PETQ#0,retrait à la dernière clôture,10.82549101,0.0006455777921239303,10.83247971,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-10-30,STER#0,retrait à la dernière clôture,3.58856019,-0.0005973715651134137,3.58641649,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-01,SRCL#0,retrait à la dernière clôture,4.07485704,0.00032268473701191347,4.07617193,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-08,PRMW#0,retrait à la dernière clôture,5.54700448,0.0,5.54700448,,data/remaining/monthly/exits.parquet,renamed
+H17 et H18,buy_hold,2024-11-12,INST#1,retrait à la dernière clôture,3.09650926,0.0,3.09650926,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-12,TWKS#0,retrait à la dernière clôture,1.47485774,-0.015659955257270597,1.45176153,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-14,AXNX#0,retrait à la dernière clôture,3.9811682,0.00028176951253877647,3.98228998,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-15,NVEI#0,retrait à la dernière clôture,4.48028236,0.0002942041776992088,4.48160047,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-15,SAVE#0,retrait à la dernière clôture,0.20711794,-1.0,0.0,,data/remaining/monthly/exits.parquet,bankruptcy
+H17 et H18,buy_hold,2024-11-18,RCM#0,retrait à la dernière clôture,4.38274112,-0.0006988120195666747,4.37967841,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-19,EXAI#0,retrait à la dernière clôture,2.83838315,-0.035471900826446245,2.73770031,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-11-20,HAYN#0,retrait à la dernière clôture,4.54082014,0.00016396130513185447,4.54156466,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-21,MRO#0,retrait à la dernière clôture,3.97658187,-0.0005429071803852992,3.97442295,,data/remaining/monthly/exits.parquet,stock_merger
+H17 et H18,buy_hold,2024-11-22,ENV#0,retrait à la dernière clôture,3.36299149,0.00015837820715858264,3.36352411,,data/remaining/monthly/exits.parquet,cash_merger
+H17 et H18,buy_hold,2024-11-26,VSTO#0,retrait à la dernière clôture,6.00776118,0.0,6.00776118,,data/remaining/monthly/exits.parquet,stock_and_cash_merger
+H17 et H18,buy_hold,2024-12-31,AGR#0,prix final reporté,3.06103189,-0.0015,3.05644034,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,buy_hold,2024-12-31,AY#0,prix final reporté,3.27467245,-0.01,3.24192573,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,buy_hold,2024-12-31,CTLT#0,prix final reporté,4.64708503,-0.0005,4.64476148,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,buy_hold,2024-12-31,NAPA#0,prix final reporté,2.27331254,-0.0015,2.26990257,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,buy_hold,2024-12-31,TVRD#0,prix final reporté,0.11342337,-0.01,0.11228914,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H17 et H18,buy_hold,2024-12-31,VZIO#0,prix final reporté,5.18811424,-0.01,5.13623309,,data/remaining/monthly/open.parquet,vente finale imputée au dernier prix connu
+H18,model,2023-04-28,FRCB#0,retrait à la dernière clôture,50.42413167,-1.0,0.0,,data/remaining/monthly/exits.parquet,failed_bank
+H22,H22a nuit,2018-05-15,AVXS#0,retrait au premier matin absent,1057.70024901,0.0,1057.70024901,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22a nuit,2019-01-22,TSRO#0,retrait au premier matin absent,1056.0583526,0.0,1056.0583526,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22a nuit,2019-08-01,DATA#0,retrait au premier matin absent,1006.06463211,0.0,1006.06463211,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22a nuit,2020-10-23,IMMU#0,retrait au premier matin absent,1697.40711807,0.0015934441156384427,1700.11184146,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22a nuit,2021-05-03,APHA#0,retrait au premier matin absent,3040.4369151,0.01629161248374489,3089.9705351,,data/universe_clean/securities_dev.parquet,stock_merger
+H22,H22b nuit,2018-03-06,JUNO#0,retrait au premier matin absent,887.17888279,0.0,887.17888279,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2018-03-09,BIVV#0,retrait au premier matin absent,888.26188992,0.0,888.26188992,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2018-04-04,CSRA#0,retrait au premier matin absent,870.22292084,0.0,870.22292084,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2018-05-02,MULE#0,retrait au premier matin absent,881.72381824,0.0,881.72381824,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2018-05-11,CBI#0,retrait au premier matin absent,872.16676782,0.0,872.16676782,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2018-05-15,AVXS#0,retrait au premier matin absent,874.81225622,0.0,874.81225622,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2019-01-22,TSRO#0,retrait au premier matin absent,767.07144763,0.0,767.07144763,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2019-02-15,LOXO#0,retrait au premier matin absent,783.52729405,0.0,783.52729405,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2019-08-01,DATA#0,retrait au premier matin absent,744.4254653,0.0,744.4254653,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2020-10-23,IMMU#0,retrait au premier matin absent,1124.90881252,0.0015934441156384427,1126.70129185,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22b nuit,2020-11-17,MYOK#0,retrait au premier matin absent,1162.09997605,0.0004001600640255454,1162.56500205,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22b nuit,2022-03-11,ARNA#0,retrait au premier matin absent,839.10710073,0.00010001000100023916,839.19101984,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22b nuit,2022-10-05,GBT#0,retrait au premier matin absent,547.78769976,0.00014600671630904394,547.86768045,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22b nuit,2022-12-22,ABMD#0,retrait au premier matin absent,522.33478072,0.0,522.33478072,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H22,H22b nuit,2023-05-01,FRCB#0,retrait au premier matin absent,451.88849,-1.0,0.0,,data/universe_clean/securities_dev.parquet,failed_bank
+H22,H22b nuit,2023-06-16,RXDX#1,retrait au premier matin absent,455.96266904,0.0004001600640257674,456.14512709,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22b nuit,2023-09-26,RETA#0,retrait au premier matin absent,489.5477419,0.000812253423067899,489.94537873,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22b nuit,2024-02-12,IMGN#0,retrait au premier matin absent,566.6280361,0.0009606147934677622,567.17234737,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22b nuit,2024-03-18,KRTX#0,retrait au premier matin absent,629.70832171,0.0005154170330170516,630.03288411,,data/universe_clean/securities_dev.parquet,cash_merger
+H22,H22b nuit,2024-08-16,MORF#0,retrait au premier matin absent,552.9586693,0.00017546938059309625,553.05569662,,data/universe_clean/securities_dev.parquet,cash_merger
+H23,H23 nuit,2018-05-15,AVXS#0,retrait au premier matin absent,1012.89160028,0.0,1012.89160028,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H23,H23 nuit,2019-01-22,TSRO#0,retrait au premier matin absent,1078.02448572,0.0,1078.02448572,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H23,H23 nuit,2019-02-15,LOXO#0,retrait au premier matin absent,1067.31035875,0.0,1067.31035875,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H23,H23 nuit,2019-08-01,DATA#0,retrait au premier matin absent,1046.49433534,0.0,1046.49433534,,data/universe_clean/securities_dev.parquet,merger_terms_unknown
+H23,H23 nuit,2020-04-16,CY#0,retrait au premier matin absent,1083.47196594,0.0012594458438288658,1084.8365402,,data/universe_clean/securities_dev.parquet,cash_merger
+H23,H23 nuit,2020-10-23,IMMU#0,retrait au premier matin absent,1712.05061975,0.0015934441156384427,1714.77867674,,data/universe_clean/securities_dev.parquet,cash_merger
+H23,H23 nuit,2020-11-17,MYOK#0,retrait au premier matin absent,1838.09960797,0.0004001600640255454,1838.83514202,,data/universe_clean/securities_dev.parquet,cash_merger
+H23,H23 nuit,2022-02-23,VCRA#0,retrait au premier matin absent,2429.76212624,0.0015164918488563828,2433.4468407,,data/universe_clean/securities_dev.parquet,cash_merger
+H23,H23 nuit,2024-05-20,ALPN#0,retrait au premier matin absent,2408.16288211,0.0004617515776512704,2409.27485512,,data/universe_clean/securities_dev.parquet,cash_merger
+H23,H23 nuit,2024-08-16,MORF#0,retrait au premier matin absent,2096.35086279,0.00017546938059309625,2096.71870818,,data/universe_clean/securities_dev.parquet,cash_merger
+H24,H24 nuit,2023-05-01,FRCB#0,retrait au premier matin absent,723.46187857,-1.0,0.0,,data/universe_clean/securities_dev.parquet,failed_bank
+H25,H25 nuit,2023-03-13,SBNY#0,retrait au premier matin absent,604.21429763,-1.0,0.0,,data/universe_clean/securities_dev.parquet,failed_bank
+H25,H25 nuit,2023-05-01,FRCB#0,retrait au premier matin absent,603.5586288,-1.0,0.0,,data/universe_clean/securities_dev.parquet,failed_bank

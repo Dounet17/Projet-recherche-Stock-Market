@@ -1,0 +1,20 @@
+id,periode,indicateur,valeur,unite,decimales
+H09,Dépôts 2009–2024,Publications recensées,206569,publications,0
+H09,Dépôts 2009–2024,Sociétés de la table,5784,sociétés,0
+H09,Dépôts 2009–2024,Publications associées à un formulaire 8-K de résultats,75.1,%,1
+H09,Étude 2018–2024,Événements datés à l’heure du 8-K,57620,événements,0
+H14,2018–2024,Annonces exécutables,445,annonces,0
+H14,2018–2024,Annonces examinées,686,annonces,0
+H14,2018–2024,Écart par séance active,0.73,point,2
+H16,2018–2021,Opérations,129,opérations,0
+H16,2018–2021,Séances actives,47,séances,0
+H16,2018–2021,Résultat par achat,-0.72,pb,2
+H20,2018–2024,Annonces avec entrée et sortie,685,annonces,0
+H20,2018–2024,Annonces examinées,686,annonces,0
+H20,2018–2024,Résultat par séance avant emprunt,0.11,%,2
+H26,2023–2024,Annonces évaluées,13304,annonces,0
+H26,2023–2024,Brier du communiqué,0.249717,score,6
+H26,2023–2024,Brier de la fréquence historique,0.249908,score,6
+H26,2023–2024,Brier des seules données chiffrées,0.250164,score,6
+H26,2023–2024,Brier du titre de la dépêche,0.250606,score,6
+H26,2023–2024,Valeur p corrigée face à la fréquence historique,0.4239,p,4

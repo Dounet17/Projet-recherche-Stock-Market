@@ -1,0 +1,20 @@
+id,periode,indicateur,calcule,catalogue,decimales,source
+H09,Dépôts 2009–2024,Publications recensées,206569.0,206569.0,0,data/events/earnings_events.parquet
+H09,Dépôts 2009–2024,Sociétés de la table,5784.0,5784.0,0,data/events/earnings_events.parquet
+H09,Dépôts 2009–2024,Publications associées à un formulaire 8-K de résultats,75.11630496347468,75.1,1,data/events/earnings_events.parquet
+H09,Étude 2018–2024,Événements datés à l’heure du 8-K,57620.0,57620.0,0,data/events/earnings_study_after_8k_time_available.parquet
+H14,2018–2024,Annonces exécutables,445.0,445.0,0,reports/lab_2026-11/remaining/H14/development_events.csv.gz
+H14,2018–2024,Annonces examinées,686.0,686.0,0,reports/lab_2026-11/remaining/H14/development_events.csv.gz
+H14,2018–2024,Écart par séance active,0.7321108023015076,0.73,2,reports/lab_2026-11/remaining/H14/development_events.csv.gz
+H16,2018–2021,Opérations,129.0,129.0,0,reports/lab_2026-11/index_shocks/design/trades.csv.gz
+H16,2018–2021,Séances actives,47.0,47.0,0,reports/lab_2026-11/index_shocks/design/trades.csv.gz
+H16,2018–2021,Résultat par achat,-0.7237697704706649,-0.72,2,reports/lab_2026-11/index_shocks/design/trades.csv.gz
+H20,2018–2024,Annonces avec entrée et sortie,685.0,685.0,0,reports/lab_2026-11/remaining/H20/development_events.csv.gz
+H20,2018–2024,Annonces examinées,686.0,686.0,0,reports/lab_2026-11/remaining/H20/development_events.csv.gz
+H20,2018–2024,Résultat par séance avant emprunt,0.11071484041464967,0.11,2,reports/lab_2026-11/remaining/H20/development_events.csv.gz
+H26,2023–2024,Annonces évaluées,13304.0,13304.0,0,reports/lab_2026-11/earnings_documents/predictions.csv.gz
+H26,2023–2024,Brier du communiqué,0.2497166064664115,0.249717,6,reports/lab_2026-11/earnings_documents/predictions.csv.gz
+H26,2023–2024,Brier de la fréquence historique,0.24990770586053002,0.249908,6,reports/lab_2026-11/earnings_documents/predictions.csv.gz
+H26,2023–2024,Brier des seules données chiffrées,0.25016373374623413,0.250164,6,reports/lab_2026-11/earnings_documents/predictions.csv.gz
+H26,2023–2024,Brier du titre de la dépêche,0.25060599173046527,0.250606,6,reports/lab_2026-11/earnings_documents/predictions.csv.gz
+H26,2023–2024,Valeur p corrigée face à la fréquence historique,0.4239,0.4239,4,reports/lab_2026-11/earnings_documents/predictions.csv.gz
