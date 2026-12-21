@@ -24,6 +24,18 @@ La reproduction du calcul, la faisabilité et la validité statistique requière
 4. Seulement maintenant, afficher le résultat du 4 janvier. L’enchère à 87,11 USD est sous la limite. Le compte démarre avec 110 actions et 413,10 USD d’espèces après les 4,80 USD de frais simulés. Le [journal publié](../retail/results/orders.csv) exprime les prix d’enchère en dix-millièmes de dollar, les limites, soldes et frais en centimes.
 5. Pour vérifier ce même raisonnement sur les deux calendriers et les mois suivants, consulter la [reconstitution isolée](temoins/RAPPORT.md) et les [contrôles des documents](../retail/CHRONOLOGIE.md). En mode pas à pas, le navigateur masque les écrans suivants. Le fichier contient l’historique complet. Le contrôle informatique en processus séparé apporte une garantie supplémentaire sur les entrées effectivement utilisées.
 
+## Le premier achat de Nvidia
+
+**Nvidia était-elle choisie dès 2018 ?** Elle explique une grande partie de [l’avance finale](../retail/AVANCE.md), mais elle ne figure dans aucune des sept lignes utilisées de janvier 2018 à mai 2022. Pour séparer l’entrée dans la liste et la décision d’achat, on peut suivre le même titre dans les [84 décisions publiées](../retail/results/decisions.csv).
+
+| Signal | État disponible avant le mois | Décision simulée |
+|---|---|---|
+| [1ᵉʳ juin 2022](../../../web/toutes_hypotheses.html?compte=h51-delay&debut=2018-01&fin=2024-12&journal=H51&scenario=delay&mois=2022-06&lecture=1#publications) | Le dépôt du 27 mai place Nvidia au septième rang du portefeuille du 31 mars. | Nvidia arrive dernière avec −43,93 % sur 126 séances. Même Apple, en tête, perd 10,04 %. Le compte reste en espèces. |
+| [1ᵉʳ décembre 2022](../../../web/toutes_hypotheses.html?compte=h51-delay&debut=2018-01&fin=2024-12&journal=H51&scenario=delay&mois=2022-12&lecture=1#publications) | La composition de septembre déposée le 28 novembre ne contient plus Nvidia parmi les sept premières lignes. | Le compte vise Berkshire Hathaway. Nvidia reste absente de la liste jusqu’en mai 2023 inclus. |
+| [1ᵉʳ juin 2023](../../../web/toutes_hypotheses.html?compte=h51-delay&debut=2018-01&fin=2024-12&journal=H51&scenario=delay&mois=2023-06&lecture=1#publications) | L’état au 31 mars déposé le 30 mai replace Nvidia au quatrième rang. | Avec +154,30 % sur 126 séances, elle arrive première. Le compte décalé vend ses 56 actions Microsoft le 5 juin. Le 7 juin, il prépare un achat de 50 actions Nvidia avec une limite de 393,48 $. L’enchère du 8 vaut 385,10 $. |
+
+C’est le premier achat de Nvidia. Les cours et quantités sont ceux de l’époque. La décision utilise une hausse déjà observée. La question qui reste ouverte est de savoir si une règle conçue après avoir vu ces années choisira aussi bien sur une période indépendante.
+
 ## Ce qu’une confirmation indépendante devrait fixer
 
 Ce sont des recommandations pour la suite du projet, sans lancement ni choix d’une nouvelle règle.
