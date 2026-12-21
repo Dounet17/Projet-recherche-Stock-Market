@@ -1,0 +1,65 @@
+{
+  "source": "Yahoo Finance via yfinance 1.7.0",
+  "files": {
+    "QQQ": {
+      "sha256": "4b17ba87e8101699356341c95d75c6a71b5bc6ce750acd9ff18103c259500f2a",
+      "first": "1999-03-10",
+      "last": "2024-12-31",
+      "n": 6496,
+      "missing": 0,
+      "splits": 1,
+      "dividends": 83,
+      "gains": 0
+    },
+    "DIA": {
+      "sha256": "6c247933ad2f4efe44ce67fe1ee09ad158ae2f4c827d699088f8c3fd6c973575",
+      "first": "1999-03-10",
+      "last": "2024-12-31",
+      "n": 6496,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 310,
+      "gains": 0
+    },
+    "XLP": {
+      "sha256": "a7527411a6c81d882542960bbc320c580f52023cae9b330bf33d53703e030d3c",
+      "first": "1999-03-10",
+      "last": "2024-12-31",
+      "n": 6496,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 104,
+      "gains": 0
+    },
+    "XLU": {
+      "sha256": "d304bfbc3bdc2d77eddcd12329566669dbe7de5ac4d1054fa17ebdb31fa394a6",
+      "first": "1999-03-10",
+      "last": "2024-12-31",
+      "n": 6496,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 105,
+      "gains": 0
+    },
+    "XLV": {
+      "sha256": "52642ad6da5a671f4e3b4b4aa7debc2c545acce1cf8dab2d674248f5ef7634fc",
+      "first": "1999-03-10",
+      "last": "2024-12-31",
+      "n": 6496,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 99,
+      "gains": 0
+    },
+    "SPY": {
+      "sha256": "e1ae534846309110ff2d8396653f0e0d7d20d535f513c868793f9fb8cd7434ff",
+      "first": "2016-01-04",
+      "last": "2024-12-31",
+      "n": 2264,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 36,
+      "gains": 0
+    }
+  }
+}
