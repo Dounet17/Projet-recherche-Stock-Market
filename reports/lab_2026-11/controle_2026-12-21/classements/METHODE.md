@@ -16,3 +16,7 @@ La révision porte sur les prix de certaines positions déjà retenues. Elle ne 
 ## Complément annoncé après le premier passage
 
 La première extraction de 67 divergences a donné une modification de la frontière du rang 40 au 2 octobre 2017. Son empreinte SHA-256 est `a083af4be28bfacb105cb37adbe38a254cf08c6c1940b84ff263f6edd8f22c09`. Le contrôle documentaire des filiales continue en parallèle. Si d’autres rapports conditionnels sont fournis, ils feront l’objet du même calcul avec identification de leur source, en distinguant leurs effets du premier groupe. Le programme devra retrouver le premier contrôle à l’identique sur toutes les dates non concernées. Les rapports conditionnels ne servent jamais à affirmer qu’un autre rendement aurait été obtenu.
+
+## Mesure ciblée après découverte du cas Ford
+
+Le contrôle complémentaire a isolé un changement de maintien au 1er avril 1999. Un deuxième calcul limité à cette date va reprendre directement les prix de 1997–1999, la pente et les notes par une autre méthode numérique. L’objectif est de séparer un problème de prix, de date ou de convention de l’effet d’un arrondi. On examinera le droit publié, la presse financière contemporaine, les fourchettes de cours documentées et la différence de valorisation sur les montants réellement investis au soir précédent. Le niveau d’AFS qui rendrait Ford à égalité avec le quarantième autre titre est un seuil comptable dérivé des notes figées. Il ne sert à aucun choix ni à aucun nouveau paramétrage. Aucun capital de remplacement n’est calculé.
