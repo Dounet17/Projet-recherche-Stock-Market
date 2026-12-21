@@ -18,3 +18,9 @@ Le jugement principal porte sur les 28 années de **1997–2024**, avec un nouve
 - Quantifier l’incertitude comme pour H53 sur les écarts logarithmiques annuels au marché américain et au S&P 500, blocs circulaires de trois années et sensibilités à un et cinq, graine 5254, 49 999 tirages. Publier les nombres pour 1997–2024 et 1972–2024 sans leur attribuer de valeur confirmatoire. Sensibilité indicative au nombre d’inscriptions du registre à la date du lancement. Aucune recherche de paramètres, aucune promotion de la stratégie selon le meilleur scénario.
 
 Relire le calcul, tester sur exemples artificiels et figer avant un lancement unique. Les listes et cours reconstitués, l’exécution en fractions et les coûts doivent rester signalés. Aucun ordre réel.
+
+## Précisions du contrôle avant calcul
+
+La jonction est vérifiée sur les 1 103 intervalles communs et sur 3 024 474 couples membre–séance. L’ensemble des 4 310 071 prix ajustés observés dans les deux extraits est identique. Un identifiant reste une clé d’archive, parfois avec un suffixe qui permet de relier une ancienne société. Le champ labels reprend les changements de codes documentés des grandes lignes SPY. Il ne garantit pas la dénomination d’époque des 1 707 séries. La comparaison scientifique se fait indépendamment de ce champ.
+
+Le lancement H55 est le premier à utiliser la classe commune Hypothese. L’appel au registre et la réservation précèdent la lecture des données et la préparation des cibles. Le test écrit les comptes. La vérification contrôle les fichiers sans relance. Les deux valeurs p par fenêtre principale sont publiées séparément. La correction indicative multiplie chacune par les 53 inscriptions du registre. Seule la comparaison centrale au S&P 500 sur 1997–2024 fixe le verdict, une égalité vaut échec.
