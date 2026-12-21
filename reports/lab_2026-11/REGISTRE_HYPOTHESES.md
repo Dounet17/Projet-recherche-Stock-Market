@@ -111,3 +111,9 @@ Les quatorze nouvelles hypothèses H32 à H45 portent le registre à **43 hypoth
 Les deux réussites H42 et H43 concernent la même règle dans deux groupes de pays. Les paniers académiques de gagnants récents, d’entreprises rentables et de titres bon marché devancent les marchés locaux et les paniers neutres. Les deux portefeuilles internationaux finissent derrière le S&P 500 sur leurs périodes respectives. La sélection des actions du fournisseur peut dépendre de la disponibilité des prix futurs. La transposition H44 aux ordres américains de 2018–2024 échoue et le rééquilibrage mensuel ne démontre aucun gain fiable.
 
 [Synthèse](COMPARAISON_PASSIVE.md) · [PDF](SYNTHESE_PASSIVE.pdf) · [Comparateur hors ligne](../../web/comparaison_passive.html) · [Quatorze valeurs p](sensibilite_quatorze.csv) · [Registre CSV](registre_hypotheses.csv)
+
+## H46 · Contrôle de la liste de départ de H03
+
+Le 21 décembre 2026, H46 porte le registre à **44 hypothèses**, dont 26 échecs, 12 résultats non concluants, 2 réussites historiques et 4 études ouvertes. Sur 20 000 listes de sept titres tirées parmi les 50 sociétés liquides de décembre 2017, 57,6 % des rotations dépassent les sept titres conservés et le S&P 500. La proportion tombe à 20,8 % dans le groupe de 500 titres. Le contrôle utilise une période de développement déjà observée.
+
+[Protocole](rotation_univers/PROTOCOLE.md) · [Résultats et correction de BeiGene](rotation_univers/RESULTATS.md) · [Toutes les courbes](../../web/toutes_hypotheses.html)

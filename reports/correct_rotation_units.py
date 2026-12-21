@@ -9,9 +9,10 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "reports")]
+import run_rotation_control as study
+
 import rotation_control as rc
 import rotation_lists as lists
-import run_rotation_control as study
 from universe_data import load_universe
 
 DEST = study.HERE / "corrected"
