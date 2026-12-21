@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="382" viewBox="0 0 1120 382" role="img" aria-labelledby="titre info">
+<title id="titre">H51 principale comparée au S&amp;P 500 dividendes réinvestis, 2018–2024</title>
+<desc id="info">Sur 10 000 dollars au départ, la simulation termine à 41 172 dollars et l’indice à 24 770 dollars. La performance de H51 est inférieure à celle de l’indice en 2018 et 2021, supérieure les cinq autres années.</desc>
+<metadata>Source : results/monthly.csv, case=base, colonnes net et benchmark. SHA-256 b4cebd1eb21bac91a4c49f0fc93000449f2d729c9c9fe5dc2b2c3274cb0a5c8f. Chaque écart annuel vaut 100 fois la différence entre les facteurs de croissance des deux séries de décembre à décembre.</metadata>
+<rect width="1120" height="382" fill="#ffffff"/>
+<g font-family="Noto Sans, Liberation Sans, Arial, sans-serif" font-size="17" style="font-variant-numeric:tabular-nums">
+<text x="2.00" y="27.00" text-anchor="start" font-size="22" fill="#142e41" font-weight="700">A   Capital en fin de mois</text>
+<text x="2.00" y="54.00" text-anchor="start" font-size="17" fill="#425968" font-weight="400">10 000 $ au départ  ·  en dollars américains</text>
+<text x="711.00" y="27.00" text-anchor="start" font-size="22" fill="#142e41" font-weight="700">B   Avance ou retard annuel</text>
+<text x="711.00" y="54.00" text-anchor="start" font-size="17" fill="#425968" font-weight="400">H51 moins l’indice, en points de pourcentage</text>
+<path d="M687.00,5.00 L687.00,361.00" fill="none" stroke="#D5DFE1" stroke-width="1.3"/>
+<path d="M74.00,317.00 L558.00,317.00" fill="none" stroke="#D5DFE1" stroke-width="1.3"/>
+<text x="65.00" y="323.00" text-anchor="end" font-size="16" fill="#425968" font-weight="400">0</text>
+<path d="M74.00,276.67 L558.00,276.67" fill="none" stroke="#D5DFE1" stroke-width="1.3"/>
+<text x="65.00" y="282.67" text-anchor="end" font-size="16" fill="#425968" font-weight="400">10 000</text>
+<path d="M74.00,236.33 L558.00,236.33" fill="none" stroke="#D5DFE1" stroke-width="1.3"/>
+<text x="65.00" y="242.33" text-anchor="end" font-size="16" fill="#425968" font-weight="400">20 000</text>
+<path d="M74.00,196.00 L558.00,196.00" fill="none" stroke="#D5DFE1" stroke-width="1.3"/>
+<text x="65.00" y="202.00" text-anchor="end" font-size="16" fill="#425968" font-weight="400">30 000</text>
+<path d="M74.00,155.67 L558.00,155.67" fill="none" stroke="#D5DFE1" stroke-width="1.3"/>
+<text x="65.00" y="161.67" text-anchor="end" font-size="16" fill="#425968" font-weight="400">40 000</text>
+<path d="M74.00,115.33 L558.00,115.33" fill="none" stroke="#D5DFE1" stroke-width="1.3"/>
+<text x="65.00" y="121.33" text-anchor="end" font-size="16" fill="#425968" font-weight="400">50 000</text>
+<path d="M74.00,75.00 L558.00,75.00" fill="none" stroke="#D5DFE1" stroke-width="1.3"/>
+<text x="65.00" y="81.00" text-anchor="end" font-size="16" fill="#425968" font-weight="400">60 000</text>
+<path d="M74.00,317.00 L74.00,322.00" fill="none" stroke="#425968" stroke-width="1.3"/>
+<text x="108.57" y="344.00" text-anchor="middle" font-size="16" fill="#425968" font-weight="400">2018</text>
+<path d="M143.14,317.00 L143.14,322.00" fill="none" stroke="#425968" stroke-width="1.3"/>
+<text x="177.71" y="344.00" text-anchor="middle" font-size="16" fill="#425968" font-weight="400">2019</text>
+<path d="M212.29,317.00 L212.29,322.00" fill="none" stroke="#425968" stroke-width="1.3"/>
+<text x="246.86" y="344.00" text-anchor="middle" font-size="16" fill="#425968" font-weight="400">2020</text>
+<path d="M281.43,317.00 L281.43,322.00" fill="none" stroke="#425968" stroke-width="1.3"/>
+<text x="316.00" y="344.00" text-anchor="middle" font-size="16" fill="#425968" font-weight="400">2021</text>
+<path d="M350.57,317.00 L350.57,322.00" fill="none" stroke="#425968" stroke-width="1.3"/>
+<text x="385.14" y="344.00" text-anchor="middle" font-size="16" fill="#425968" font-weight="400">2022</text>
+<path d="M419.71,317.00 L419.71,322.00" fill="none" stroke="#425968" stroke-width="1.3"/>
+<text x="454.29" y="344.00" text-anchor="middle" font-size="16" fill="#425968" font-weight="400">2023</text>
+<path d="M488.86,317.00 L488.86,322.00" fill="none" stroke="#425968" stroke-width="1.3"/>
+<text x="523.43" y="344.00" text-anchor="middle" font-size="16" fill="#425968" font-weight="400">2024</text>
+<path d="M558.00,317.00 L558.00,322.00" fill="none" stroke="#425968" stroke-width="1.3"/>
+<polyline points="74.00,276.67 79.76,274.36 85.52,275.93 91.29,276.97 97.05,276.82 102.81,275.85 108.57,275.60 114.33,274.06 120.10,272.66 125.86,272.41 131.62,275.45 137.38,274.61 143.14,278.43 148.90,275.34 154.67,274.01 160.43,273.17 166.19,271.40 171.95,274.30 177.71,271.29 183.48,270.63 189.24,271.36 195.00,270.51 200.76,269.50 206.52,267.78 212.29,266.29 218.05,266.31 223.81,270.48 229.57,276.23 235.33,271.00 241.10,268.81 246.86,267.85 252.62,265.08 258.38,261.35 264.14,263.47 269.90,264.89 275.67,259.19 281.43,256.96 287.19,257.57 292.95,255.93 298.71,253.26 304.48,249.85 310.24,249.38 316.00,247.81 321.76,246.16 327.52,244.01 333.29,247.40 339.05,242.53 344.81,243.04 350.57,239.73 356.33,243.73 362.10,245.92 367.86,243.28 373.62,249.71 379.38,249.59 385.14,255.15 390.90,249.45 396.67,252.20 402.43,258.17 408.19,253.41 413.95,249.85 419.71,253.72 425.48,249.75 431.24,251.39 437.00,248.98 442.76,247.92 448.52,247.62 454.29,243.03 460.05,240.66 465.81,241.87 471.57,245.45 477.33,246.96 483.10,240.56 488.86,237.09 494.62,235.75 500.38,231.41 506.14,228.65 511.90,232.26 517.67,228.06 523.43,224.87 529.19,223.75 534.95,221.49 540.71,219.45 546.48,220.33 552.24,214.66 558.00,217.10" fill="none" stroke="#142e41" stroke-width="3.8" stroke-dasharray="9 6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="558" cy="217.10" r="5.3" fill="#142e41"/>
+<text x="572.00" y="212.10" text-anchor="start" font-size="18" fill="#142e41" font-weight="700">S&amp;P 500</text>
+<text x="572.00" y="236.10" text-anchor="start" font-size="19" fill="#142e41" font-weight="700">24 770 $</text>
+<polyline points="74.00,276.67 79.76,272.84 85.52,272.00 91.29,273.57 97.05,270.70 102.81,269.16 108.57,267.47 114.33,265.59 120.10,259.89 125.86,260.13 131.62,269.93 137.38,275.26 143.14,280.04 148.90,279.36 154.67,280.10 160.43,279.65 166.19,277.10 171.95,280.69 177.71,277.81 183.48,277.58 189.24,277.76 195.00,277.45 200.76,275.25 206.52,272.22 212.29,268.07 218.05,265.58 223.81,271.14 229.57,274.14 235.33,271.97 241.10,270.89 246.86,265.79 252.62,259.24 258.38,254.62 264.14,251.90 269.90,255.35 275.67,250.19 281.43,243.42 287.19,243.78 292.95,244.32 298.71,243.30 304.48,232.28 310.24,232.23 316.00,229.17 321.76,222.78 327.52,216.17 333.29,226.46 339.05,224.80 344.81,231.66 350.57,237.69 356.33,245.92 362.10,250.47 367.86,236.26 373.62,250.45 379.38,247.84 385.14,247.84 390.90,247.84 396.67,247.84 402.43,247.84 408.19,247.84 413.95,247.84 419.71,249.36 425.48,248.82 431.24,250.13 437.00,249.39 442.76,245.50 448.52,240.75 454.29,230.34 460.05,222.12 465.81,217.25 471.57,228.11 477.33,233.15 483.10,222.04 488.86,216.96 494.62,207.03 500.38,167.53 506.14,164.62 511.90,163.92 517.67,124.57 523.43,101.00 529.19,112.04 534.95,108.06 540.71,120.88 546.48,126.54 552.24,142.78 558.00,150.94" fill="none" stroke="#006951" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="558" cy="150.94" r="5.3" fill="#006951"/>
+<text x="572.00" y="145.94" text-anchor="start" font-size="18" fill="#006951" font-weight="700">H51</text>
+<text x="572.00" y="169.94" text-anchor="start" font-size="19" fill="#006951" font-weight="700">41 172 $</text>
+<text x="715.00" y="98.00" text-anchor="start" font-size="17" fill="#425968" font-weight="400">2018</text>
+<rect x="854.36" y="83.00" width="16.64" height="18" rx="1" fill="#a4471e"/>
+<text x="881.00" y="98.00" text-anchor="start" font-size="18" fill="#a4471e" font-weight="700">−4,0</text>
+<text x="715.00" y="132.70" text-anchor="start" font-size="17" fill="#425968" font-weight="400">2019</text>
+<rect x="871.00" y="117.70" width="3.76" height="18" rx="1" fill="#006951"/>
+<text x="884.76" y="132.70" text-anchor="start" font-size="18" fill="#006951" font-weight="700">+0,9</text>
+<text x="715.00" y="167.40" text-anchor="start" font-size="17" fill="#425968" font-weight="400">2020</text>
+<rect x="871.00" y="152.40" width="133.67" height="18" rx="1" fill="#006951"/>
+<text x="1014.67" y="167.40" text-anchor="start" font-size="18" fill="#006951" font-weight="700">+32,0</text>
+<text x="715.00" y="202.10" text-anchor="start" font-size="17" fill="#425968" font-weight="400">2021</text>
+<rect x="783.57" y="187.10" width="87.43" height="18" rx="1" fill="#a4471e"/>
+<text x="881.00" y="202.10" text-anchor="start" font-size="18" fill="#a4471e" font-weight="700">−20,9</text>
+<text x="715.00" y="236.80" text-anchor="start" font-size="17" fill="#425968" font-weight="400">2022</text>
+<rect x="871.00" y="221.80" width="14.19" height="18" rx="1" fill="#006951"/>
+<text x="895.19" y="236.80" text-anchor="start" font-size="18" fill="#006951" font-weight="700">+3,4</text>
+<text x="715.00" y="271.50" text-anchor="start" font-size="17" fill="#425968" font-weight="400">2023</text>
+<rect x="871.00" y="256.50" width="90.37" height="18" rx="1" fill="#006951"/>
+<text x="971.37" y="271.50" text-anchor="start" font-size="18" fill="#006951" font-weight="700">+21,6</text>
+<text x="715.00" y="306.20" text-anchor="start" font-size="17" fill="#425968" font-weight="400">2024</text>
+<rect x="871.00" y="291.20" width="171.25" height="18" rx="1" fill="#006951"/>
+<text x="1052.25" y="306.20" text-anchor="start" font-size="18" fill="#006951" font-weight="700">+41,0</text>
+<path d="M871.00,74.00 L871.00,317.00" fill="none" stroke="#425968" stroke-width="1.4"/>
+<text x="871.00" y="344.00" text-anchor="middle" font-size="16" fill="#425968" font-weight="400">0</text>
+<text x="2.00" y="377.00" text-anchor="start" font-size="15" fill="#425968" font-weight="400">Source   ·   Comptes H51, règle principale et S&amp;P 500 Total Return. Calculs sur les valeurs avant arrondi.</text>
+</g>
+</svg>
