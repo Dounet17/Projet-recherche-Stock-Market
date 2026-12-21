@@ -2,6 +2,8 @@
 
 Ouvrir directement [le catalogue](catalogue.html) ou [le comparateur](toutes_hypotheses.html). Les graphiques, filtres et données fonctionnent sans serveur. Pour naviguer entre les deux pages, les garder dans le même dossier. Les rapports locaux requièrent aussi le répertoire `reports/`. Les liens vers un dépôt SEC ou une annonce d’émetteur nécessitent une connexion.
 
+[Bilan imprimable en deux pages](../reports/lab_2026-11/controle_2026-12-21/BILAN.pdf) · [Comment vérifier une règle existante](../reports/lab_2026-11/controle_2026-12-21/VALIDATION.md)
+
 ## Commencer par une question
 
 - [Que savait-on avant un ordre de H51 ?](toutes_hypotheses.html?compte=h51-delay&debut=2018-01&fin=2024-12&journal=H51&scenario=delay&mois=2018-01&lecture=1#publications) « Lire pas à pas » masque la suite de chaque décision. Avancer de la publication à la sélection, puis au budget et à l’exécution. Ce mode utilise l’archive locale et reste rétrospectif. Le journal relie la date de composition de SPY, le dépôt public, le classement, la préparation, le prix d’enchère et le règlement estimé. Les décisions et les ordres sont exportables séparément.
