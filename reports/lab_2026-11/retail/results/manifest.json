@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "reports/lab_2026-11/dated_spy/holdings.csv": "768b11806464fa0a8a27b0231c2955eabee8d39c119ea81ea172bc768bb4a4cf",
+    "data/night/auction_prices.parquet": "a2e0f3edd7930318478b162564796ca4bdb074e40b53a466f7515e226a0739c2",
+    "data/universe/cash_dividends_dev.parquet": "0ab5b2a613c251ffd8cb85923fefd079cbad4d9d5e0dd863f7dd6a748a4b773d",
+    "data/universe/corporate_actions_dev.parquet": "e5a2238bfaf59f7ce2f420d4add4b4b77ebeb86b92981c04f95a3c23bd672a35",
+    "reports/lab_2026-11/retail/spy_distributions.csv": "f0a376e35b7bafa76949a6055751a098aedc430b03877e85e7801e3c69ab0c15",
+    "data/dated_members/membership.parquet": "fdca63644506f1fa9e187d87818bee8497050e10709503ad60b815f3dceeb92f",
+    "data/french/factors_data.parquet": "d5d5175d471a9b430cafa471a7fc7333704fc70c2354919a597cd8c2b974b0fe",
+    "data/rotation_publique/SP500TR.parquet": "bb3914da49097be263b027425a55237071cd969c240c04ea33a7de7f34e15780",
+    "reports/lab_2026-11/rotation_publique/results/decisions.csv.gz": "9749d91ef04b3c5b9ca9884612440ea33ce7a3a86ef09d9364578d5c98afb970"
+  },
+  "code": {
+    "reports/run_retail.py": "60ca4de2ee8013d236b208bdcecb95daffd2f100a25848ff2574711512985c0a",
+    "src/retail.py": "38de20918f222a5f365e3f62390cb93a71e8a5dc8dedcefe1075ddc94cfe523d",
+    "src/retail_inputs.py": "16b09da5932453caaaaf468f3e7294f23e3f3ae2fcdbabc3af27c53808a33eb2",
+    "reports/lab_2026-11/retail/PROTOCOLE.md": "0d7c64bc397fd4595a07e0c4234aff5012d703537a091211d65dc859f388d075"
+  },
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "outputs": {
+    "accounts.csv": "6b5e630d24196c095697df9a99e8b905e499f4e4542b5668477370d200a86d65",
+    "controls.csv": "8c80b7f457b1280f946d94ee11a5d9855ab1f830a7e3e98ea74ad6ba63551d2e",
+    "coverage.json": "eff63b421d3b691ece1e7254a336a9f4e08c33ecd9cf8e9cf72442dcf1e1f1e7",
+    "daily.csv.gz": "c96f4f183f2f40fd4097fa0de595b87864a65172984781c126d3e68addba98c4",
+    "decisions.csv": "2f52314da438339744a9d50a28a05ddaa0cf69339edca3bc121d997201366b97",
+    "monthly.csv": "b4cebd1eb21bac91a4c49f0fc93000449f2d729c9c9fe5dc2b2c3274cb0a5c8f",
+    "orders.csv": "905d7644e498b66b6bb8e8c6cde955d77d76ed20d06022a9502f1a29741652d2",
+    "random.csv.gz": "24e9a093ab5022f80a39c1e674e8916d1bca286d7497e593a4da67b76a80aed5"
+  }
+}

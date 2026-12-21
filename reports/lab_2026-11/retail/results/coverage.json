@@ -1,0 +1,13 @@
+{
+  "rows": 29432,
+  "missing": 8,
+  "rejected_time": 1,
+  "divergence_bar": 4,
+  "early_closes": 18,
+  "clock_disagreement": 0,
+  "no_mark": 0,
+  "exits": 0,
+  "splits": 8,
+  "dividends_stocks": 178,
+  "dividends_spy": 28
+}

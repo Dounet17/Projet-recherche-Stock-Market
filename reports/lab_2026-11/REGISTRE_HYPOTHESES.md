@@ -123,3 +123,9 @@ Le 21 décembre 2026, H46 porte le registre à **44 hypothèses**, dont 26 éche
 Le 21 décembre 2026, le registre compte **48 hypothèses**, dont 28 échecs, 14 résultats non concluants, 2 réussites historiques et 4 études ouvertes. La sélection mensuelle H47 sur les sept premières lignes publiées de SPY dépasse le S&P 500 sur 1997–2024 et 2018–2024. Elle échoue sur 1997–2017, la contre-épreuve fixée à l'avance, tout comme H48. Les secteurs H49 et les vingt actions H50 dépassent l'indice avant 2018 avec une incertitude trop grande puis perdent sur 2018–2024.
 
 [Résultats et sources](rotation_publique/RESULTATS.md) · [Règles avant calcul](rotation_publique/PROTOCOLE.md) · [Rejouer les décisions](../../web/toutes_hypotheses.html?vue=public#publications)
+
+## H51 · Ordres préparés la veille
+
+Le 21 décembre 2026, le registre compte **49 hypothèses**, dont 28 échecs, 15 résultats non concluants, 2 réussites historiques et 4 études ouvertes. Sur 2018–2024 les mêmes 84 cibles que H47 laissent 41 172 USD après frais en actions entières, contre 24 770 pour le S&P 500 TR. Les 20 000 témoins aléatoires et la vérification des ordres n’apportent pas d’années indépendantes supplémentaires.
+
+[Protocole H51](retail/PROTOCOLE.md) · [Résultats et mise en situation](retail/RESULTATS.md)
