@@ -45,6 +45,8 @@ Le [prolongement sur 53 ans](../../long_rotation/RELECTURE.md) retrouve H53 au m
 
 Deux limites ont été traitées séparément. Le [décompte des probabilités par blocs](BLOCS.md) confirme le résultat de H53 sur 1972–1996 pour la durée annoncée, sans faire disparaître sa sensibilité à cette durée. La [recherche des droits des porteurs lors des sorties sans cours](../sorties/RAPPORT.md) documente les événements couverts par la convention de décote. Les sommes, titres reçus et jours de règlement ne sont pas tous établis.
 
+Le [contrôle des références historiques](INDICE.md) complète ces deux points. H53 conserve son avantage central dans les huit lectures documentées de l’indice. Après perte intégrale des sorties sans cours, le signe dépend de la référence. Pour H55, le test principal à partir de 1997 reste non concluant.
+
 ## Reproduction en lecture seule
 
 Depuis la racine du dépôt, avec les archives locales de développement et les pages publiées, lancer le groupe de contrôles suivant.
