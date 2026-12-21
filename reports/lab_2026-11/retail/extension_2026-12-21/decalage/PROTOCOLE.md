@@ -1,0 +1,8 @@
+# H51 décalée · Deuxième lecture à la demande du 21 décembre 2026
+
+Le résultat de H51 principale est déjà connu sur les deux fenêtres du [test complémentaire](../RESULTATS.md). La question ultérieure porte sur la variante qui avait terminé [2018–2024 avec 46 408,91 $](../../DECALAGE.md). Cette vérification descriptive est décidée après observation des résultats de la règle principale. Elle reste séparée de la mesure initiale. Aucun autre décalage n’est essayé.
+
+- Reprendre exactement le cas `delay` du [lanceur d’origine](../../../../run_retail.py) avec `Costs(delay=1)`. Contrôler d’abord les 84 choix, les ordres et les soldes de cette variante sur les journaux historiques.
+- Conserver les [23 décisions déjà enregistrées](../results/decisions.csv) et les [mêmes pièces](../sources/manifest.json). Après le signal, le premier ordre pour un changement de cible arrive à la deuxième clôture suivante. La quantité et la limite dépendent de la veille de l’exécution prévue. La règle des deux séances pleines après la vente avant de préparer un achat et la liquidation finale restent inchangées.
+- Calculer en une fois les deux comptes en espèces avec 10 000 $ au départ. Le premier part le 31 décembre 2024 et le second le 30 octobre 2026. Fin commune à la clôture du 30 novembre 2026. Aucun décalage de la fin de période, des choix de titres ni des témoins. Comparer les résultats à ceux de H51 principale, du S&P 500 Total Return et de SPY conservé. Signaler les refus éventuels, les frais, les distributions et la baisse maximale. Le mois isolé est compris dans la période longue.
+- Préserver les deux résultats quel que soit leur signe. Contrôler les opérations en repartant des journaux, sans modifier la règle ni réexécuter la mesure. Aucun ordre réel.
