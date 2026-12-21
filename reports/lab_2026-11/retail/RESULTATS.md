@@ -27,7 +27,7 @@ Chaque cas part de 10 000 USD le 29 décembre 2017 et se termine le 31 décembre
 | H51 avec une séance de retard supplémentaire | 46 408,91 $ | 24,52 % | −41,73 % | 54 | 526,92 $ |
 | H51 en excluant à la fois Tesla et Nvidia | 31 016,47 $ | 17,55 % | −41,41 % | 56 | 457,92 $ |
 
-Le compte reconstitué de H51 laisse **21 995,85 $** par rapport aux 63 168,03 $ de H47 sur sept ans. L’ensemble des contraintes d’exécution, les espèces et l’absence de réinvestissement expliquent l’écart entre les comptes à cibles identiques. La comparaison ne sépare pas chaque effet. Le scénario de retard plus favorable reste une sensibilité. La suppression de Tesla et Nvidia est un diagnostic choisi après étude du rôle de ces deux entreprises.
+Le compte reconstitué de H51 termine **21 995,85 $** sous les 63 168,03 $ de H47 sur sept ans. L’ensemble des contraintes d’exécution, les espèces et l’absence de réinvestissement expliquent l’écart entre les comptes à cibles identiques. La comparaison ne sépare pas chaque effet. Le scénario de retard plus favorable reste une sensibilité. La suppression de Tesla et Nvidia est un diagnostic choisi après étude du rôle de ces deux entreprises.
 
 Le témoin SPY achète 35 parts le 3 janvier 2018 et conserve 528,81 $ en espèces après l’achat. Il finit avec 1 475,15 $ de distributions séparées, dont le dernier droit de décembre est payable le 31 janvier 2025. Les 28 taux viennent de [State Street](https://www.ssga.com/library-content/products/fund-data/etfs/us/spdr-etf-historical-distributions.xlsx). La marge de 5 % de l’ordre initial et le non-réinvestissement pénalisent ce témoin. La comparaison principale reste celle avec le S&P 500 TR. H51 a droit à 233,74 $ de dividendes sur la période. Voir le [contrôle des distributions et divisions](DISTRIBUTIONS.md).
 
@@ -62,11 +62,14 @@ L’[audit préalable](AUDIT.md) et les contrôles du lanceur utilisent des sér
 
 Les 29 432 observations de 2016 à 2024 couvrent les 12 titres figurant au moins une fois sur une liste et SPY. Huit enchères manquent, une est hors horaire. La barre quotidienne sert alors uniquement au signal et à la valorisation. Les 54 ordres centraux trouvent une enchère conforme. Le plus grand rapport quantité sur taille d’enchère atteint environ 0,0135 %. La taille publiée ne garantit ni l’accès d’un client à l’enchère ni le prix d’une transaction réelle. Une seule division affecte le compte central, celle de Nvidia le 10 juin 2024, avec 42 actions devenant 420. Aucune sortie de l’indice ne concerne les lignes détenues. Voir la [couverture](results/coverage.json).
 
+Une [reconstitution indépendante](RELECTURE.md) retrouve les 84 choix, les 274 ordres des différents scénarios, 12 334 valorisations quotidiennes et les 20 000 témoins au centime. Le compte central subit son plus grand retard le 6 juin 2019, avec 8 581,71 $ contre 10 944,72 $ pour l’indice. Son sommet de **58 611,66 $ le 18 juin 2024** précède une baisse de 29,75 % jusqu’au solde final.
+
 La méthode réduit le biais de sélection des entreprises et permet de reconstituer les ordres avec des informations antérieures à l’exécution. Elle reste concentrée sur une action et évaluée sur une période courte, déjà étudiée lors du choix de la règle. H47 a perdu face à l’indice en 1997–2017. H51 n’a pas d’historique d’enchères permettant de trancher cette même question avant 2018.
 
 ```bash
 venv/bin/python -I reports/verify_retail_actions.py
 venv/bin/python -I reports/run_retail.py --verify
+venv/bin/python -I reports/reconcile_retail.py
 venv/bin/python -I tests/test_retail.py
 venv/bin/python -I tests/test_retail_independent.py
 ```
