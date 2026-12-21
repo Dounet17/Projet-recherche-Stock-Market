@@ -37,3 +37,7 @@ venv/bin/python -IB reports/check_ford_distribution.py
 ```
 
 Le [contrôle des rangs](../../../check_rank_evidence.py) ne transmet à aucun trimestre suivant le résultat d’une modification de prix. Le [relevé par compte](choix.csv) utilise les positions antérieures archivées. Les 1 624 vérifications isolées sur ces journaux partagent les mêmes 68 variations. Le [second calcul ciblé](../../../check_ford_distribution.py) ne lit que les prix de la fenêtre de Ford et confirme séparément la décision sensible. Aucune nouvelle hypothèse, simulation d’ordre ou estimation de capital corrigé.
+
+## Pièce complémentaire sur General Dynamics
+
+Le [complément des cotations](../cotations/complement.csv) distingue le 30 mars 1993, après la première publication des relevés. L’écart d’environ 30,64 points de base entre le facteur archivé et le calcul fondé sur la distribution de 20 USD entre dans [huit trimestres](complement_signaux.csv). Dans quatre de ces fenêtres figure également le mouvement de Grumman. Le premier signal du 1er avril 1993 est trop rapproché pour que la variation entre dans la note de General Dynamics. Sa note change aux sept dates suivantes, sans changement de son rang. Les [douze lignes observées](complement_variations.csv) comprennent huit fois General Dynamics et quatre fois Grumman. Les [seize choix de H53 et H55](complement_choix.csv) restent identiques. Il s’agit du même épisode de marché pour les deux journaux.

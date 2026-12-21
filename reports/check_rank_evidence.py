@@ -3,7 +3,7 @@
 Calcul local, sans simulation de portefeuille. On repart toujours des positions
 ciblées précédemment dans le journal d'origine, jamais d'un classement corrigé.
 La sortie standard sert à exporter les contrôles avec --table. Sans ce paramètre
-on exige la concordance avec les trois pièces publiées.
+on exige la concordance avec les pièces publiées.
 """
 
 import argparse
@@ -433,12 +433,29 @@ def compute():
             hashlib.sha256(render(initial).encode()).hexdigest() == hash_value,
             "Écart au premier relevé " + key,
         )
+    extra = observations(FOCUS.with_name("complement.csv"), days, prices)
+    supplemental(days, index, prices, present, quotes, extra, logs, tables)
     return tables
+
+
+def supplemental(days, index, prices, present, quotes, extra, logs, tables):
+    """Les dates du second relevé, avec les éventuels recouvrements du premier."""
+    ensure(
+        extra and not {(q.i, q.name) for q in quotes} & {(q.i, q.name) for q in extra},
+        "Complément vide ou redondant",
+    )
+    partial = {i: g for i, g in logs.items() if any(i - 504 < q.i <= i for q in extra)}
+    before = [q for q in quotes if any(i - 504 < q.i <= i for i in partial)]
+    check = analyze(days, index, prices, present, before + extra, partial)
+    for key, rows in check.items():
+        tables["complement_" + key] = rows
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--table", choices=TABLES)
+    parser.add_argument(
+        "--table", choices=(*TABLES, *("complement_" + t for t in TABLES))
+    )
     args = parser.parse_args()
     tables = compute()
     if args.table:
