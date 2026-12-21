@@ -73,3 +73,11 @@ venv/bin/python -I reports/reconcile_retail.py
 venv/bin/python -I tests/test_retail.py
 venv/bin/python -I tests/test_retail_independent.py
 ```
+
+## Vérifications complémentaires du 21 décembre 2026
+
+- [La liste et les ordres étaient-ils déterminables sans les prix suivants ?](CHRONOLOGIE.md)
+- [Une deuxième archive donne-t-elle les mêmes classements et prix ?](PRIX.md)
+- [D’où viennent les 5 236,73 USD qui séparent le compte décalé du central ?](DECALAGE.md)
+- [Quelle incertitude reste-t-il en tenant compte des 528 courbes comparées ?](../controle_2026-12-21/selection/RESULTATS.md)
+- [Quels titres et quelles années expliquent l’avance de H51 sur le S&P 500 ?](AVANCE.md)

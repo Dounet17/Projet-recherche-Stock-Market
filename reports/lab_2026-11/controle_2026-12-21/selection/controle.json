@@ -1,0 +1,26 @@
+{
+  "semence": 20261221,
+  "tirages": 49999,
+  "points": 84,
+  "comptes": 528,
+  "etudes": 33,
+  "empreinte_ecarts": "e6315fcef5563f577a7b491500d0ad3125eb9ca54320ccf59dcab6742ad9d82f",
+  "methode": "b0ecb1629678961a2a7e3c1722a11322a022f90a7c54466a6ea129fce3af11de",
+  "blocs": {
+    "6": {
+      "comptes_variable_nulle": [],
+      "p_seule_sous_005": 44,
+      "p_maximum_sous_005": 0
+    },
+    "3": {
+      "comptes_variable_nulle": [],
+      "p_seule_sous_005": 46,
+      "p_maximum_sous_005": 0
+    },
+    "12": {
+      "comptes_variable_nulle": [],
+      "p_seule_sous_005": 49,
+      "p_maximum_sous_005": 0
+    }
+  }
+}
