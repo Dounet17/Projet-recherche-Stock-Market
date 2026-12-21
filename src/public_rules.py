@@ -94,7 +94,7 @@ def contemporaneous_symbol(key, day):
     """Libellés pour l'affichage des lignes de SPY, jamais utilisés pour le classement."""
     if key == "XOM" and day < pd.Timestamp("1999-12-01"):
         return "XON"
-    if key == "T" and day < pd.Timestamp("2005-11-21"):
+    if key == "T" and day < pd.Timestamp("2005-12-01"):
         return "SBC"
     if key == "GOOGL" and day < pd.Timestamp("2014-04-03"):
         return "GOOG"

@@ -76,6 +76,9 @@ class Signals(unittest.TestCase):
             contemporaneous_symbol("META", pd.Timestamp("2018-01-02")), "FB"
         )
 
+        self.assertEqual(contemporaneous_symbol("T", pd.Timestamp("2005-11-30")), "SBC")
+        self.assertEqual(contemporaneous_symbol("T", pd.Timestamp("2005-12-01")), "T")
+
     def test_weights_and_filter_sequence(self):
         m, docs = fixture()
         i = m.days.get_loc(pd.Timestamp("2002-01-03"))

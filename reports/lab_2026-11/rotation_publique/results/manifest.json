@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "reports/lab_2026-11/dated_spy/holdings.csv": "768b11806464fa0a8a27b0231c2955eabee8d39c119ea81ea172bc768bb4a4cf",
+    "reports/lab_2026-11/dated_spy/filings.csv": "fd5cee44f29b732fd92d3d2cc334fe7585ad0fae9630e1d1a378b1d16ed821bd",
+    "data/dated_members/prices.parquet": "6c44db1ac1ae18bf7b9bb10a48bd2e7ae79e821a3bcd99c462ecf6683cf4766c",
+    "data/dated_members/membership.parquet": "fdca63644506f1fa9e187d87818bee8497050e10709503ad60b815f3dceeb92f",
+    "data/french/factors_data.parquet": "d5d5175d471a9b430cafa471a7fc7333704fc70c2354919a597cd8c2b974b0fe",
+    "data/passive_indices/sp500.csv": "448877cf747c87eb2a59df6397757318088908e86451375e2d98ef32119ece26",
+    "data/rotation_publique/SP500TR.parquet": "bb3914da49097be263b027425a55237071cd969c240c04ea33a7de7f34e15780",
+    "data/rotation_publique/XLB.parquet": "5417cc26c0822f23f8e5548e906cf4d79d9a0c5fc28cef5d3d09391389bf59c1",
+    "data/rotation_publique/XLE.parquet": "8bd56e4694a330adbc332b55be59d2776f2b7744c68ced59395e05d8ff1414b6",
+    "data/rotation_publique/XLF.parquet": "83a05ea11c3c2c86db5949118a3981c0e6db4242bdeab360a33a117e02e2216f",
+    "data/rotation_publique/XLI.parquet": "6dda74da7265022fba931696e6deb7a100837bade182c9cc7725c6f4fb79623c",
+    "data/rotation_publique/XLK.parquet": "c52ae3f3e51b5c1ba079b4fc11f731d34d86728e50822d7ad06dbe2727719c59",
+    "data/rotation_publique/XLP.parquet": "6a819152b2074f9dc625005da33d0366b5d3c2c0a908f387b77b9cbe1655eb1f",
+    "data/rotation_publique/XLU.parquet": "c2c229d04f3938b1508dcb9b4aca3552a91b2f655052fe61c5752a934624d1f1",
+    "data/rotation_publique/XLV.parquet": "a06678268525eb68c22de8acaee3dc394945a22be128f2331c7e36c25b2487f2",
+    "data/rotation_publique/XLY.parquet": "6aff0a340da6383b5358ed64275c4d04b5a512fc92114b8fa1ca45b529e7a7b1"
+  },
+  "code": {
+    "src/public_account.py": "67c2bb04dc64e6c3e4bf19bdae366b98a81cbdcf55d489787b8e989d18b4243b",
+    "src/public_inputs.py": "99c97d51df001dda2357a7fdafb7a3cc7a727b7515d5de21909d69c4a1f3f537",
+    "src/public_rules.py": "499678640d2e695a959438befd4b75385f8e207be2d88ac874e5b56195055337",
+    "src/public_statistics.py": "77d433831c28affc21e072a7aab9181e1c5821e3937496195d16ae7a3cdcd749",
+    "reports/run_public_rotation.py": "9ea66245c692254c3b7f784345ad4c228f1a7369646e1c65bb2832a269ccf3a4",
+    "reports/lab_2026-11/rotation_publique/PROTOCOLE.md": "883d0430765bdbbb0dce4e9e884c3902ecfcd00b249e60c565082e2cb5df7ea9"
+  },
+  "numpy": "2.5.4",
+  "pandas": "3.0.6",
+  "outputs": {
+    "accounts.csv": "5c4187ad8ba6c80f226e90b7be727e9d208872e6a0d69008b1249d06e0133b81",
+    "daily.csv.gz": "629c27012debdb4bb82f95ad65c1e62af673b4d59fd19d7a54792b8346097152",
+    "decisions.csv.gz": "9749d91ef04b3c5b9ca9884612440ea33ce7a3a86ef09d9364578d5c98afb970",
+    "five_years.csv": "ccedbc348d98fc6e8849d91ed3b5e745e1bfa246ca9f4f4c0d153541e61fea17",
+    "inference.csv": "cb24827e82497e413d8f857fc54a6b0664d9eee8609fda22448a43c6ab692346",
+    "links.csv": "7ef16843a65d41f2514fd50732fc2d6fe1ada24a3f7b578f53f703edb72c687a",
+    "monthly.csv.gz": "349da700d0ca9a3559feec62f4515fe2664a30dae33d2df205907b54de300398",
+    "trades.csv.gz": "bd1e3a4391a358858a7a734c011656ec61987a4b1afe943839733793d3cb9d84",
+    "verdicts.csv": "ff623572aeee09619787afcba0e893fe6408ce6c0093c2cafa16286d0930d42a",
+    "without.csv": "cf3513d2184c76976f088c916e5d219fcadc904cfb38854d8b3296c70e0a5d1b"
+  }
+}

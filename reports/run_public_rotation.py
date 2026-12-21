@@ -336,7 +336,9 @@ def verify(folder):
             raise ValueError("Sortie modifiée " + name)
     accounts = pd.read_csv(folder / "accounts.csv")
     evidence = pd.read_csv(folder / "inference.csv")
-    verdicts = pd.read_csv(folder / "verdicts.csv")
+    # Un vecteur de probabilités toutes égales à 1 est lu comme entier par défaut.
+    verdicts = pd.read_csv(folder / "verdicts.csv", dtype={"p": float, "holm4": float})
+    evidence = evidence.astype({"p": float, "holm4": float})
     pd.testing.assert_frame_equal(verdicts, classify(accounts, evidence))
     monthly = pd.read_csv(folder / "monthly.csv.gz")
     daily = pd.read_csv(folder / "daily.csv.gz")
