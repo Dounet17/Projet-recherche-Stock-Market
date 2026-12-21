@@ -135,3 +135,9 @@ Le 21 décembre 2026, le registre compte **49 hypothèses**, dont 28 échecs, 15
 Le 21 décembre 2026, le registre compte **52 hypothèses**, dont 29 échecs, 16 résultats non concluants, 3 réussites historiques et 4 études ouvertes. H53, sélection trimestrielle de vingt membres du S&P 500, réussit le test historique annoncé sur 1972–1996 face au S&P 500 dividendes compris et au marché de French. L’inférence reste sensible à la taille des blocs et au nombre d’idées examinées. H52 échoue sur cette période. H54 dépasse l’indice sur les trois grandes périodes, mais sa combinaison a été conçue après observation des deux plus récentes et son test historique est non concluant.
 
 [Protocole](early_rotation/PROTOCOLE.md) · [Résultats et limites](early_rotation/RESULTATS.md) · [Courbes sur 1972–1996](../../web/toutes_hypotheses.html?vue=public&debut=1972&fin=1996)
+
+## H55 · Règle trimestrielle inchangée sur 53 ans
+
+Le 21 décembre 2026, le registre compte **53 hypothèses**, dont 29 échecs, 17 résultats non concluants, 3 réussites historiques et 4 études ouvertes. Sur 1972–2024, H55 atteint 13,62 % par an contre 10,99 % pour le S&P 500, dividendes compris. L’avance sur 1997–2024 reste incertaine et le compte perd face à l’indice sur 2018–2024. Première utilisation de la [classe commune](../../src/hypotheses.py) avec contrôle des résultats archivés distinct du calcul.
+
+[Protocole](long_rotation/PROTOCOLE.md) · [Résultats et décennies glissantes](long_rotation/RESULTATS.md) · [Catalogue](../../web/catalogue.html#H55)
