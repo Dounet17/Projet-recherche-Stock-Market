@@ -1,19 +1,38 @@
 """Chronologie des observations et des preuves de prêt des derniers calculs."""
 
-from pathlib import Path
+import runpy
 import sys
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
 import numpy as np
 import pandas as pd
-import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reports"))
-from run_remaining_bad_news import CLOSE, OPEN, MINUTE, measures, ms
-from run_remaining_monthly import event_means
-from remaining_loan_records import attach
 from remaining_identity import identify
-from night_study import basket_account, night_account
+from remaining_loan_records import attach
+from run_remaining_monthly import event_means
 from settle_remaining_night import execution_price
+
+from night_study import basket_account, night_account
+
+
+def fake_sessions(path):
+    # Le lanceur historique charge un calendrier au moment de son import.
+    # Les exercices sur les barres aux séances 40 et 47 exigent seulement des horaires.
+    if path.name != "calendar.parquet":
+        raise AssertionError(f"Lecture inattendue {path}")
+    days = pd.bdate_range("2018-01-02", periods=60)
+    return pd.DataFrame(
+        {"date": days, "open": days + pd.Timedelta("9h30min"), "close": days + pd.Timedelta("16h")}
+    )
+
+
+with patch.object(pd, "read_parquet", side_effect=fake_sessions):
+    _exercise = runpy.run_path(str(ROOT / "reports/run_remaining_bad_news.py"))
+CLOSE, OPEN, MINUTE, measures, ms = (_exercise[k] for k in ("CLOSE", "OPEN", "MINUTE", "measures", "ms"))
 
 
 class RemainingStudiesTest(unittest.TestCase):
