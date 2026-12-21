@@ -57,3 +57,28 @@ Les [témoins déjà tirés](aleatoires.csv) reproduisent le calendrier d’exé
 Avec les mêmes mois d’activité, environ un parcours sur cinq dépasse le compte central. Les tirages changent plus souvent de titre et paient davantage de passages d’ordres que la centrale, qui en compte 54. Cette comparaison mélange sélection, attentes et coûts. Elle ne permet pas de classer la variante décalée. Les quantiles et décomptes ont été rapprochés des 20 000 soldes sans refaire de tirage. La [reconstitution des transactions](../../retail/RELECTURE.md) examine séparément la génération des parcours.
 
 Reproduction locale suivant la [méthode annoncée](METHODE.md) avec `venv/bin/python -IB reports/check_retail_references.py`. Aucun prix ultérieur à 2024 ni nouvelle décision de portefeuille.
+
+## Pouvait-on refaire les ordres sans connaître les soldes de la veille ?
+
+**Oui, sur les deux calendriers archivés.** Le premier [contrôle des instructions](../../retail/CHRONOLOGIE.md) reconstruit les ordres à partir des états du compte arrêtés chaque veille. Le [second contrôle](../../../check_retail_sequence.py) retire même cette information. La [note de méthode](SEQUENCE.md) date ce complément après lecture des résultats.
+
+L’unique entrée de trésorerie est le dépôt initial de 10 000 USD par compte. À chaque première séance du mois, le programme reprend les pièces SEC, l’appartenance à l’indice, les 200 dernières séances et les seules divisions déjà effectives. Il compte les séances d’attente au fil du calendrier et fige l’instruction de la veille avant d’ouvrir l’enchère du lendemain. La vente du 31 décembre 2024 est programmée le 30. Les dividendes n’interviennent jamais dans la capacité d’achat. Les [droits séparés](../reglements/RAPPORT.md) sont donc vérifiés à part.
+
+Le programme de reconstitution s’exécute dans un processus distinct. Les chemins des journaux, de la base et des pages lui sont interdits. Les lectures Arrow portent uniquement sur les fichiers autorisés, avec projection et filtrage des champs. Le programme contrôle les dates reçues. Le premier processus s’arrête avant que le lecteur ne confronte les enregistrements à H51. Il n’importe aucun moteur de négociation. Ces précautions permettent de repérer une dépendance accidentelle aux résultats. Ce dispositif n’est pas conçu pour isoler du code malveillant.
+
+| Pièce vérifiée | Rapprochements exacts | Contrôles sur copies modifiées |
+|---|---:|---:|
+| Choix mensuel commun aux deux calendriers | 84 sur 84 | 168 sur 168 |
+| Instructions et constats d’enchère | 108 sur 108 | 972 sur 972 |
+| États aux dates d’apport, signal, préparation ou exécution | 358 sur 358 | 1 074 sur 1 074 |
+
+Les 358 états couvrent 165 dates de la règle centrale et 193 de la variante décalée. Plusieurs étapes peuvent coïncider le même jour. Les 648 lectures Arrow comprennent le calendrier, les identifiants, les prix et les divisions. Les frais cumulés, les quantités et les espèces hors droits concordent dans les deux livres.
+
+Les contrôles négatifs changent **une seule cellule** d’une copie du journal à chaque passage. Pour les choix, ils remplacent le jour de dépôt par le premier jour du mois ou le titre choisi par SPY. Pour les ordres, ils placent la préparation le jour de l’exécution ou ajoutent une unité à chacun de huit champs numériques, séparément. Pour les états, ils ajoutent une action ou un centime au solde ou aux frais. Les 2 214 incohérences ont été détectées. Ces essais vérifient la sensibilité du rapprochement à ces erreurs précises. Une erreur commune aux deux sources pourrait encore passer inaperçue.
+
+Ce contrôle partage les fonctions de lecture de la première étude de chronologie. Il retire sa dépendance aux soldes et aux positions publiés. Il ne garantit ni la diffusion des données brutes sans correction ultérieure, ni l’accès aux [ordres chez un intermédiaire](../reglements/OFFRE.md), ni un rendement futur.
+
+```bash
+OPENBLAS_NUM_THREADS=1 venv/bin/python -IB reports/check_retail_sequence.py
+venv/bin/python -IB tests/test_retail_sequence.py
+```
