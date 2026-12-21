@@ -90,9 +90,13 @@ La fusion bat l’indice sur les trois grands intervalles 1972–1996, 1997–20
 
 Les trois hypothèses ont été déclarées dans la révision locale `0843ece`, le calcul figé dans `0211249`. L’[archive historique des membres](https://github.com/Johnbrick123/sp500-data/releases/tag/snapshot-2026-12) est une reconstitution de plusieurs fournisseurs. Les erreurs d’identité, les ajustements et les prix manquants peuvent influer sur les résultats. Le classement chronologique et le maintien des entreprises disparues réduisent les risques de regarder l’avenir. La validation sur une période prospective reste ouverte.
 
+La [vérification indépendante des choix](CHOIX.md) retrouve les 1 600 décisions et les 8 000 scores publiés sur les deux scénarios de données de H53. Parmi les 459 titres ciblés sur 25 ans, **172 ne sont plus membres fin 1996**. L’univers inclut bien des titres disparus de l’indice. Un volume n’est pas observé pour 2 708 des 2 846 opérations ordinaires. L’exécution exacte au prix simulé ne peut donc pas être établie. Le [second calcul des soldes](RELECTURE.md) retrouve les 51 comptes avant 1997 et les 33 combinaisons ultérieures. Les 24 retraits sans cours de sortie restent des approximations.
+
 [Empreintes](results/manifest.json) · [Ordres des deux composantes](results/trades.csv.gz) · [Comptes quotidiens](results/daily.csv.gz) · [Soldes mensuels](results/monthly.csv.gz) · [Soldes annuels](results/annual.csv) · [Verdicts](results/verdicts.csv)
 
 ```bash
 venv/bin/python -I reports/run_early_rotation.py --verify
+venv/bin/python -I reports/verify_early_picks.py
+venv/bin/python -I reports/reconcile_early.py
 venv/bin/python -I -m unittest discover -s tests -p 'test_early*.py'
 ```
