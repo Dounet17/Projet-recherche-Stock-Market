@@ -1,0 +1,470 @@
+{
+  "source": "Jensen, Kelly et Pedersen, Global Factor Data, https://jkpfactors.com/data",
+  "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "date": "2026-12-21",
+  "period": "1991-01 to 2024-12",
+  "slice_sha256": "cb1a535803ed72e0b1eec55868ccf63d644f248675c0c9fbdb5c3272dad9b981",
+  "us_factors_sha256": "61144e30ccb241fda96dc001ac51dbd2b7fb5c528a2fc3176869baaf61e1ca98",
+  "files": [
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Baus%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "0a82ad045033b6c28116eb6f106ae221740b21f61b94806663d65ec8943f0eaa",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Baus%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "18430bc6d64120929fd6481fe6c26dff2ed81e79fea2c74c3afd50352dd1c86e",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Baus%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "13999bd21e53b0acf08cddd690f182451c64663a4412f6e4f116c9e8d8f86954",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Baus%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "6892ba6585d9b47c06a1bf5f3517fd2cfbd4bca458fb5341f5b5371b8ba1979f",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Baut%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a51874029946e4c0e48883bae4a20ec835c269c2c95244f489d8c9c491ca4968",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Baut%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "1d1cc994acb01f5bb4aad3ef2474f19d69fd9a1b6657ba6a37555e55ed6a71b4",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Baut%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "476db9ee4f8113377114e7d0e22fbe5c802857d76bfd41167042ead626d85186",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Baut%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "7133d93136dd20b05a0fdc50403fa0c9848f50ee4b6454549177b2468245813b",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbel%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c412bff8a4961dfe02ad10f4eec6737cba3692d4ba734ae8f3ad30bfb015bad9",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbel%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b1420a60eb86c02c6bf56985d2c1405cf0bb64c5d9d4532081132c0087330e17",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bbel%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "b814fee652d022f9a51f9516c7571caf62a5072cb26d7f0ae4bf92a6c6d636b8",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bbel%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "08682bd3b64ed1c20a6416d43e8bf93e4825e997422ee4c349fe678e44554bd6",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bcan%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "43caef54591fc09a01fc07ef4737dbafe8cc43aa84f4f4e49bbeed9858c90d21",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bcan%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "2a5492dfbcfd87f43428f67bac180607aeb6693ef33ba5e31378c1de016ebad9",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bcan%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "e01ac03dd3b1ea08138b4eaaa4b157395032d6b22fb4525b7020b44f1e1a9a61",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bcan%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "c713a7f273a5f08c35de91d1e62bcbe632d862ecef5f88a1509b7f0fb9b0bc2a",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bche%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "3dfa1f0b23b02c89653c888e039a29046709e7063766fff5e152e390e4d4885b",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bche%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "7982cd40b785597826ca0f4d370407dbd1d8f89c635281603a40278bdd892d71",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bche%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "cc6f7e3667fba0c2bf5914266ff1752648d85e6e4f4017134e57b66b35462835",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bche%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "712e5ab5a7702d66a2b9d7ebc6dae4de7669a6f2e2cea10ee9bd7415dcf31c15",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bdeu%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "26e1aeb580c30b6ce687e7350ef79b6eb769fc4962d7025fb88d68a944f6777c",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bdeu%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "546d9db61009184934691f50e9110e92201dd41e85065b73c036bbbea557e2a5",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bdeu%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "23aaf0132aa1bf016dce6aeddbeea2f811c7f3b968e36bdc59c4e5257d0babe4",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bdeu%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "8d2b4f15da41026118f4b645beb9ab9f41b15400a1f021a84c87ab5147096e4d",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bdnk%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "561356189137703784e336ebe998a5fec51b41e7f090027c566e211eb2759d15",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bdnk%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "4bfceab6c363f7885af2b740915e53c20632204d843e63add5e78a83066ccc44",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bdnk%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "313fe2da19dae729436a9a806744541eed583f8281871070a2fca1dbe85d1337",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bdnk%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "2c702335489cffc6108454bb7159d5e2b2f5e9c1bf38a6d30cef885755f727f0",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Besp%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "d232cf7e4e6aac86e570f6030d8f5e590285fecc555c1b52adddc7d80ebfe3da",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Besp%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "5b9894637edf4887431a8496565fa1df0468f5591772d52585892a24bdf0a888",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Besp%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "67049e30fa4d0d76551554d3ed2f28f0f13ab057ee9e5e728023c6caa3f0ab4b",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Besp%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "3f5e960b77027731dd8daa307c93fa91b0ca425f5f481f0c21823471938669cc",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bfin%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "4c7588ea55119a9d15bbe7f9df0a207fac42ef14cf9cf70a8ae5c552c35f49ed",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bfin%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "4026be8f914afa717b22fb2a8ed1295b5e3f1976d7750d871fb4112b7ce44c99",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bfin%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "88ca691e73651b3cfd86d206c8168b85c86911fb83551982b2ff7abd5fede618",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bfin%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "601508ca80e03fa659d86302eb42a7ad4cae1f75d68b2695dcff9f0353c20372",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bfra%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c89d99eafbadc50a3090a29103fcb6c2da07cf5021b27a3776b24912c200188f",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bfra%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "aba2f2c120cc3a55bcac30a9b92f050ea3e7beadf6e7749e016b5a0c356564fa",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bfra%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "0d31587535b51347e78c4c2c8647483f30911a2e049e7a1616de2d018cb94a01",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bfra%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "e0061d5a0f9c52d4b6282382b696279a5045aec72a7e0311591cbd214b700893",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bgbr%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "d2bc8556898ed8669dd6f75883692d6bf1125a37b7d86db55c0f7ba868083010",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bgbr%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "4a72e3ca720bf27968606ba128a47581c197661476da84853d40cc156f52f167",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bgbr%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "2bf2428a1074e52b0034ae8638c501bb36fc618507494baa39513067e49c5f54",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bgbr%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "40ad5bb3b77158f5549063a3517e631209025207159e11316de7383b43011697",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bgrc%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "97cca1f78b7ebdef734c0f9ec89e3c15335d93dc15e3f828a1c3675cc7f07a2b",
+      "slice_rows": 1188
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bgrc%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "ab7d2be4fecff996be4425610c0e86e58b8b2aaea9778d37558a449447a35c65",
+      "slice_rows": 948
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bgrc%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "988ef470c81e28cf61d394a94f2927b979225b4404467aaa9c1a96c82646c8c0",
+      "slice_rows": 975
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bgrc%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "66bccfa7e15dcea9586328c9d67b973a0e2e91b4f27272c4d8c1ac547551636e",
+      "slice_rows": 406
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bhkg%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "e75bce5a15e29d798fbbd9b48cfb84ca02afe26f42c447fd1a94aa9af522b431",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bhkg%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "05f5f53425f681f3877ed7477ae5f5da5d9b5f5b720d3f748b7186ea97ba26ab",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bhkg%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "f243b89b60477eb8e89697254d774e932351f69e2a358978fc687cd14abb0816",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bhkg%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "ebde1ce9d6bd4c403706eb78cbb6bc245349aae8d65f0bc377646bd9a2f46e15",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Birl%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "26a645899494ca86c68e05f2b3c2495b338476447b4dd397197ffcb3caadeace",
+      "slice_rows": 1221
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Birl%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "1787c6fde321c426a9c63d255a00ee153adeda1d46da14922a15ddfccf05fa83",
+      "slice_rows": 1176
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Birl%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6f8234a48abc5ed90b32c376a515127543d20f2800c22d4d667f106d1338776a",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Birl%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "53338c5044e18947966d3c44445191a939bbee535e0d212159cf41971be77589",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bita%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "e9adacfb556b05d65caebcabf6bd64faf08a06f6c0c2ce7c368a29ec6d0696bf",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bita%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "51a20c33244a7f6c4cd2d21ce8787a17c935904c9e880b0af85930c4a24b6aab",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bita%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "63aec97763da702a48ad7087427459f2ffc05800976f8a2adb0a097b3a4977ca",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bita%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "1f133b4315b163d56c0f0be169926d52c510d6875e4e5614a54951cb6497cd7c",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjpn%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "9391b12453903b18f789bcc2a8d04b61e56e7087a7501b92875338898849c53b",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjpn%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c1301e568547d3b043dca8fb4c7acb51c91e7861c5b7979fd82229969f4f488f",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bjpn%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c7bfe0fcf58820bfa0c0e396c03ebc59ec5e4a22b7625a56be174c5a114ee7c7",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bjpn%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "499e97fa5d0de0ccc965a5c0c7edd903e73b4f71a3c19ce33ab91c3b017c51d4",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnld%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "5b11e466f1cda7fa0e9485d259178f96e7f280e00a2cf17e1f9d454ac2ca7bd9",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnld%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "ece03581821b5a1ebe6afd4dcb711158219b161e38bc7d6224393c182ab10a4d",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnld%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "e86a349330582d7b32f05accb33e4aea68500b067311ef101a736f4b4440479a",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bnld%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "bcd6a78265f8d87468bde7d6534a9ff391326208f9b2b3811c4678a108b1ff17",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnor%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "9888806381a0f0279521818b8aa7003aa25a8685ffa3e257f8c2853d1e98894d",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnor%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "249eebc744883c93240c55f924588985c25901110161c1ae99aa212ff79e287a",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnor%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "3905db1abac65c6305a55c1e41d52b75685564ada1d1b011be07cba61d7dd9f3",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bnor%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "4688d8bf0cfb2bf6b6cd84ec5af2b9bd36a350fec41d8f9374bec88165ff6241",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnzl%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "0a898469636f39aabc8a0541ccbfb9fa8e1835cfb5fa141be0dc07818282f001",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnzl%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6cd888547c222f1ab76e15f329db7288eff83cbc81fc8347c46c47f36ff2d07d",
+      "slice_rows": 1203
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bnzl%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "21d84e3ed0b3f19d94022940e00c436ad42a84e02e36d14e956765de921f1c96",
+      "slice_rows": 1218
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bnzl%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "cd49830a564a8aea1c3c5dc9dbab65de78b82948ab021458b809cdebaba6a285",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bprt%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "d8339e89e6bb87f497c6e96f725ea9d6a8382df77f3d3645e20e4c761a9c6267",
+      "slice_rows": 1179
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bprt%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "6c233039f3eaad012cbcf937cac51364a9765146bb78128c167a4a7b06702fa3",
+      "slice_rows": 996
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bprt%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "ee0e5ee61afbcfb157b21e40ae0599e695fc0c4e5d0a54f3a8045365571d86be",
+      "slice_rows": 996
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bprt%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "22a545664ae62248d083ad77174bc6336c75bec0e0de4b3e95bb92cfdca0093e",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bswe%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "64dbdac48c22a410f53cbb6fa8b8dca301d541ff773affeb02a366aba6cf8779",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bswe%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "a9448f80e48918b307439556c1c17ff8825efe0143e21ccd8fbe384762a24401",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bswe%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "52e2576ff8c88b02b2593071ec8a6d085ca6f3d68ae90e1dec7393f090c46525",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bswe%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "2decbf45d9ede1c2ac7ba0c389c1ded3d2fe57fb5135828b6ff04b355cd6b0ed",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsgp%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "71a4d4c67003f55ed55081a1531856338bd6ab79ac71354f0df411ec3d78cf5b",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsgp%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "c892fcedcbbef0ffdb14bb4257fea9538780026d44ba913335f2f5eb870c5f73",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Bsgp%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "257da7329131bee4e8846edc749a3a038436196658c3e5d9a461f3dd362fb2d3",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Bsgp%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "8b8ec8cc3f9b4c9585fafc57584baba4c68b5154d180e6e5ecfcb5dce7214187",
+      "slice_rows": 408
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Busa%5D_%5Bret_12_1%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "18688939385c0dfb9106dfc768958cb2a739e6530b3c0c5683d4001cc21daee2",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Busa%5D_%5Bope_be%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "8dcddb50d77c3442f4f87827750c43f89a60c6b16f11f0e968f1f17eb952fc68",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/portfolios/%5Busa%5D_%5Bbe_me%5D_%5Bmonthly%5D_%5Bvw_cap%5D.parquet",
+      "full_archive_sha256": "3a62e73d01f36d8c871833f464581b5b2aea004cb8aaa942d7f2d270f792b1ae",
+      "slice_rows": 1224
+    },
+    {
+      "url": "https://data.jkpfactors.com/public/%5Busa%5D_%5Bmkt%5D_%5Bmonthly%5D_%5Bvw%5D.parquet",
+      "full_archive_sha256": "88f2813fdb6872f07883e4e66ff61d95856b436973aa41c2b69617c8f8dd4fdb",
+      "slice_rows": 408
+    }
+  ]
+}
