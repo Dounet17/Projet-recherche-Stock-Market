@@ -1,0 +1,1266 @@
+{
+  "H32": {
+    "archives_communes": {
+      "annees": 63,
+      "comptes": 112,
+      "contributions": 923,
+      "ecart_quotidien_max": 3.816130629274994e-07,
+      "jours": 126616,
+      "operations": 22031,
+      "solde_invendu_maximum": 0.0
+    },
+    "central": {
+      "barres": 0,
+      "changements_de_symbole": 0,
+      "cibles_arrondies_a_zero": 0,
+      "disparitions": 1,
+      "exposition": 0.9992367788435911,
+      "frais": 796.2598658970746,
+      "lignes": 1201,
+      "montant_aux_barres": 0.0,
+      "ordres_impossibles": 0,
+      "rotation": 10.49948072132104,
+      "solde": 38571.595024266484
+    },
+    "changements_de_nom": 131,
+    "choix_communs_avec_T": 671,
+    "concentration_vs_SPY": {
+      "H32": {
+        "part_dans_avance_nette": 0.9506158581055159,
+        "trois_premieres_contributions_usd": {
+          "NVDA#0": 6310.06241913804,
+          "PLUG#0": 3259.0924386538204,
+          "ZM#0": 3778.425807734594
+        }
+      },
+      "trend": {
+        "part_dans_avance_nette": 0.6590180146804,
+        "trois_premieres_contributions_usd": {
+          "NVDA#0": 6893.6700611212955,
+          "TSLA#0": 4454.449741757981,
+          "ZM#0": 3896.676910040807
+        }
+      }
+    },
+    "conditions_economiques": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "critere_central": true,
+    "observations": 4200,
+    "p_brute": 0.3173,
+    "p_corrigee": 0.6346,
+    "p_du_protocole": 1.0,
+    "places": 840,
+    "primary": {
+      "H32": 38571.595024266484,
+      "H33": 36576.84177467561,
+      "QQQ": 34633.43101004887,
+      "SPY": 24530.61248466626,
+      "initial_50": 32771.785455399535,
+      "monthly_50": 26338.048983591558,
+      "trend": 47663.20730502702
+    },
+    "quantiles_des_tirages_archives": [
+      15707.400658049764,
+      23113.2020152928,
+      38061.7424109838
+    ],
+    "recent": {
+      "H32": 15291.026178851176,
+      "H33": 18174.319111757963,
+      "QQQ": 19464.356184320935,
+      "SPY": 15762.555150899776,
+      "initial_50": 17006.211826125407,
+      "monthly_50": 16828.608865739174,
+      "trend": 17572.200556470587
+    },
+    "reglement_differe_au_terme": 1178.482063202702,
+    "robustesse_economique": false,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 252,
+      "arrondis_4_differents": 0,
+      "comptes": 56,
+      "departs_2018": 28,
+      "ecart_max_usd": 4.999438351660501e-05,
+      "principales": [
+        "Régularité et sommet annuel"
+      ],
+      "soldes": 3080,
+      "soldes_lus_dans_les_trajectoires": 3024
+    },
+    "statut_retrouve": "nulle",
+    "titres": 165,
+    "whole_targets": {
+      "barres": 0,
+      "changements_de_symbole": 0,
+      "cibles_arrondies_a_zero": 44,
+      "disparitions": 1,
+      "exposition": 0.891330992458756,
+      "frais": 630.6383866314577,
+      "lignes": 1187,
+      "montant_aux_barres": 0.0,
+      "ordres_impossibles": 0,
+      "rotation": 9.48610553655675,
+      "solde": 31018.37365510769
+    }
+  },
+  "H33": {
+    "archives_communes": {
+      "annees": 63,
+      "comptes": 112,
+      "contributions": 923,
+      "ecart_quotidien_max": 3.816130629274994e-07,
+      "jours": 126616,
+      "operations": 22031,
+      "solde_invendu_maximum": 0.0
+    },
+    "central": {
+      "barres": 0,
+      "changements_de_symbole": 0,
+      "cibles_arrondies_a_zero": 0,
+      "disparitions": 1,
+      "exposition": 0.9991172615630112,
+      "frais": 763.2043288488481,
+      "lignes": 1198,
+      "montant_aux_barres": 0.0,
+      "ordres_impossibles": 0,
+      "rotation": 10.522365212854643,
+      "solde": 36576.84177467561
+    },
+    "changements_de_nom": 131,
+    "choix_communs_avec_T": 546,
+    "concentration_vs_SPY": {
+      "H33": {
+        "part_dans_avance_nette": 1.1811001280495792,
+        "trois_premieres_contributions_usd": {
+          "NVDA#0": 4764.0129180839,
+          "PLTR#0": 3352.460389727527,
+          "TSLA#0": 6111.32964913298
+        }
+      }
+    },
+    "conditions_economiques": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "critere_central": true,
+    "fenetres_renseignees": 4188,
+    "observations": 4200,
+    "p_brute": 0.3735,
+    "p_corrigee": 0.6346,
+    "p_du_protocole": 1.0,
+    "places": 840,
+    "primary": {
+      "H32": 38571.595024266484,
+      "H33": 36576.84177467561,
+      "QQQ": 34633.43101004887,
+      "SPY": 24530.61248466626,
+      "initial_50": 32771.785455399535,
+      "monthly_50": 26338.048983591558,
+      "trend": 47663.20730502702
+    },
+    "recent": {
+      "H32": 15291.026178851176,
+      "H33": 18174.319111757963,
+      "QQQ": 19464.356184320935,
+      "SPY": 15762.555150899776,
+      "initial_50": 17006.211826125407,
+      "monthly_50": 16828.608865739174,
+      "trend": 17572.200556470587
+    },
+    "reglement_differe_au_terme": 1185.7346875867263,
+    "robustesse_economique": true,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 54,
+      "arrondis_4_differents": 0,
+      "comptes": 12,
+      "departs_2018": 6,
+      "ecart_max_usd": 4.977227945346385e-05,
+      "principales": [
+        "Tendance et réactions aux dépôts SEC"
+      ],
+      "soldes": 660,
+      "soldes_lus_dans_les_trajectoires": 648
+    },
+    "statut_retrouve": "nulle",
+    "titres": 165,
+    "whole_targets": {
+      "barres": 0,
+      "changements_de_symbole": 0,
+      "cibles_arrondies_a_zero": 29,
+      "disparitions": 1,
+      "exposition": 0.9067821414755652,
+      "frais": 635.0228391181836,
+      "lignes": 1190,
+      "montant_aux_barres": 0.0,
+      "ordres_impossibles": 0,
+      "rotation": 9.757590295939808,
+      "solde": 30983.15227735742
+    }
+  },
+  "H34": {
+    "comptes_de_la_paire": 348,
+    "critere_central": true,
+    "fenetres_60_mois": 1035,
+    "frais": {
+      "em": {
+        "arbitrages_et_bornes": 929.940605457122,
+        "provision_interne": 32995.79147802612
+      },
+      "ex_us": {
+        "arbitrages_et_bornes": 664.2783962194198,
+        "provision_interne": 21228.524067926617
+      },
+      "us": {
+        "arbitrages_et_bornes": 2794.6162679713034,
+        "provision_interne": 54123.00215949729
+      }
+    },
+    "janvier_2018": {
+      "Gagnants seuls · Hors États-Unis": 10592.024268185509,
+      "Gagnants seuls · Émergents": 10710.30678015648,
+      "Gagnants seuls · États-Unis": 10606.497655726258,
+      "Grandes entreprises · Hors États-Unis": 10576.899893548467,
+      "Grandes entreprises · États-Unis": 10551.410866645092,
+      "Mélange fixe · Hors États-Unis": 10537.828102249776,
+      "Mélange fixe · Émergents": 10878.320341523968,
+      "Mélange fixe · États-Unis": 10425.659139137286,
+      "Panier neutre rééquilibré · Hors États-Unis": 10495.106233368473,
+      "Panier neutre rééquilibré · Émergents": 10744.393044445318,
+      "Panier neutre rééquilibré · États-Unis": 10400.47357247782,
+      "Rentabilité et prix · Hors États-Unis": 10483.631936314043,
+      "Rentabilité et prix · Émergents": 11046.333902891456,
+      "Rentabilité et prix · États-Unis": 10244.820622548315
+    },
+    "p_brute": 0.08972,
+    "p_du_protocole": 0.5383199999999999,
+    "robustesse_economique": true,
+    "sensibilite_holm_14": 0.98692,
+    "site": {
+      "annees": 985,
+      "arrondis_4_differents": 3,
+      "comptes": 51,
+      "departs_2018": 14,
+      "detail_des_arrondis": [
+        {
+          "debut": "1991-01",
+          "mois": "1996-07",
+          "page": 31271.8484,
+          "recomposition": 31271.848450003235,
+          "serie": "Gagnants seuls · États-Unis",
+          "source_trajectoire": 31271.84845
+        },
+        {
+          "debut": "1991-01",
+          "mois": "2009-01",
+          "page": 112300.8828,
+          "recomposition": 112300.8827499747,
+          "serie": "Rentabilité et prix · États-Unis",
+          "source_trajectoire": 112300.88275
+        },
+        {
+          "debut": "1991-01",
+          "mois": "2018-11",
+          "page": 147080.4697,
+          "recomposition": 147080.46964998162,
+          "serie": "Mélange fixe · Hors États-Unis",
+          "source_trajectoire": 147080.46965
+        }
+      ],
+      "ecart_max_usd": 5.0025308155454695e-05,
+      "principales": [
+        "Mélange fixe · Hors États-Unis",
+        "Mélange fixe · États-Unis"
+      ],
+      "soldes": 11871,
+      "soldes_lus_dans_les_trajectoires": 11820
+    },
+    "soldes": {
+      "em": {
+        "H34": 379115.1378572031,
+        "market": 102092.28456976633,
+        "passive": 191793.9506184275
+      },
+      "ex_us": {
+        "H34": 215548.36550970585,
+        "market": 72874.50840823507,
+        "passive": 112346.551518656
+      },
+      "us": {
+        "H34": 768842.2237839632,
+        "market": 375037.65528596356,
+        "passive": 437493.47778720345
+      }
+    },
+    "statut_retrouve": "nulle"
+  },
+  "H35": {
+    "coefficients": 170,
+    "comptes_de_la_paire": 348,
+    "critere_central": true,
+    "fenetres_60_mois": 1035,
+    "frais": {
+      "em": {
+        "arbitrages_et_bornes": 6113.36077347357,
+        "provision_interne": 31989.628259178193
+      },
+      "ex_us": {
+        "arbitrages_et_bornes": 4204.54192016556,
+        "provision_interne": 23910.352371668887
+      },
+      "us": {
+        "arbitrages_et_bornes": 9829.295076319057,
+        "provision_interne": 55526.981576458435
+      }
+    },
+    "janvier_2018": {
+      "Allocation adaptative · Hors États-Unis": 10564.926185217642,
+      "Allocation adaptative · Émergents": 10839.166122028862,
+      "Allocation adaptative · États-Unis": 10471.11273673102
+    },
+    "p_brute": 0.35878,
+    "p_du_protocole": 1.0,
+    "prévisions_et_amorces": 1212,
+    "robustesse_economique": true,
+    "sans_historique": {
+      "em": 20,
+      "ex_us": 25,
+      "us": 0
+    },
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 247,
+      "arrondis_4_differents": 0,
+      "comptes": 12,
+      "departs_2018": 3,
+      "ecart_max_usd": 4.9977261369349435e-05,
+      "principales": [
+        "Allocation adaptative · Hors États-Unis",
+        "Allocation adaptative · États-Unis"
+      ],
+      "soldes": 2976,
+      "soldes_lus_dans_les_trajectoires": 2964
+    },
+    "soldes": {
+      "em": {
+        "H35": 359962.8735549715,
+        "market": 102092.28456976633,
+        "passive": 191793.9506184275
+      },
+      "ex_us": {
+        "H35": 233917.30961095725,
+        "market": 72874.50840823507,
+        "passive": 112346.551518656
+      },
+      "us": {
+        "H35": 803675.4812966718,
+        "market": 375037.65528596356,
+        "passive": 437493.47778720345
+      }
+    },
+    "statut_retrouve": "nulle"
+  },
+  "H36": {
+    "comptes_de_la_famille": 210,
+    "critere_central": true,
+    "fin_2002": {
+      "H36": 6265.755124657376,
+      "H37": 6080.355870753229,
+      "QQQ": 2549.992155633932,
+      "half": 5044.1703997633485
+    },
+    "mouvements": 44,
+    "p_brute": 0.2802,
+    "p_du_protocole": 1.0,
+    "robustesse_economique": true,
+    "seances": 6289,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 228,
+      "arrondis_4_differents": 0,
+      "comptes": 18,
+      "departs_2018": 7,
+      "ecart_max_usd": 4.999735756427981e-05,
+      "principales": [
+        "Filtre défensif · Nasdaq"
+      ],
+      "soldes": 2754,
+      "soldes_lus_dans_les_trajectoires": 2736
+    },
+    "soldes": {
+      "H36": 97409.1300337734,
+      "QQQ": 63209.79363192349
+    },
+    "statut_retrouve": "nulle",
+    "succes_5_ans": 55
+  },
+  "H37": {
+    "comptes_de_la_famille": 210,
+    "critere_central": false,
+    "mouvements": 87,
+    "p_brute": 0.7012,
+    "p_du_protocole": 1.0,
+    "robustesse_economique": false,
+    "seances": 6289,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 123,
+      "arrondis_4_differents": 0,
+      "comptes": 9,
+      "departs_2018": 3,
+      "ecart_max_usd": 4.991427340428345e-05,
+      "principales": [
+        "Rotation Nasdaq et Dow Jones"
+      ],
+      "soldes": 1485,
+      "soldes_lus_dans_les_trajectoires": 1476
+    },
+    "soldes": {
+      "DIA": 63345.547800118264,
+      "H37": 46771.5753801178,
+      "QQQ": 63209.79363192349,
+      "half": 63277.670716020875
+    },
+    "statut_retrouve": "echec",
+    "succes_5_ans": 15
+  },
+  "H38": {
+    "comptes": 40,
+    "creance_spy": 81.48537475941,
+    "critere_central": false,
+    "distributions": 216,
+    "frais": {
+      "ex_us": 33.76997168109,
+      "us": 46.84845600744
+    },
+    "lignes_ordres": 736,
+    "ordres_sans_cours": 5,
+    "p_brute": 0.94224,
+    "p_du_protocole": 1.0,
+    "robustesse_economique": false,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 56,
+      "arrondis_4_differents": 0,
+      "comptes": 8,
+      "departs_2018": 8,
+      "ecart_max_usd": 4.991953574062791e-05,
+      "principales": [
+        "Trois ETF rééquilibrés · Hors États-Unis",
+        "Trois ETF rééquilibrés · États-Unis"
+      ],
+      "soldes": 680,
+      "soldes_lus_dans_les_trajectoires": 672
+    },
+    "solde_invendu_maximum": 0.0,
+    "soldes": {
+      "ex_us": {
+        "H38": 14358.063227365948,
+        "IDEV": 13484.528187159198,
+        "IEFA": 13099.829754924476,
+        "hold": 14291.366618438355
+      },
+      "us": {
+        "H38": 20572.36805738164,
+        "ITOT": 23528.904903996907,
+        "SPY": 24438.299465993052,
+        "hold": 20601.31654293749
+      }
+    },
+    "statut_retrouve": "echec"
+  },
+  "H39": {
+    "comptes_de_la_famille": 60,
+    "critere_central": false,
+    "p_brute": 0.7985,
+    "p_du_protocole": 1.0,
+    "robustesse_economique": false,
+    "seances": 18909,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 355,
+      "arrondis_4_differents": 0,
+      "comptes": 5,
+      "departs_2018": 0,
+      "ecart_max_usd": 4.99822199344635e-05,
+      "principales": [
+        "Filtre sectoriel historique"
+      ],
+      "soldes": 4265,
+      "soldes_lus_dans_les_trajectoires": 4260
+    },
+    "soldes": {
+      "BusEq": 20111491.143934466,
+      "H39": 5422909.101222089
+    },
+    "statut_retrouve": "echec"
+  },
+  "H40": {
+    "composition": {
+      "absentes": 9,
+      "cibles": 51236,
+      "ordres_sans_volume": 43883,
+      "retraits_sans_cours": 202,
+      "sans_cours": 14
+    },
+    "critere_central": false,
+    "early": {
+      "central": 49212.4173290403,
+      "double": 19255.421176299893,
+      "free": 125529.37432441092,
+      "loss": 23589.83883885576,
+      "optimistic": 53360.74990634936
+    },
+    "full": {
+      "central": 304216.7217025706,
+      "double": 74354.99521137094,
+      "free": 1241274.8471954896,
+      "loss": 43787.803126670195,
+      "optimistic": 376595.1605763199
+    },
+    "late": {
+      "central": 61387.68471565796,
+      "double": 38080.732553811686,
+      "free": 98883.21788234287,
+      "loss": 18433.21349287181,
+      "optimistic": 70085.09731378098
+    },
+    "p_brute": 0.96712,
+    "p_corrigee": 0.96712,
+    "p_du_protocole": 0.96712,
+    "retraits": {
+      "decote_usd": 21403.441663039084,
+      "frais": 71679.61908685439,
+      "frais_vente_finale": 304.52124294551624,
+      "nombre": 309,
+      "sans_cours": 202
+    },
+    "robustesse_economique": false,
+    "seances": 11607,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 180,
+      "arrondis_4_differents": 8,
+      "comptes": 4,
+      "departs_2018": 0,
+      "detail_des_arrondis": [
+        {
+          "debut": "1971-01",
+          "mois": "2014-03",
+          "page": 275406.0103,
+          "recomposition": 275406.0102498918,
+          "serie": "Membres du S&P · sélection stricte",
+          "source_trajectoire": 275406.0102508771
+        },
+        {
+          "debut": "1971-01",
+          "mois": "2014-09",
+          "page": 281273.1431,
+          "recomposition": 281273.14304909756,
+          "serie": "Membres du S&P · sélection stricte",
+          "source_trajectoire": 281273.14305010403
+        },
+        {
+          "debut": "1971-01",
+          "mois": "2006-09",
+          "page": 847195.9272,
+          "recomposition": 847195.9271494118,
+          "serie": "Membres du S&P · poids égaux mensuels",
+          "source_trajectoire": 847195.9271512495
+        },
+        {
+          "debut": "1971-01",
+          "mois": "2008-01",
+          "page": 863376.5016,
+          "recomposition": 863376.5015485917,
+          "serie": "Membres du S&P · poids égaux mensuels",
+          "source_trajectoire": 863376.5015505302
+        },
+        {
+          "debut": "1971-01",
+          "mois": "2013-05",
+          "page": 1328567.9299,
+          "recomposition": 1328567.9298489392,
+          "serie": "Membres du S&P · poids égaux mensuels",
+          "source_trajectoire": 1328567.9298524605
+        },
+        {
+          "debut": "1971-01",
+          "mois": "2013-09",
+          "page": 1401181.7807,
+          "recomposition": 1401181.780648333,
+          "serie": "Membres du S&P · poids égaux mensuels",
+          "source_trajectoire": 1401181.78065219
+        },
+        {
+          "debut": "1971-01",
+          "mois": "2014-02",
+          "page": 1573014.6019,
+          "recomposition": 1573014.6018459052,
+          "serie": "Membres du S&P · poids égaux mensuels",
+          "source_trajectoire": 1573014.601850249
+        },
+        {
+          "debut": "1971-01",
+          "mois": "2015-02",
+          "page": 1805881.2163,
+          "recomposition": 1805881.2162472515,
+          "serie": "Membres du S&P · poids égaux mensuels",
+          "source_trajectoire": 1805881.216252421
+        }
+      ],
+      "ecart_max_usd": 5.40947075933218e-05,
+      "principales": [
+        "Membres du S&P · sélection stricte"
+      ],
+      "soldes": 2164,
+      "soldes_lus_dans_les_trajectoires": 2160
+    },
+    "soldes": {
+      "H40": 304216.7217025706,
+      "H41": 958439.0943108547,
+      "initial": 447227.6315917694,
+      "market": 878444.750348692,
+      "monthly": 1708634.2483169402
+    },
+    "statut_retrouve": "echec"
+  },
+  "H41": {
+    "composition": {
+      "absentes": 9,
+      "cibles": 51236,
+      "ordres_sans_volume": 37842,
+      "retraits_sans_cours": 203,
+      "sans_cours": 11
+    },
+    "critere_central": true,
+    "early": {
+      "central": 107622.50335873807,
+      "double": 66652.84209366752,
+      "free": 173670.62086888347,
+      "loss": 54327.114514769295,
+      "optimistic": 116033.97521696157
+    },
+    "full": {
+      "central": 958439.0943108547,
+      "double": 464942.21884403325,
+      "free": 1974153.317847491,
+      "loss": 136655.28136930676,
+      "optimistic": 1187807.3896023452
+    },
+    "late": {
+      "central": 87428.91572705764,
+      "double": 67948.25345409293,
+      "free": 112471.62515337604,
+      "loss": 24694.68233397506,
+      "optimistic": 100497.32773272444
+    },
+    "p_brute": 0.42738,
+    "p_corrigee": 0.85476,
+    "p_du_protocole": 0.85476,
+    "retraits": {
+      "decote_usd": 63255.19398888216,
+      "frais": 94176.89906488865,
+      "frais_vente_finale": 950.0893458249822,
+      "nombre": 297,
+      "sans_cours": 203
+    },
+    "robustesse_economique": false,
+    "seances": 11607,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 45,
+      "arrondis_4_differents": 2,
+      "comptes": 1,
+      "departs_2018": 0,
+      "detail_des_arrondis": [
+        {
+          "debut": "1971-01",
+          "mois": "1993-11",
+          "page": 121923.5965,
+          "recomposition": 121923.59644988735,
+          "serie": "Membres du S&P · conservation élargie",
+          "source_trajectoire": 121923.59645003668
+        },
+        {
+          "debut": "1971-01",
+          "mois": "2000-12",
+          "page": 357117.1174,
+          "recomposition": 357117.1173495422,
+          "serie": "Membres du S&P · conservation élargie",
+          "source_trajectoire": 357117.117350078
+        }
+      ],
+      "ecart_max_usd": 5.045777652412653e-05,
+      "principales": [
+        "Membres du S&P · conservation élargie"
+      ],
+      "soldes": 541,
+      "soldes_lus_dans_les_trajectoires": 540
+    },
+    "soldes": {
+      "H40": 304216.7217025706,
+      "H41": 958439.0943108547,
+      "initial": 447227.6315917694,
+      "market": 878444.750348692,
+      "monthly": 1708634.2483169402
+    },
+    "statut_retrouve": "nulle"
+  },
+  "H42": {
+    "attributions": 120,
+    "couverture_hors_groupe": {
+      "grc": [
+        "1998-04",
+        "2011-12",
+        165
+      ],
+      "irl": [
+        "1994-09",
+        "2024-10",
+        362
+      ],
+      "nzl": [
+        "1993-05",
+        "2024-12",
+        380
+      ],
+      "prt": [
+        "1997-05",
+        "2024-12",
+        332
+      ],
+      "usa": [
+        "1991-01",
+        "2024-12",
+        408
+      ]
+    },
+    "critere_central": true,
+    "dates_effectifs_min": {
+      "be_me": {
+        "location": "aut",
+        "month": "1991-01"
+      },
+      "ope_be": {
+        "location": "aut",
+        "month": "1991-04"
+      },
+      "ret_12_1": {
+        "location": "fin",
+        "month": "1991-06"
+      }
+    },
+    "dernier_mois": "2024-12",
+    "devant_a_couts_doubles_contre_gratuits": 11,
+    "devant_conservation": 7,
+    "devant_les_deux": 18,
+    "ecart_marche_usd": {
+      "internal": -61459.411599608306,
+      "momentum": 165501.3458780939,
+      "profitability": 34523.22996532188,
+      "rebalancing": -1269.7705953613963,
+      "value": 36543.06108833105
+    },
+    "ecart_max_trajectoire_usd": 9.080395102500916e-09,
+    "effectifs_min_tercile_haut": {
+      "be_me": 6,
+      "ope_be": 5,
+      "ret_12_1": 5
+    },
+    "facteurs_agreges_concordants": 22032,
+    "fenetres": 20720,
+    "frais_sortie_terminaux": {
+      "H42": 322.02462980794917,
+      "hold": 334.49372771025776,
+      "market": 148.0121626039679,
+      "neutral": 177.9346079078595
+    },
+    "indice_affiche": 351217.8043415104,
+    "mois_comptes": 37596,
+    "observations": 92698,
+    "p_brute": 0.0006,
+    "p_corrigee": 0.006599999999999999,
+    "p_du_protocole": 0.006599999999999999,
+    "pays_avec_series": 23,
+    "pays_principaux": [
+      "aus",
+      "aut",
+      "bel",
+      "can",
+      "che",
+      "deu",
+      "dnk",
+      "esp",
+      "fin",
+      "fra",
+      "gbr",
+      "hkg",
+      "ita",
+      "jpn",
+      "nld",
+      "nor",
+      "sgp",
+      "swe"
+    ],
+    "pleine_periode": {
+      "H42": 321702.60517814115,
+      "hold": 334159.23398254754,
+      "market": 147864.15044136392,
+      "neutral": 177756.67329995162
+    },
+    "projet": {
+      "SP500TR": 24769.643898891,
+      "hold": 13853.326010277,
+      "market": 13364.991484682,
+      "neutral": 12195.092259192,
+      "selection": 13899.767699223
+    },
+    "recul_maximal": -0.6075161668638922,
+    "resumes_horizons": 312,
+    "robustesse_economique": true,
+    "sensibilite_holm_14": 0.0078,
+    "site": {
+      "annees": 13134,
+      "arrondis_4_differents": 2,
+      "comptes": 770,
+      "departs_2018": 22,
+      "detail_des_arrondis": [
+        {
+          "debut": "1995-01",
+          "mois": "2021-10",
+          "page": 216949.8212,
+          "recomposition": 216949.8211499963,
+          "serie": "Trois critères · Norvège",
+          "source_trajectoire": null
+        },
+        {
+          "debut": "2006-01",
+          "mois": "2017-11",
+          "page": 25953.8442,
+          "recomposition": 25953.844149999582,
+          "serie": "Trois critères · États-Unis",
+          "source_trajectoire": null
+        }
+      ],
+      "double_arrondi_final": [
+        {
+          "debut": "1998-01",
+          "recomposition": 103179.10498143344,
+          "serie": "Trois critères · Allemagne",
+          "site": 103179.105
+        },
+        {
+          "debut": "2021-01",
+          "recomposition": 9673.494950278207,
+          "serie": "Trois critères · Allemagne",
+          "site": 9673.495
+        },
+        {
+          "debut": "2022-01",
+          "recomposition": 11975.834992716638,
+          "serie": "Trois groupes conservés · États-Unis",
+          "site": 11975.835
+        }
+      ],
+      "ecart_max_usd": 5.000369856134057e-05,
+      "principales": [
+        "Trois critères · 18 pays"
+      ],
+      "soldes": 158312,
+      "soldes_lus_dans_les_trajectoires": 8976
+    },
+    "soldes": 476,
+    "statut_retrouve": "reussie",
+    "victoires_sur_10_ans": {
+      "SP500TR": [
+        160,
+        289
+      ],
+      "both": [
+        289,
+        289
+      ],
+      "hold": [
+        143,
+        289
+      ]
+    }
+  },
+  "H43": {
+    "attributions": 102,
+    "couverture_2004_bresil_qatar": [
+      6,
+      2
+    ],
+    "couverture_hors_groupe": {
+      "rus": [
+        "2005-01",
+        "2022-07",
+        211
+      ]
+    },
+    "critere_central": true,
+    "dates_effectifs_min": {
+      "be_me": {
+        "location": "qat",
+        "month": "2005-02"
+      },
+      "ope_be": {
+        "location": "qat",
+        "month": "2005-05"
+      },
+      "ret_12_1": {
+        "location": "qat",
+        "month": "2005-01"
+      }
+    },
+    "dernier_mois": "2024-12",
+    "devant_a_couts_doubles_contre_gratuits": 12,
+    "devant_conservation": 9,
+    "devant_les_deux": 16,
+    "ecart_marche_usd": {
+      "internal": -7697.33489220238,
+      "momentum": 19358.500968384902,
+      "profitability": 2881.1514976830395,
+      "rebalancing": -170.3090577695301,
+      "value": 5894.273559592522
+    },
+    "ecart_max_trajectoire_usd": 6.111804395914078e-10,
+    "effectifs_min_tercile_haut": {
+      "be_me": 7,
+      "ope_be": 4,
+      "ret_12_1": 5
+    },
+    "effectifs_russie_juillet_2022": {
+      "be_me": 60,
+      "mkt": 180,
+      "ope_be": 35,
+      "ret_12_1": 52
+    },
+    "facteurs_agreges_concordants": 11520,
+    "fenetres": 9044,
+    "frais_sortie_terminaux": {
+      "H43": 62.81751412615574,
+      "hold": 62.8754166645584,
+      "market": 42.53094548182287,
+      "neutral": 43.842773879169776
+    },
+    "groupe_2004": [
+      "chn",
+      "idn",
+      "ind",
+      "isr",
+      "kor",
+      "kwt",
+      "mex",
+      "mys",
+      "pol",
+      "rus",
+      "sau",
+      "tha",
+      "tur",
+      "twn",
+      "zaf"
+    ],
+    "indice_affiche": 71750.27069076651,
+    "mois_comptes": 19084,
+    "non_couverts": 28,
+    "observations": 75814,
+    "p_brute": 2e-05,
+    "p_corrigee": 0.00026000000000000003,
+    "p_du_protocole": 0.00026000000000000003,
+    "pays_avec_series": 44,
+    "pays_principaux": [
+      "bra",
+      "chn",
+      "idn",
+      "ind",
+      "isr",
+      "kor",
+      "kwt",
+      "mex",
+      "mys",
+      "pol",
+      "qat",
+      "sau",
+      "tha",
+      "tur",
+      "twn",
+      "zaf"
+    ],
+    "pleine_periode": {
+      "H43": 62754.696612029606,
+      "hold": 62812.541247893845,
+      "market": 42488.41453634104,
+      "neutral": 43798.9311052906
+    },
+    "prior_cash": [
+      63986.61869137259,
+      42755.8359985456,
+      44383.868187053435,
+      63759.43595628266
+    ],
+    "prior_loss": [
+      58720.59455164827,
+      40735.65559100529,
+      41714.86258299833,
+      58771.66316177174
+    ],
+    "projet": {
+      "SP500TR": 24769.643898891,
+      "hold": 16014.204702812,
+      "market": 13751.884086061,
+      "neutral": 13377.879603164,
+      "selection": 16058.909162033
+    },
+    "recul_maximal": -0.5813214077054065,
+    "resumes_horizons": 270,
+    "robustesse_economique": true,
+    "russie_dernier_solde": {
+      "H43": 78990.36209586482,
+      "hold": 74816.59191766374,
+      "market": 30302.70611310462,
+      "neutral": 40035.08406082652
+    },
+    "russie_ecart_final_portefeuille_usd": 5266.024139724323,
+    "sensibilite_holm_14": 0.00028,
+    "site": {
+      "annees": 3816,
+      "arrondis_4_differents": 0,
+      "comptes": 378,
+      "departs_2018": 18,
+      "double_arrondi_final": [
+        {
+          "debut": "2021-01",
+          "recomposition": 13777.024997284323,
+          "serie": "Trois critères · Mexique",
+          "site": 13777.025
+        }
+      ],
+      "ecart_max_usd": 4.99990455864463e-05,
+      "principales": [
+        "Trois critères · 16 pays"
+      ],
+      "soldes": 46116,
+      "soldes_lus_dans_les_trajectoires": 4320
+    },
+    "soldes": 420,
+    "statut_retrouve": "reussie",
+    "victoires_sur_10_ans": {
+      "SP500TR": [
+        26,
+        121
+      ],
+      "both": [
+        121,
+        121
+      ],
+      "hold": [
+        52,
+        121
+      ]
+    }
+  },
+  "H44": {
+    "ages": [
+      1,
+      491
+    ],
+    "archives_communes": {
+      "annees": 63,
+      "comptes": 126,
+      "contributions": 2531,
+      "ecart_quotidien_max": 6.753543857485056e-08,
+      "jours": 142443,
+      "operations": 82769,
+      "solde_invendu_maximum": 0.0
+    },
+    "central": {
+      "barres": 6,
+      "changements_de_symbole": 0,
+      "cibles_arrondies_a_zero": 0,
+      "disparitions": 43,
+      "exposition": 0.9972647667038326,
+      "frais": 418.7688374118003,
+      "lignes": 14519,
+      "montant_aux_barres": 225.6261029360237,
+      "ordres_impossibles": 6,
+      "rotation": 5.763924244670827,
+      "solde": 21958.659898164697
+    },
+    "changements_de_nom": 470,
+    "cibles": 12603,
+    "conditions_economiques": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "critere_central": false,
+    "dates_trimestrielles_H32_H33_H44": {
+      "LGND_ancien_trimestre": [
+        "2014-12-31"
+      ],
+      "anomalies_depuis_2016": 18,
+      "cik_10_Q_periode_inversee": [
+        1425289,
+        1532619,
+        1625285,
+        1657249,
+        1835681
+      ],
+      "cik_avec_anomalie": 22,
+      "cik_depuis_2016": [
+        914577,
+        923601,
+        1000045,
+        1318484,
+        1435508,
+        1478069,
+        1502555,
+        1525221,
+        1532619,
+        1713863,
+        1813744
+      ],
+      "cik_en_commun_depuis_2016_dans_les_scores": [],
+      "dates_inversees_10_K": 0,
+      "depots_avant_fin_de_periode": 34,
+      "lignes_du_fichier_hors_selection": 254472,
+      "prefixes_observes_aux_decisions": []
+    },
+    "depots_utilises": 2151,
+    "effectif_max": 253,
+    "effectif_min": 143,
+    "observations": 15799,
+    "p_brute": 0.72185,
+    "p_corrigee": 1.0,
+    "p_du_protocole": 1.0,
+    "primary": {
+      "H44": 21958.659898164697,
+      "QQQ": 34633.43101004887,
+      "SPY": 24640.336255412385,
+      "initial": 23946.984274809984,
+      "mix_held": 26713.62116283494,
+      "monthly": 21532.07336066647,
+      "winners_held": 31799.08192775026
+    },
+    "rapports": 9361,
+    "rapports_complets": 4526,
+    "recent": {
+      "H44": 13532.779029500261,
+      "QQQ": 19464.356184320935,
+      "SPY": 15762.555150899776,
+      "initial": 13458.154881032664,
+      "mix_held": 12037.385908286344,
+      "monthly": 13592.936719391782,
+      "winners_held": 11262.862709726394
+    },
+    "reglement_differe_au_terme": 3864.0157123777503,
+    "robustesse_economique": false,
+    "sensibilite_holm_14": 1.0,
+    "site": {
+      "annees": 405,
+      "arrondis_4_differents": 0,
+      "comptes": 90,
+      "departs_2018": 45,
+      "ecart_max_usd": 4.9994534492725506e-05,
+      "principales": [
+        "Trois critères · comptes SEC"
+      ],
+      "soldes": 4950,
+      "soldes_lus_dans_les_trajectoires": 4860
+    },
+    "statut_retrouve": "echec",
+    "titres": 578,
+    "whole_targets": {
+      "barres": 3,
+      "changements_de_symbole": 0,
+      "cibles_arrondies_a_zero": 8689,
+      "disparitions": 17,
+      "exposition": 0.3051536457032317,
+      "frais": 140.61930981521755,
+      "lignes": 13313,
+      "montant_aux_barres": 40.326817668183566,
+      "ordres_impossibles": 6,
+      "rotation": 2.6389569572465095,
+      "solde": 13133.212455369512
+    }
+  },
+  "H45": {
+    "couverture_hors_groupe": {},
+    "critere_central": true,
+    "dates_effectifs_min": {
+      "be_me": {
+        "location": "usa",
+        "month": "1951-01"
+      },
+      "ope_be": {
+        "location": "usa",
+        "month": "1951-01"
+      },
+      "ret_12_1": {
+        "location": "usa",
+        "month": "1952-04"
+      }
+    },
+    "dernier_mois": "1990-12",
+    "ecart_max_trajectoire_usd": 2.60770320892334e-08,
+    "effectifs_min_tercile_haut": {
+      "be_me": 13,
+      "ope_be": 8,
+      "ret_12_1": 289
+    },
+    "frais_sortie_terminaux": {
+      "H45": 2676.9000651505917,
+      "hold": 2798.510913444261,
+      "market": 771.7765852625425,
+      "neutral": 1229.270651026275
+    },
+    "mois_comptes": 1920,
+    "observations": 4800,
+    "p_brute": 0.00936,
+    "p_corrigee": 0.13104,
+    "p_du_protocole": 0.13104,
+    "pays_avec_series": 1,
+    "pays_principaux": [
+      "usa"
+    ],
+    "pleine_periode": {
+      "H45": 2674223.1650854405,
+      "hold": 2795712.402530817,
+      "market": 771004.80867728,
+      "neutral": 1228041.3803752486
+    },
+    "robustesse_economique": true,
+    "sensibilite_holm_14": 0.11232,
+    "site": {
+      "annees": 160,
+      "arrondis_4_differents": 0,
+      "comptes": 4,
+      "departs_2018": 0,
+      "ecart_max_usd": 4.998433723812923e-05,
+      "principales": [
+        "Trois critères · États-Unis avant 1991"
+      ],
+      "soldes": 1924,
+      "soldes_lus_dans_les_trajectoires": 1920
+    },
+    "soldes": 20,
+    "statut_retrouve": "nulle"
+  }
+}
