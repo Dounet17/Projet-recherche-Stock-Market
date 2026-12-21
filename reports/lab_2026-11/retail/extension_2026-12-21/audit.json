@@ -1,0 +1,102 @@
+{
+  "choices": {
+    "scores": 161,
+    "signals": 23,
+    "yahoo_above_matching": 161,
+    "yahoo_choices_matching": 23
+  },
+  "closes": {
+    "differences_above_0.0051_usd": [
+      {
+        "date": "2025-09-11",
+        "difference": 0.05999877929688,
+        "symbol": "GOOG"
+      }
+    ],
+    "no_print": [
+      [
+        "BRK.B",
+        "2025-09-05"
+      ],
+      [
+        "GOOG",
+        "2025-09-05"
+      ],
+      [
+        "GOOG",
+        "2025-09-11"
+      ],
+      [
+        "SPY",
+        "2025-09-05"
+      ]
+    ],
+    "price_checks": 7310
+  },
+  "index_controls": {
+    "2024-12-31": "12911.82",
+    "2025-12-31": "15220.45",
+    "2026-10-30": "17011.14",
+    "2026-11-30": "16500.53"
+  },
+  "reports": [
+    {
+      "case": "base",
+      "days_including_start": 480,
+      "fee_cents": 9165,
+      "gross_income_cents": 4930,
+      "instructions": 18,
+      "net_cents": 1111883,
+      "receipts": 6,
+      "window": "2025-01_2026-11",
+      "winning_months": 9
+    },
+    {
+      "case": "spy",
+      "days_including_start": 480,
+      "fee_cents": 1061,
+      "gross_income_cents": 20593,
+      "instructions": 2,
+      "net_cents": 1245084,
+      "receipts": 7,
+      "window": "2025-01_2026-11",
+      "winning_months": 8
+    },
+    {
+      "case": "base",
+      "days_including_start": 21,
+      "fee_cents": 908,
+      "gross_income_cents": 1764,
+      "instructions": 2,
+      "net_cents": 940034,
+      "receipts": 1,
+      "window": "2026-11",
+      "winning_months": 0
+    },
+    {
+      "case": "spy",
+      "days_including_start": 21,
+      "fee_cents": 893,
+      "gross_income_cents": 0,
+      "instructions": 2,
+      "net_cents": 973391,
+      "receipts": 0,
+      "window": "2026-11",
+      "winning_months": 1
+    }
+  ],
+  "result_manifest": "6bf7f09903826f459d47bc104fc233c09a9cd2c4ffd283c28e3a2e96298ffaf8",
+  "unique_fills": 22,
+  "yahoo_files": {
+    "AAPL.csv": "78dedbd8cfb45569507f1c31675c8aa4db3f8448e1ad039fc6ba8b3aa7520ca7",
+    "AMZN.csv": "ca15d9e239d011b7c22386ae6499cbcfe1889353b69f9405b85d6ca26d2b858a",
+    "AVGO.csv": "0bacf6ad7348b8387970e66966a3e890746a523ea30beda02eab0eba0acfe068",
+    "BRK.B.csv": "698e640cdeb6d7782d53e07fc9782e03ee4dd3b6c6ed7ac3f723b7c5682dbb11",
+    "GOOG.csv": "5c0393a288980dd97acdcecafd4f87d9383464219a6a428c1f831e993ae89786",
+    "GOOGL.csv": "db01ecbb83e065773a1b02681b42c8cf21c491c995b6c31e2530f7cb25ddb86c",
+    "META.csv": "7fb935fe7acaacfd96f241e079ed311d2220ba76f284c1228cd2e552f24c16cb",
+    "MSFT.csv": "7012ed63feecc33656727a9d4bfd9f09743d55ca9a68c7269fa7c3b33f2104ee",
+    "NVDA.csv": "2a0f6a902bcff516d8a468598fe73a17d2cf5fcc9a70a0045e4357d0e1aafb05",
+    "SPY.csv": "c62106c1a57fd848f14c10cfd348044931d7abb1f3473fd85908e8300a998be4"
+  }
+}
