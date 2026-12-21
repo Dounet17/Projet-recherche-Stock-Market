@@ -12,6 +12,12 @@ Les 12 titres ont chacun 2 264 séances de 2016 à 2024. Pour chaque décision, 
 - L’écart absolu maximal de progression sur 126 séances atteint **0,350 point de base**, soit 0,00350 point de pourcentage. Le plus petit écart entre les deux premiers atteint 14,68 points de base, le 1er avril 2021 entre GOOG et GOOGL. Deux classes du même émetteur ont alors occupé les deux premiers rangs.
 - Les symboles FB et META désignent la même action dans les deux archives. BRK.B correspond à BRK-B. Le [contrôle des dépôts](CHRONOLOGIE.md) documente la provenance et les limites de ces rapprochements.
 
+## L’identité des enchères avant comparaison aux barres
+
+La base partagée avec les études de nuit rapproche parfois les symboles en utilisant le cours de clôture de la séance. Pour contrôler le risque d’un mauvais rapprochement, le vérificateur retourne aux fichiers d’enchères antérieurs à cette étape. Il joint chaque date au symbole de l’époque directement, sans comparaison de prix. Pour Meta il retient FB jusqu’au 8 juin 2022 et META à partir du lendemain.
+
+Les **29 432 couples titre-séance**, SPY compris, ont le même prix de clôture, le même volume d’enchère, le même horodatage et la même place de cotation dans les deux tables, absences comprises. Aucune séance ne propose deux correspondances. Quatre échouent au seuil de proximité avec la barre quotidienne. H51 conserve ces quatre enchères, comme prévu au protocole. Ce rapprochement ne remonte pas aux transactions unitaires à l’intérieur de chaque enchère.
+
 ## Les ordres et les positions
 
 Pour comparer les prix en dollars de l’époque, le programme rétablit l’unité nominale à l’aide des huit divisions documentées. Cette opération sert uniquement au contrôle des prix déjà enregistrés. Pour les 272 ordres d’actions et les deux ordres sur SPY, la dernière clôture de préparation et le cours de transaction coïncident au centime. L’écart absolu maximal non arrondi est inférieur à **0,00015 USD**. Ces 274 lignes partagent 126 couples date-titre distincts. Le compte hors distributions réutilise les ordres du compte central.

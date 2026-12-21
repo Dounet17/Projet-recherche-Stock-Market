@@ -77,6 +77,53 @@ def key(symbol):
     return {"BRK.B": "BRK-B", "FB": "META"}.get(symbol, symbol)
 
 
+def identity(values):
+    """Rejoindre par le seul symbole historique, sans choisir d'après le prix."""
+    assets = [s.replace("BRK-B", "BRK.B") for s in values.columns]
+    fields = ["close_price", "close_size", "close_time", "close_exchange"]
+    primary = ROOT / "data/night/auction_prices.parquet"
+    manifest = json.loads((ARCH / "manifest.json").read_text())
+    verify_file(primary, manifest["inputs"][str(primary.relative_to(ROOT))])
+    attached = pd.read_parquet(
+        primary,
+        filters=[("security_id", "in", [f"{s}#0" for s in assets])],
+        columns=["date", "symbol", "security_id", "n_matched", *fields],
+    )
+    dates = pd.MultiIndex.from_product([values.index, assets], names=["date", "asset"])
+    expected = dates.to_frame(index=False)
+    expected["security_id"] = expected.asset + "#0"
+    expected["symbol"] = expected.asset.mask(
+        expected.asset.eq("META") & expected.date.lt("2022-06-09"), "FB"
+    )
+    joined = expected.merge(
+        attached, on=["date", "symbol", "security_id"], validate="1:1"
+    )
+    same(len(joined), 29432, "Symboles à la date des séances")
+    same(joined.n_matched.value_counts().to_dict(), {1: 29428, 0: 4}, "Concurrents")
+    raw = pd.read_parquet(
+        primary.parent / "auctions_raw",
+        columns=["date", "symbol", *fields],
+        filters=[
+            ("symbol", "in", assets + ["FB"]),
+            ("date", ">=", values.index[0]),
+            ("date", "<=", values.index[-1]),
+        ],
+    )
+    keyed = expected.merge(raw, on=["date", "symbol"], validate="1:1")
+    same(len(keyed), len(joined), "Nombre de séances retrouvées avant rapprochement")
+
+    def fields_by_date(table):
+        return table.set_index(["date", "security_id"])[fields].sort_index()
+
+    pd.testing.assert_frame_equal(
+        fields_by_date(keyed),
+        fields_by_date(joined),
+        check_dtype=False,
+        check_exact=True,
+    )
+    print("Clôtures par symbole de séance, sans choix selon le prix", len(joined))
+
+
 def ranks(picks, values):
     errors = []
     margins = []
@@ -202,6 +249,7 @@ def marks(nominal):
 
 def main():
     picks, values, actions = load()
+    identity(values)
     records, margin, peak = ranks(picks, values)
     print("Concordance des choix et du classement sur", len(records), "mois")
     print("Décisions à six émetteurs", sum(row[2] == 6 for row in records))
