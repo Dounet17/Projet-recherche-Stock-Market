@@ -1,0 +1,66 @@
+{
+  "release": "https://github.com/Johnbrick123/sp500-data/releases/download/snapshot-2026-12/",
+  "sources": {
+    "membership_intervals.parquet": "c6397dfba383aa5eee97caaf6bed2f4a84d6f94224c1988915651086fbe8dd9a",
+    "members.parquet": "d36206ec1565084529e4fd49021bdde403766699ad937d33746877a149975c10",
+    "prices.parquet": "d078a56d7b1c36ebe5119023adc65dbce778eabf29304529607d8be417e6b395",
+    "recycled_tickers.csv": "58cf35bc54c5c7d93c5ea60039965bc4293cf8fdfb29bedef0b8aac369c16375"
+  },
+  "calendar": {
+    "file": "data/french/factors_data.parquet",
+    "column": "date"
+  },
+  "start": "1992-01-01",
+  "stop_inclusive": "2024-12-31",
+  "saved": {
+    "membership.parquet": "fdca63644506f1fa9e187d87818bee8497050e10709503ad60b815f3dceeb92f",
+    "members.parquet": "d96dd5ecd362701ae3357147940cdd9f1cb0973799aefccfcdd40daba8fa3edf",
+    "prices.parquet": "6c44db1ac1ae18bf7b9bb10a48bd2e7ae79e821a3bcd99c462ecf6683cf4766c",
+    "calendar.csv": "80d14ba02984f8859e8569dc742d19cc18eef9e7afbcd8b6270016e32ce03a0a"
+  },
+  "software": {
+    "pandas": "3.0.6",
+    "pyarrow": "26.0.0"
+  },
+  "coverage": {
+    "sessions": 8311,
+    "first_session": "1992-01-02",
+    "last_session": "2024-12-31",
+    "intervals": 1292,
+    "interval_symbols": 1258,
+    "symbols_on_sessions": 1256,
+    "empty_symbols": [
+      "CVN-199112",
+      "MHC-199112"
+    ],
+    "snapshots": 2743,
+    "snapshot_rows": 1374108,
+    "min_daily_members": 498,
+    "max_daily_members": 508,
+    "non_unique_roots": 51,
+    "year_totals": {
+      "all_rows": 6321463,
+      "member_rows": 4166301,
+      "carried": 36,
+      "valid_close": 4166265,
+      "valid_open": 3158270,
+      "open_outside": 1,
+      "open_without_range": 0,
+      "open_without_volume": 502,
+      "zero_volume": 552,
+      "unknown_volume": 1007764,
+      "dividend": 52300,
+      "split": 1085,
+      "unknown_dividends": 0,
+      "unknown_splits": 0,
+      "missing_next_open": 48057,
+      "missing_next_close": 36,
+      "sessions": 8311,
+      "expected": 4166432,
+      "needed_next": 198520,
+      "missing_rows": 131,
+      "missing_close": 167,
+      "missing_open": 1008162
+    }
+  }
+}

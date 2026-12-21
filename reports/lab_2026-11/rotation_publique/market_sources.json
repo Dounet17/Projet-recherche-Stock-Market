@@ -1,0 +1,95 @@
+{
+  "provider": "Yahoo Finance via yfinance 1.7.0",
+  "files": {
+    "^SP500TR": {
+      "sha256": "bb3914da49097be263b027425a55237071cd969c240c04ea33a7de7f34e15780",
+      "first": "1991-01-02",
+      "last": "2024-12-31",
+      "rows": 8564,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 0
+    },
+    "XLB": {
+      "sha256": "5417cc26c0822f23f8e5548e906cf4d79d9a0c5fc28cef5d3d09391389bf59c1",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 104
+    },
+    "XLE": {
+      "sha256": "8bd56e4694a330adbc332b55be59d2776f2b7744c68ced59395e05d8ff1414b6",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 105
+    },
+    "XLF": {
+      "sha256": "83a05ea11c3c2c86db5949118a3981c0e6db4242bdeab360a33a117e02e2216f",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 1,
+      "dividends": 104
+    },
+    "XLI": {
+      "sha256": "6dda74da7265022fba931696e6deb7a100837bade182c9cc7725c6f4fb79623c",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 103
+    },
+    "XLK": {
+      "sha256": "c52ae3f3e51b5c1ba079b4fc11f731d34d86728e50822d7ad06dbe2727719c59",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 78
+    },
+    "XLP": {
+      "sha256": "6a819152b2074f9dc625005da33d0366b5d3c2c0a908f387b77b9cbe1655eb1f",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 104
+    },
+    "XLU": {
+      "sha256": "c2c229d04f3938b1508dcb9b4aca3552a91b2f655052fe61c5752a934624d1f1",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 105
+    },
+    "XLV": {
+      "sha256": "a06678268525eb68c22de8acaee3dc394945a22be128f2331c7e36c25b2487f2",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 99
+    },
+    "XLY": {
+      "sha256": "6aff0a340da6383b5358ed64275c4d04b5a512fc92114b8fa1ca45b529e7a7b1",
+      "first": "1998-12-22",
+      "last": "2024-12-31",
+      "rows": 6548,
+      "missing": 0,
+      "splits": 0,
+      "dividends": 104
+    }
+  }
+}
