@@ -1,0 +1,42 @@
+{
+  "signal": "1999-04-01",
+  "debut": "1997-04-02",
+  "admissibles": 432,
+  "variation": 257,
+  "ancienne_note": "0.0517204939",
+  "note_documentee": "0.0479776188",
+  "ancien_rang": 40,
+  "rang_conditionnel": 44,
+  "note_41": "0.0513530138",
+  "variation_archive_pct": "3.45033779",
+  "variation_porteur_pct": "1.44979962",
+  "ecart_action_ford": "1.31035250",
+  "cours_filiale_implicite": "88.74972337",
+  "egalite_cours_filiale_bas": "88.24038762",
+  "egalite_cours_filiale_haut": "88.24038790",
+  "borne_basse_note_un_seizieme": "0.0475536837",
+  "borne_haute_note_un_seizieme": "0.0483989488",
+  "expositions": {
+    "full": {
+      "achat": "41278.480499",
+      "veille": "42704.687514",
+      "compte_veille": "806885.807305",
+      "difference_jour_usd": "854.323573",
+      "difference_jour_pb": "10.587912"
+    },
+    "post": {
+      "achat": "715.376158",
+      "veille": "740.093019",
+      "compte_veille": "13983.723760",
+      "difference_jour_usd": "14.805843",
+      "difference_jour_pb": "10.587912"
+    },
+    "historical": {
+      "achat": "715.376158",
+      "veille": "740.093019",
+      "compte_veille": "13983.723760",
+      "difference_jour_usd": "14.805843",
+      "difference_jour_pb": "10.587912"
+    }
+  }
+}
