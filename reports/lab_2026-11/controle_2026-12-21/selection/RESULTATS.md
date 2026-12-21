@@ -31,7 +31,7 @@ Les 44 lignes sous 5 % avant correction avec six mois se répartissent entre H03
 
 ## Périmètre exact
 
-- Le [catalogue](../../../../web/catalogue.html) doit contenir le compte avec une origine propre en janvier 2018, 10 000 USD juste avant le début et 84 observations mensuelles positives allant jusqu’en décembre 2024. Un solde isolé ou une courbe simplement tronquée dans l’interface ne suffit pas. Pour les 17 séries rééquilibrées de H34 et H35, le recalcul depuis les rendements des portefeuilles retrouve les 1 428 niveaux affichés aux quatre décimales de l’export.
+- Le [catalogue](../../../../web/catalogue.html) doit contenir le compte avec une origine archivée en janvier 2018, 10 000 USD juste avant le début et 84 observations mensuelles positives allant jusqu’en décembre 2024. Un solde isolé ou une courbe simplement tronquée dans l’interface ne suffit pas. Pour les 17 séries rééquilibrées de H34 et H35, le recalcul depuis les rendements des portefeuilles retrouve les 1 428 niveaux affichés aux quatre décimales de l’export.
 - Les derniers cours de chaque mois ne correspondent pas tous à la même heure. Plusieurs études vont d’ouverture à ouverture. L’indice commun va de clôture à clôture et réinvestit ses dividendes. Les commissions, la fiscalité et les hypothèses d’exécution restent celles de chaque étude. La comparaison commune diffère parfois du test annoncé dans son propre protocole.
 - Les trajectoires restent fixées. On rééchantillonne leurs écarts sur les mêmes mois par blocs circulaires, avec 49 999 tirages par longueur de bloc. L’estimation de la dispersion d’une moyenne est exacte sous cette loi de tirage. La loi de tirage elle-même n’est qu’une approximation de l’incertitude du marché. Les sept années, les changements de régime et le choix des méthodes après observation limitent cette approximation.
 - Les 528 scores ont une dispersion positive dans chacun des trois calculs. Le contraste interne à H51 est tenu en dehors du maximum. Les intervalles sont individuels, les valeurs p de la dernière colonne du premier tableau sont corrigées en une seule étape pour l’ensemble défini. Aucune inférence sur toutes les hypothèses possibles ni sur les périodes historiques distinctes de H42, H43 et H53 n’en découle.
@@ -47,3 +47,19 @@ OPENBLAS_NUM_THREADS=1 venv/bin/python -IB reports/audit_common_window.py
 OPENBLAS_NUM_THREADS=1 venv/bin/python -IB reports/check_common_window.py
 venv/bin/python -IB tests/test_common_window.py
 ```
+
+## Précision sur le point de départ du 2 janvier 2018
+
+Le critère de « vrai départ » du plan a été appliqué à l’origine du fichier exporté. Il existe une différence avec un redémarrage intégralement en espèces. Les huit [séries de nuit et de conservation de H21 à H23](../anciennes/RELECTURE.md) sont ramenées à 10 000 le 29 décembre 2017. Deux séries H22 sur les actualités commencent en espèces. Les trois comptes de conservation H21, H22 volatilité et H23 portent déjà des positions. Pour les trois séries de nuit correspondantes, les achats de fin décembre et leurs frais entrent dans la première nuit. **Six trajectoires sur 528** sont donc déjà exposées sur le passage à l’année 2018. Ce point limite la portée du rapprochement des montants initiaux.
+
+On a conservé les chiffres publiés et les tirages communs. Le [contrôle de périmètre](PERIMETRE.md) vérifie séparément si ces séries ou une étude particulière suffiraient à expliquer le résultat. Ce tableau donne la **plus petite valeur p après correction** de l’ensemble restant, arrondie à cinq décimales.
+
+| Périmètre des comptes | Nombre | Blocs de 6 mois | Blocs de 3 mois | Blocs de 12 mois |
+|---|---:|---:|---:|---:|
+| Ensemble d’origine | 528 | 0,18124 | 0,08856 | 0,10238 |
+| Six positions du passage d’année omises | 522 | 0,17952 | 0,08668 | 0,10158 |
+| H21, H22 et H23 omises | 520 | 0,17864 | 0,08588 | 0,10150 |
+| H03 et ses 244 essais omis | 284 | 0,52380 | 0,48692 | 0,26022 |
+| Minimum des 33 retraits d’une seule étude | Variable | 0,17330 | 0,08306 | 0,09752 |
+
+Le [fichier des 108 vérifications](perimetre.csv) ne contient aucune comparaison simultanée sous 5 %. Les 108 lignes correspondent à 36 lectures des mêmes observations pour chacune des trois tailles de bloc. Leur accord décrit la stabilité du calcul. Les essais déjà tentés existent toujours. Le [programme](../../../check_common_scope.py) se relit avec `venv/bin/python -IB reports/check_common_scope.py`.
