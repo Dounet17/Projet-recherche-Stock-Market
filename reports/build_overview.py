@@ -15,15 +15,12 @@ PAGE = ROOT / "web/toutes_hypotheses.html"
 sys.path.insert(0, str(HERE))
 import overview_early
 import overview_middle
+import overview_native
+import overview_public
 import overview_styles
+from catalogue_verdicts import SUCCESSES, check_verdicts
 
 CASH = 10000
-# Le registre qualifie une hypothèse. Seul le portefeuille du test annoncé
-# hérite de sa réussite. « confirmee » exige une période indépendante.
-SUCCESSES = {
-    "H42": ("historique", "international"),
-    "H43": ("historique", "international-16"),
-}
 NO_ACCOUNT = {
     "H09": "Rendements par événement. Les périodes se chevauchent.",
     "H14": "445 annonces exécutables sur 686. Écart de +0,73 point par séance active en 2018–2024.",
@@ -130,7 +127,7 @@ def companies():
                     monthly,
                     path,
                     finals["primary", spec, key],
-                    extra=spec != "central" or key not in (code, "trend"),
+                    extra=spec != "central" or key != code,
                 )
                 recent = frames["recent"][spec]
                 row["origins"] = {
@@ -190,7 +187,7 @@ def factors():
                     data,
                     path,
                     totals.final.item(),
-                    extra=key != code,
+                    extra=key != code or region == "em",
                     note="Portefeuilles de recherche de Kenneth French."
                     if code != "H38"
                     else "Fonds cotés.",
@@ -349,7 +346,9 @@ def benchmark():
     # prolonge la série annuelle avec les variations de décembre à décembre.
     dec = monthly.iloc[11::12].pct_change()
     annual = np.r_[yearly.values, dec.loc["2016-12":].values]
+    long = np.r_[yearly.loc[:1996].values, dec.loc["1997-12":].values]
     return {
+        "long": [CASH, *(CASH * np.cumprod(1 + long)).tolist()],
         "monthly": levels(monthly),
         "annual": [CASH, *(CASH * np.cumprod(1 + annual)).tolist()],
     }
@@ -472,6 +471,7 @@ def rotation(rows):
 
 def collect():
     with (LAB / "registre_hypotheses.csv").open() as f:
+        declarations = {row["id"]: row for row in csv.DictReader(f)}
         registry = [
             {
                 "id": r["id"],
@@ -481,13 +481,11 @@ def collect():
                 "status": r["statut"],
                 "result": r["resultat"],
             }
-            for r in csv.DictReader(f)
+            for r in declarations.values()
         ]
-    if {r["id"] for r in registry if r["status"] == "reussie"} != set(SUCCESSES):
-        raise ValueError("Préciser le portefeuille et la portée de chaque réussite.")
     for r in registry:
         if r["id"] in SUCCESSES:
-            r["verdict"], r["testedKey"] = SUCCESSES[r["id"]]
+            r["verdict"], r["testedKey"] = SUCCESSES[r["id"]][:2]
         else:
             r["verdict"] = r["status"]
     rows = overview_early.collect()
@@ -496,8 +494,14 @@ def collect():
     for row in sorted(overview_middle.collect(), key=lambda r: r["start"]):
         k = row["id"], row["name"]
         if k in middle and "values" in row:
-            assert row["start"] > middle[k]["start"] and row["end"] == middle[k]["end"]
+            if (
+                row["start"] <= middle[k]["start"]
+                or row["end"] != middle[k]["end"]
+                or row["start"] in middle[k].get("origins", {})
+            ):
+                raise ValueError(f"Départ en double ou intervalle incohérent pour {k}")
             middle[k].setdefault("origins", {})[row["start"]] = row["values"]
+            middle[k].setdefault("originSources", {})[row["start"]] = row["source"]
             middle[k].setdefault("originNotes", {})[row["start"]] = row["note"]
             continue
         row["extra"] = (
@@ -526,10 +530,29 @@ def collect():
         [*companies(), *factors(), *indices(), *history(), *overview_styles.collect()]
     )
     detail = rotation(rows)
-    assert {r["id"] for r in registry} - {r["id"] for r in rows} == set(NO_ACCOUNT)
+    public_rows, public = overview_public.collect()
+    rows.extend(public_rows)
+    older = {r["id"] for r in rows} | set(NO_ACCOUNT)
+    for study in registry:
+        if study["id"] in older:
+            continue
+        if study["status"] in {"proposee", "protocole_fige", "abandonnee"}:
+            study.update(kind="sans_resultat", info="Aucun résultat publié.")
+            continue
+        archived = overview_native.archive(declarations[study["id"]])
+        rows.extend(archived.pop("rows"))
+        study.update(archived)
+    covered = {r["id"] for r in rows}
+    if {r["id"] for r in registry if not r["info"]} != covered:
+        raise ValueError("Des résultats ou des mesures sont manquants")
     for i, row in enumerate(rows):
         row.setdefault("key", f"r{i}")
-        if row.get("country") or row["key"].startswith("hold-") or row.get("benchmark"):
+        if (
+            row.get("country")
+            or row["key"].startswith("hold-")
+            or row.get("benchmark")
+            or row["key"] == "us"
+        ):
             row["extra"] = True
         assert row["id"] in {r["id"] for r in registry}
         assert "1928-01" <= row["start"] <= row["end"] <= "2024-12"
@@ -549,22 +572,28 @@ def collect():
             else:
                 row.setdefault("origins", {})[start] = amounts
     assert len({r["key"] for r in rows}) == len(rows)
-    for code, (verdict, key) in SUCCESSES.items():
-        assert verdict in ("historique", "confirmee")
-        assert any(
-            r["id"] == code and r["key"] == key and not r.get("extra") for r in rows
-        )
-    return {"registry": registry, "series": rows, "sp": benchmark(), "rotation": detail}
+    check_verdicts(registry, rows)
+    return {
+        "registry": registry,
+        "series": rows,
+        "sp": benchmark(),
+        "rotation": detail,
+        "public": public,
+    }
 
 
 def main():
+    from build_catalogue import build
+
     data = collect()
     payload = json.dumps(
         data, ensure_ascii=False, allow_nan=False, separators=(",", ":")
     ).replace("<", r"\u003c")
     template = (HERE / "overview_template.html").read_text()
-    assert template.count("OVERVIEW_DATA") == 1
-    PAGE.write_text(template.replace("OVERVIEW_DATA", payload))
+    marker = "/* REPLAY_JS */"
+    assert template.count("OVERVIEW_DATA") == 1 and template.count(marker) == 1
+    template = template.replace(marker, (HERE / "overview_replay.js").read_text())
+    build(data, overview=template.replace("OVERVIEW_DATA", payload))
     print(
         PAGE,
         len(data["registry"]),

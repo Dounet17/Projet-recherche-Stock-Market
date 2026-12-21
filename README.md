@@ -7,6 +7,10 @@ This research project aims to systematically assess and compare various investme
 
 ## Comparaison avec l’achat-conservation · 21 décembre 2026
 
+[Catalogue des 53 études](web/catalogue.html) · [Contrôles des résultats](reports/lab_2026-11/controle_2026-12-21/RESULTATS.md) · [Lecture de la base SQLite](reports/lab_2026-11/INTERFACE_HYPOTHESES.md) · [Guide hors ligne](web/README.md)
+
+Sur 2018–2024, H51 décalée termine à 46 408,91 $ pour 10 000 $ investis. Ce solde représente un bénéfice simulé de 36 408,91 $. Le retard était prévu comme contrôle de sensibilité. Sa mise en avant suit la lecture des résultats. [Vérifier la chronologie, les ordres et les contributions de H51](web/catalogue.html#H51/h51-delay/verifications). H53 réussit historiquement sur 1972–1996. [Le prolongement H55](web/catalogue.html#H55/h55-base/1997-01/2024-12/verifications) reste non concluant à partir de 1997. Aucune étude n’a confirmé de façon indépendante un avantage sur le S&P 500.
+
 [Toutes les hypothèses sur un même graphe](web/toutes_hypotheses.html) · [Rotation H03 et 60 000 tirages de sept titres](reports/lab_2026-11/rotation_univers/RESULTATS.md)
 
 La sélection par performance, rentabilité et prix devance les marchés locaux dans deux études historiques sur 34 pays. Le S&P 500 et les fonds réellement négociables changent la conclusion. [Synthèse PDF](reports/lab_2026-11/SYNTHESE_PASSIVE.pdf) · [Détail des 14 études](reports/lab_2026-11/COMPARAISON_PASSIVE.md) · [Comparateur hors ligne à ouvrir dans un navigateur](web/comparaison_passive.html) · [Résultats en euros](reports/lab_2026-11/change_eur/RESULTATS.md)

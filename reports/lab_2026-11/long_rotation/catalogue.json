@@ -1,0 +1,20 @@
+{
+  "periode": "full",
+  "note": "Première clôture du trimestre, exécution à la suivante. Le test principal porte sur 1997–2024.",
+  "scenarios": {
+    "base": "Vingt actions · même règle sur 53 ans",
+    "renewed": "Tous les membres admissibles rééquipondérés chaque trimestre",
+    "initial": "Panier de départ conservé",
+    "fees_x2": "Coûts doubles",
+    "half": "Frais divisés par deux",
+    "delay": "Retard d’une séance",
+    "separate": "Vente et achat sur deux jours",
+    "no_haircut": "Sorties sans décote",
+    "total_loss": "Sorties sans cours à perte totale"
+  },
+  "notes": {
+    "delay": "Signal à la première clôture du trimestre. Changement retardé d’une séance supplémentaire.",
+    "separate": "Après la décision trimestrielle, les ventes et les achats ont lieu à deux clôtures successives.",
+    "initial": "Titres initiaux conservés jusqu’à leur sortie, sans renouvellement."
+  }
+}

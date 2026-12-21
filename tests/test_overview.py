@@ -24,6 +24,9 @@ class Overview(unittest.TestCase):
 
     def test_self_contained_and_current_template(self):
         template = (ROOT / "reports/overview_template.html").read_text()
+        template = template.replace(
+            "/* REPLAY_JS */", (ROOT / "reports/overview_replay.js").read_text()
+        )
         self.assertNotIn("<", self.payload)
         self.assertNotRegex(self.page, r"<script[^>]+\bsrc\s*=")
         self.assertNotIn("fetch(", self.page)
@@ -46,7 +49,14 @@ class Overview(unittest.TestCase):
             archive = {r["id"]: r for r in csv.DictReader(f)}
         studies = self.data["registry"]
         tested = {h["id"]: h["testedKey"] for h in studies if "testedKey" in h}
-        self.assertEqual(tested, {"H42": "international", "H43": "international-16"})
+        self.assertEqual(
+            tested,
+            {
+                "H42": "international",
+                "H43": "international-16",
+                "H53": "h53-early-base",
+            },
+        )
         for h in studies:
             r = archive[h["id"]]
             self.assertEqual((h["status"], h["result"]), (r["statut"], r["resultat"]))
@@ -59,6 +69,13 @@ class Overview(unittest.TestCase):
         ref = self.data["sp"]["monthly"]
         for row in self.rows:
             if row["key"] == tested.get(row["id"]):
+                if row["id"] == "H53":
+                    self.assertEqual(round(row["values"][-1]), 589081)
+                    a = self.data["sp"]["annual"]
+                    self.assertEqual(
+                        round(10000 * a[1996 - 1927] / a[1972 - 1928]), 189257
+                    )
+                    continue
                 offset = month(row["start"]) - month("1991-01")
                 self.assertLess(row["values"][-1], 10000 * ref[-1] / ref[offset])
 
@@ -79,6 +96,72 @@ class Overview(unittest.TestCase):
                 self.assertEqual(len(values), month(row["end"]) - month(start) + 2)
                 self.assertEqual(values[0], 10000)
                 self.assertTrue(all(math.isfinite(x) and x > 0 for x in values))
+
+    def test_public_restarts(self):
+        for row in self.rows:
+            for dates, values in row.get("spans", {}).items():
+                start, end = dates.split("/")
+                self.assertLessEqual(row["start"], start)
+                self.assertLess(end, row["end"])
+                self.assertEqual(len(values), month(end) - month(start) + 2)
+                self.assertEqual(values[0], 10000)
+                self.assertTrue(all(math.isfinite(x) and x > 0 for x in values))
+        keys = {r["key"]: r for r in self.rows}
+        long = keys["h55-base"]
+        self.assertAlmostEqual(long["values"][-1], 8699084.10, places=2)
+        self.assertAlmostEqual(long["origins"]["2018-01"][-1], 20320.77, places=2)
+        self.assertAlmostEqual(long["spans"]["1997-01/2017-12"][-1], 73392.89, places=2)
+        ref = self.data["sp"]["long"]
+        self.assertAlmostEqual(10000 * ref[-1] / ref[1972 - 1928], 2509144.70, places=2)
+        self.assertEqual(len(keys["h53-early-base"]["spans"]), 5)
+
+    def test_public_journal(self):
+        d = self.data["public"]
+        self.assertEqual(len(d["links"]), 45)
+        for key, n, limit in (("H51", 84, 1), ("H47", 336, 1), ("H48", 336, 3)):
+            self.assertEqual(len(d[key]), n)
+            for (
+                day,
+                trade,
+                as_of,
+                filed,
+                source,
+                candidates,
+                rank,
+                scores,
+                above,
+                chosen,
+            ) in d[key]:
+                self.assertLess(as_of, filed)
+                self.assertLess(filed, day[:7] + "-01")
+                self.assertLess(day, trade)
+                self.assertTrue(
+                    d["links"][source].startswith("https://www.sec.gov/Archives/")
+                )
+                self.assertCountEqual(candidates.split("|"), rank.split("|"))
+                valid = [
+                    name
+                    for i, (name, score, ma) in enumerate(
+                        zip(
+                            rank.split("|"),
+                            scores.split("|"),
+                            above.split("|"),
+                            strict=True,
+                        )
+                    )
+                    if i < limit and float(score) > 0 and ma == "1"
+                ]
+                self.assertEqual(chosen, "|".join(valid))
+        orders = [o for events in d["orderBooks"]["base"].values() for o in events]
+        self.assertEqual(len(orders), 54)
+        self.assertAlmostEqual(sum(o["fee"] for o in orders), 529.78)
+        for o in orders:
+            self.assertLess(o["placed"], o["date"])
+            self.assertEqual(o["result"], "filled")
+            if o["side"] == "buy":
+                self.assertLess(o["price"], o["limit"])
+        self.assertEqual(orders[0]["symbol"], "MSFT")
+        self.assertEqual(orders[0]["qty"], 110)
 
     def test_benchmark(self):
         sp = self.data["sp"]
@@ -196,9 +279,9 @@ class Overview(unittest.TestCase):
             elif r["start"] == start:
                 amounts.append(r["final"])
         ref = self.data["sp"]["monthly"]
-        self.assertEqual(len(amounts), 511)
+        self.assertEqual(len(amounts), 575)
         self.assertEqual(round(max(amounts)), 711559)
-        self.assertEqual(sum(v > 10000 * ref[-1] / ref[-85] for v in amounts), 240)
+        self.assertEqual(sum(v > 10000 * ref[-1] / ref[-85] for v in amounts), 275)
 
 
 if __name__ == "__main__":

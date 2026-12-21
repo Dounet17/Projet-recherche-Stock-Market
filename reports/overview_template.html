@@ -167,12 +167,75 @@ summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:7px}
 #orderText{margin-top:12px;color:var(--ink);font-size:13px}
 @media(max-width:850px){.duo{grid-template-columns:1fr}.audit{padding:17px}.sampleStats{padding:15px}.sampleChart{max-width:650px}.ruleTable table{font-size:12px}.ruleTable th,.ruleTable td{padding:8px}.ruleTable th:first-child,.ruleTable td:first-child{position:sticky;left:0;background:#f2f6f7}.audit .wide{align-items:flex-start}#diary{overflow:auto}#months{min-width:667px}}
 @media(max-width:590px){.audit{padding:14px}.introAudit{font-size:12px}.sampleStats p{font-size:13px}#universe button{white-space:normal;flex:1;padding:5px 6px}#universe{width:100%}.statGrid div{font-size:12px}.ruleTable caption{max-width:285px}.ruleTable th{font-size:11px}.duo{gap:16px}}
+#publications{scroll-margin:10px;margin-bottom:18px}
+#publications .wide{flex-wrap:wrap}
+#publications a,#historicalLink{font-size:13px;font-weight:650}
+.journalTools,.journalDownload,.journalMonth,.journalTools label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.journalTools{justify-content:flex-start;gap:12px 20px}
+.journalTools label{font-size:13px;font-weight:650}
+.journalDownload{margin-left:auto}
+.journalTools select{font-size:13px;font-weight:600;max-width:100%;border:1px solid #becfd0;background:white;padding:8px;border-radius:8px}
+.journalTools button:disabled{opacity:.45;cursor:default}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 0;border-top:1px solid var(--line);font-size:12px;gap:12px}
+.timeline>div{padding:14px 0 16px;color:var(--muted);position:relative}
+.timeline>div::before{content:"";position:absolute;top:-5px;left:1px;border-radius:50%;height:9px;width:9px;background:var(--green)}
+.timeline b,.timeline a{display:block;color:var(--ink);font-size:15px;margin-top:3px}
+.timeline a{color:var(--green)}
+.journalBody .ruleTable{margin:0;min-width:0}
+#journalRanks tr.chosen td{background:var(--tint);color:#006e51}
+#journalPick{font-size:24px;letter-spacing:-.7px;margin:0}
+#journalOrders article{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+#journalOrders article p{margin:4px 0}
+#publications #journalLimit{font-size:12px;color:var(--muted)}
+@media(max-width:890px){nav .skip{display:none}.journalDownload{margin-left:0}}
+@media(max-width:590px){
+ #openRegistry{display:none}.timeline{grid-template-columns:1fr 1fr;gap:0 6px}
+ .timeline>div{padding:11px 0;border-top:1px solid var(--line)}
+ .journalTools label,.journalMonth{width:100%}.journalTools select{flex:1}
+ .journalBody .ruleTable th,.journalBody .ruleTable td{padding:7px 4px;font-size:11.5px}
+ .journalBody .ruleTable th{white-space:normal;vertical-align:bottom}
+}
+@media(max-width:370px){nav{gap:7px}.brand{font-size:12px}.brand svg{display:none}}
+#replayStart,#stepNext{background:var(--ink);border-color:var(--ink);color:#fff}
+#replayStart:hover,#stepNext:hover{background:var(--green);border-color:var(--green)}
+body:has(#replay[open]){overflow:hidden}
+#replay{border:none;border-radius:16px;width:min(720px,94vw);max-width:100%;max-height:94vh;max-height:94dvh;padding:0;box-shadow:0 12px 64px #162b3030;color:var(--ink);background:white}
+#replay[open]{display:flex;flex-direction:column}
+#replay::backdrop{background:#e8eff0}
+.stepHead,.stepActions{flex:none;padding:17px 26px;gap:14px}
+.stepHead{border-bottom:1px solid var(--line)}
+.stepHead h2{font-size:18px}
+.stepHead button{flex:none}
+#stepContent{padding:21px 26px 8px;overflow:auto;min-height:0;overscroll-behavior:contain}
+#stepContent h3{font-size:23px;line-height:1.15;letter-spacing:-.6px}
+#stepContent p{margin:9px 0;line-height:1.5;color:var(--ink2)}
+#stepContent .stepSource{font-size:13px;color:var(--muted)}
+#stepContent .stepTag{font-weight:700;color:var(--green);font-size:13px;margin:0 0 6px}
+.stepBalance{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:13px;margin:16px 0;background:#f1f7f6;color:var(--green);padding:14px;border-radius:10px}
+.stepBalance span{display:block;color:#52666e;font-size:12px}
+.stepBalance b{display:block;margin-top:3px;font-size:16px;letter-spacing:-.25px}
+.stepRanks{border-collapse:collapse;width:100%;font-size:13px;margin:14px auto}
+.stepRanks th,.stepRanks td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line)}
+.stepRanks th{color:#48616b;font-size:12px;vertical-align:bottom;background:#f3f6f7}
+.stepRanks :is(th,td):nth-child(2){text-align:left;font-weight:bold}
+.stepActions{border-top:1px solid var(--line)}
+.stepActions small{flex:1}
+.stepActions button:disabled{opacity:.45;cursor:default}
+@media(max-width:590px){
+ #replay{width:100%;height:100%;max-height:100dvh;border-radius:0}
+ #stepContent{padding:17px 16px 8px;flex:1;font-size:13px}
+ #stepContent h3{font-size:20px}.stepHead,.stepActions{padding:12px 16px;gap:8px}
+ .stepHead h2{font-size:15px}.stepBalance{padding:11px;gap:10px;grid-template-columns:1fr 1fr}
+ .stepBalance b{font-size:14px}.stepRanks td,.stepRanks th{padding:7px 4px;font-size:11.5px}
+ .stepActions{flex-wrap:wrap;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .stepActions small{flex:auto;width:100%;order:3;font-size:11px}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15353c"/><path d="M5 22l7-9 5 5L27 7" fill="none" stroke="#7cf2bf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/></svg>Laboratoire boursier</div>
-<nav><a class="skip" href="#rotation">Sept actions</a><a href="#registre" id="openRegistry">Registre <span>des hypothèses</span></a>
+<nav><a id="openCatalogue" href="catalogue.html">Catalogue</a><a class="skip" id="journalNav" href="#publications">Décisions</a><a class="skip" id="rotationNav" href="#rotation">Sept actions</a><a href="#registre" id="openRegistry">Registre</a>
 <button id="export" class="pill" title="Télécharger les valeurs affichées au format CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Exporter en</span> CSV</button></nav>
 </div></header>
 <main class="wrap">
@@ -181,12 +244,17 @@ summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:7px}
 <div class="dates">
 <select id="period" aria-label="Périodes proposées">
 <option value="2018-01/2024-12">2018 – 2024 · Laboratoire</option>
+<option value="1997-01/2017-12">1997 – 2017 · Avant H46</option>
+<option value="1997-01/2024-12">1997 – 2024 · Listes publiées</option>
+<option value="2000-01/2017-12">2000 – 2017 · Avec les secteurs</option>
 <option value="2022-01/2024-12">2022 – 2024 · Modèles et nuits</option>
 <option value="2023-01/2024-12">2023 – 2024 · Deux ans</option>
 <option value="2023-04/2024-12">Avril 2023 – 2024 · Portefeuilles</option>
 <option value="1991-01/2024-12">1991 – 2024 · États-Unis et 18 pays</option>
 <option value="2005-01/2024-12">2005 – 2024 · 34 pays</option>
 <option value="2000-01/2024-12">2000 – 2024 · Nasdaq et Dow Jones</option>
+<option value="1972-01/1996-12">1972 – 1996 · H52 à H54</option>
+<option value="1972-01/2024-12">1972 – 2024 · H55</option>
 <option value="1971-01/2015-12">1971 – 2015 · Membres du S&amp;P</option>
 <option value="1951-01/1990-12">1951 – 1990 · États-Unis</option>
 <option value="1928-01/1998-12">1928 – 1998 · Secteurs</option>
@@ -208,6 +276,7 @@ summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:7px}
 </select></label>
 <label id="datedLabel" hidden><input type="checkbox" id="datedOnly">Listes datées uniquement</label>
 <p id="validationNote" role="status"></p>
+<button class="pill" hidden id="historicalLink">H53 sur 1972–1996 ↗</button>
 </div>
 <div id="tabs" class="tabs" aria-label="Filtrer les résultats">
 <button data-filter="all">Tout afficher</button>
@@ -216,6 +285,7 @@ summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:7px}
 <button data-filter="wins">Devant le S&amp;P 500</button>
 <button data-filter="top">Top 5</button>
 <button data-filter="rotation">H03 et H46 · Sept actions</button>
+<button data-filter="public">H47 à H55 · Tests datés</button>
 <button data-filter="usa">H42 · USA et 18 pays</button>
 <button data-filter="countries">Pays séparés</button>
 <button class="end" id="reset">Réinitialiser</button>
@@ -248,6 +318,46 @@ summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:7px}
 </div></aside>
 </div>
 <div class="row footline"><p id="coverage"></p><a id="openNotes" href="#methode">Comment lire ces résultats ?</a></div>
+<section class="card audit" id="publications" aria-labelledby="journalTitle">
+<div class="row wide">
+  <div><div class="eyebrow">JOURNAL DES DÉCISIONS</div><h2 id="journalTitle">Qu’aurait-on pu acheter ce mois-là ?</h2></div>
+  <a id="journalLink" href="catalogue.html#H51">Fiche H51 ↗</a>
+</div>
+<p class="introAudit">Le fonds SPY publie ses principales lignes avec retard. Pour chaque mois, on repart du dernier état disponible avant le premier jour du mois. La date de publication permet de contrôler ce qu’on savait déjà.</p>
+<div class="row journalTools">
+<label>Règle<select id="journalStudy"></select></label>
+<label id="scenarioLabel">Scénario<select id="journalCase">
+<option value="base">Règle principale</option>
+<option value="delay">Retard d’une séance</option>
+<option value="expensive">Coûts renforcés</option>
+<option value="no_income">Sans dividendes</option>
+<option value="without">Sans Tesla ni Nvidia</option>
+<option value="h47">Cibles de H47</option>
+</select></label>
+<div class="journalMonth">
+<button id="journalPrev" class="pill" aria-label="Mois précédent">←</button>
+<select id="journalDate" aria-label="Mois de la décision"></select>
+<button id="journalNext" class="pill" aria-label="Mois suivant">→</button>
+</div>
+<div class="journalDownload"><button class="pill" id="replayStart" hidden>Lire pas à pas</button><button class="pill" id="journalCsv">Décisions CSV</button><button class="pill" id="ordersCsv">Ordres CSV</button></div>
+</div>
+<div id="timeline" class="timeline"></div>
+<div class="duo journalBody">
+  <div class="ruleTable"><table>
+    <caption id="rankTitle"></caption>
+    <thead><tr><th>Titre</th><th>Rang SPY</th><th>Sur 126 séances</th><th>Au-dessus de la<br>moyenne 200 j</th></tr></thead>
+    <tbody id="journalRanks"></tbody>
+  </table><p id="rankNote" class="explain"></p></div>
+  <div class="sampleStats" aria-live="polite">
+    <div class="eyebrow" id="journalLabel"></div>
+    <h3 id="journalPick"></h3>
+    <p id="journalRule"></p>
+    <div id="journalOrders"></div>
+    <p id="journalLimit"></p>
+  </div>
+</div>
+<p class="explain">Ces reconstitutions sont des simulations historiques. Le lien du dépôt ouvre le document d’époque sur le site de la SEC. Les choix, prix et ordres simulés sont lisibles hors ligne. Le mois de ce journal est indépendant des dates du graphique.</p>
+</section>
 <section class="card audit" id="rotation">
 <div class="row wide"><div><div class="eyebrow">H03 &nbsp; / &nbsp; H46 &nbsp; · &nbsp; 2018–2024</div><h2>Et si on avait choisi les sept actions en 2017 ?</h2></div>
 <button id="seeLists" class="pill">Comparer les listes sur le graphe ↑</button></div>
@@ -293,14 +403,26 @@ summary span{font-size:13px;font-weight:400;color:var(--muted);margin-left:7px}
 <details id="methode" class="card"><summary>Données et calculs</summary><div id="notes">
 <p>Chaque compte commence à 10 000 dollars américains. L’écart compare les capitaux à la même date. Par exemple, 30 000 $ contre 20 000 $ donne +50 %. La couleur indique la position finale. L’échelle logarithmique donne la même hauteur à chaque doublement. En présence de soldes proches de zéro, le mode « log ajustée » ajoute 1 000 $ aux montants, ou 0,1 aux rapports, uniquement pour calculer la hauteur des points. Les graduations et les montants affichés restent inchangés.</p>
 <p><b>Validation.</b> Les nombres du menu comptent les hypothèses du registre, toutes dates confondues. Le verdict porte sur le test prévu à l’origine et reste fixe quand on change les dates. Une validation indépendante exige une règle fixée avant le test et un résultat confirmé sur des données inédites. Aucun statut ne garantit l’absence de biais.</p>
-<p><b>Réussites historiques.</b> Seuls les portefeuilles internationaux de H42 (1991–2024) et H43 (2005–2024) ont réussi face à leurs marchés locaux et à leurs paniers neutres. Les deux terminent derrière le S&amp;P 500 sur ces périodes. La disponibilité ultérieure des cours peut influencer la composition des paniers. La variante américaine, les pays isolés et les témoins restent consultables avec « Toutes les hypothèses ».</p>
+<p><b>Réussites historiques.</b> H53 devance le S&amp;P 500 sur 1972–1996 en sélectionnant vingt actions parmi les membres de l’époque. Les cours manquants de certaines sociétés sortantes et les nombreux essais limitent la portée de ce résultat. H42 et H43 ont battu leurs marchés locaux et leurs paniers neutres, tout en restant derrière le S&amp;P 500 sur leurs périodes d’origine. Ce filtre conserve uniquement la règle jugée. Les pays isolés et les variantes restent consultables dans « Toutes les hypothèses ».</p>
 <p>La vue complète inclut les essais exploratoires. « Meilleur par hypothèse » prend après coup le compte le plus élevé de chaque famille, témoins compris. Chaque compte conserve ses frais et ses éventuels biais de sélection. Avec « Sept actions », « Listes datées uniquement » écarte la liste rétrospective de H03 et sa conservation dans H46. Ce contrôle laisse les entreprises disparues dans l’univers de départ.</p>
-<p>Seuls les comptes qui couvrent toute la période choisie sont comparés. Un point isolé signale un solde final sans trajectoire. Les études sans portefeuille figurent au registre. Quand le départ choisi a été calculé séparément, ce compte est utilisé. Sinon, le solde de la veille du premier mois est ramené à 10 000 $ et les variations suivantes sont conservées. Les arrêts anticipés gardent la valeur du compte à cette date, sans frais de vente ajoutés.</p>
-<p>À partir de 1991, la référence mensuelle est le <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/">S&amp;P 500 Total Return</a>, dividendes réinvestis, hors courtage et impôts. Pour les départs antérieurs, les séries sont lues en fin d’année et comparées à la <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">série annuelle d’Aswath Damodaran</a>, prolongée après 2015 par les évolutions de décembre à décembre de l’indice. Avant 1957, l’indice est reconstitué.</p>
-<p>H42 applique la même règle aux États-Unis et dans les 18 pays. Chaque mois, la moitié du capital va au tiers des actions qui ont le plus progressé, un quart au tiers le plus rentable et un quart au tiers le moins cher par rapport aux fonds propres. Les pays sont équipondérés au départ, puis leurs poids évoluent avec les cours.</p>
+<p>Seuls les comptes qui couvrent toute la période choisie sont comparés. Un point isolé signale un solde final sans trajectoire. Les études sans portefeuille figurent au registre. Quand le départ choisi a été calculé séparément, ce compte est utilisé. Sinon, le solde de la veille du premier mois est ramené à 10 000 $ et les variations suivantes sont conservées. Les arrêts anticipés gardent la valeur du compte à cette date, sans frais de vente ajoutés. Six trajectoires de H21 à H23 sont déjà exposées sur le passage de 2017 à 2018.</p>
+<p>À partir de 1991, la référence mensuelle est le <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/">S&amp;P 500 Total Return</a>, dividendes réinvestis, hors courtage et impôts. Pour les départs antérieurs, les séries sont lues en fin d’année et comparées à la <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">série annuelle d’Aswath Damodaran</a>, pour les périodes qui se terminent en 2015 ou avant. Les périodes plus longues comme celle de H55 enchaînent la série annuelle de Damodaran jusqu’à décembre 1996 puis les variations de décembre à décembre de l’indice dividendes réinvestis. Avant 1957, l’indice est reconstitué.</p>
+<p>H42 applique la même règle aux États-Unis et dans les 18 pays. Chaque mois, la moitié du capital va au tiers des actions qui ont le plus progressé, un quart au tiers le plus rentable et un quart au tiers le moins cher par rapport aux fonds propres. Les pays sont équipondérés au départ, puis leurs poids évoluent avec les cours. Les pays sont choisis selon la continuité de leur historique. Une <a href="catalogue.html#H42/verifications">vérification des paniers de titres</a> relève aussi un risque de sélection selon la disponibilité du rendement futur.</p>
 <p>Les trois critères de H42 et H43 utilisent les paniers de <a href="https://jkpfactors.com/data">Jensen, Kelly et Pedersen</a> sous licence <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Usage de recherche non commercial. L’export contient les sources locales et les soldes de chaque ligne visible.</p>
 </div></details>
 </main>
+<dialog id="replay" aria-labelledby="stepTitle" aria-describedby="stepLimit">
+  <div class="row stepHead">
+    <div><div class="eyebrow" id="stepScenario"></div><h2 id="stepTitle"></h2></div>
+    <button class="pill" id="stepClose">Fermer</button>
+  </div>
+  <div id="stepContent" aria-live="polite" aria-atomic="true" tabindex="0"></div>
+  <div class="row stepActions">
+    <button class="pill" id="stepBack" aria-label="Étape précédente">← Retour</button>
+    <small id="stepLimit">La suite de l’archive est masquée. Cette relecture reste rétrospective.</small>
+    <button class="pill" id="stepNext" autofocus></button>
+  </div>
+</dialog>
 <script type="application/json" id="payload">OVERVIEW_DATA</script>
 <script>
 "use strict";
@@ -321,12 +443,12 @@ const pretty=m=>monthNames[m%12]+" "+Math.floor(m/12);
 const range=(s,e)=>s.endsWith("-01")&&e.endsWith("-12")?s.slice(0,4)+"–"+e.slice(0,4):pretty(month(s))+" – "+pretty(month(e));
 let filter="all",mode="capital",a,b,stride,sp,available=[],pool=[],selected=[],hidden=new Set(),isolated=null,chart,hovered,frame=0;
 const sorted=db.series;
-const verdicts={historique:"Réussite historique",confirmee:"Validation indépendante",nulle:"Non concluante",lancee:"En cours",echec:"Échec"};
+const verdicts={proposee:"Proposée",protocole_fige:"Protocole figé",abandonnee:"Abandonnée",historique:"Réussite historique",confirmee:"Validation indépendante",nulle:"Non concluante",lancee:"En cours",echec:"Échec"};
 const verdictNotes={
   toutes:db.registry.some(h=>h.verdict==="confirmee")?
     "Essais exploratoires et témoins inclus. Le verdict de chaque étude figure dans le registre.":
     "Aucune des "+registry.size+" hypothèses n’a démontré qu’elle battait le S&P 500 sur une période indépendante. Essais exploratoires inclus.",
-  historique:"H42 et H43 ont battu leurs références locales. Les deux restent derrière le S&P 500 sur leurs périodes d’origine. Un biais de sélection reste possible.",
+  historique:"H53 bat le S&P 500 sur 1972–1996. H42 et H43 battent leurs références locales et restent derrière le S&P 500. Chaque verdict porte sur les dates du test prévu.",
   confirmee:"Une règle fixée à l’avance doit avoir confirmé son avantage sur une période indépendante.",
   autres:"Études en cours, non concluantes ou en échec. Les témoins et les variantes restent visibles.",
   nulle:"Le test ne permet pas de conclure à un avantage, même si certaines courbes dépassent l’indice.",
@@ -352,7 +474,9 @@ function setValidation(value){
     return v==="toutes" || !h.testedKey || r.key===h.testedKey;
   });
   const showAudit=ids.has("H03")&&ids.has("H46");
-  $("rotation").hidden=document.querySelector('nav .skip').hidden=!showAudit;
+  $("rotation").hidden=$("rotationNav").hidden=!showAudit;
+  $("historicalLink").hidden=v!=="historique";
+  setupJournal(ids);
   makeRegistry();
 }
 function accountNote(r){
@@ -360,7 +484,7 @@ function accountNote(r){
   const h=registry.get(r.id);
   if(h.testedKey && r.key!==h.testedKey)return "Comparaison hors test principal";
   if(r.key==="mega")return "Essai exploratoire · liste choisie après coup";
-  if(h.testedKey)return verdicts[h.verdict]+" · "+range(r.start,r.end);
+  if(h.testedKey)return (iso(a)===r.start&&iso(b)===r.end?verdicts[h.verdict]:verdicts[h.verdict]+" sur la période d’origine")+" · "+range(r.start,r.end);
   return "Étude "+h.id+" · "+verdicts[h.verdict];
 }
 function defaultStart(){
@@ -372,13 +496,13 @@ for(const r of sorted){
 function cut(r,start,end) {
   if(r.start>start || r.end<end) return null;
   if(!r.values) return r.start===start && r.end===end ? {...r,amount:r.final,kind:"Solde seul"} : null;
-  const exact=r.origins?.[start];
+  const exact=r.spans?.[start+"/"+end]??r.origins?.[start];
   const values=exact||r.values;
   const offset=exact?0:month(start)-month(r.start);
   const levels=[10000];
   for(let i=stride;i<=b-a+1;i+=stride) levels.push(values[offset+i]*10000/values[offset]);
   const note=r.originNotes?.[start]??r.note,source=r.originSources?.[start]??r.source;
-  return {...r,note,source,levels,amount:levels.at(-1),kind:offset?"Base ajustée":"Départ du compte"};
+  return {...r,note,source,levels,amount:levels.at(-1),kind:offset?"Base ajustée":r.inherited?"Déjà exposé":"Départ du compte"};
 }
 function setDates(start,end) {
   let message="";
@@ -399,10 +523,10 @@ function setDates(start,end) {
   const preset=start+"/"+end;
   $("period").value=[...$("period").options].some(o=>o.value===preset)?preset:"custom";
   a=month(start);b=month(end);keyboardIndex=null;
-  const yearly=stride===12, data=yearly?db.sp.annual:db.sp.monthly;
+  const yearly=stride===12, data=yearly?(end>"2015-12"?db.sp.long:db.sp.annual):db.sp.monthly;
   const i=yearly?a/12-1928:a-month("1991-01");
   const levels=data.slice(i,i+1+(b-a+1)/stride).map(x=>x*10000/data[i]);
-  sp={key:"sp",name:"S&P 500",id:"",amount:levels.at(-1),levels,color:"#132c37",kind:"Indice",note:"Dividendes réinvestis",source:yearly?"Damodaran · NYU / ^SP500TR":"^SP500TR"};
+  sp={key:"sp",name:"S&P 500",id:"",amount:levels.at(-1),levels,color:"#132c37",kind:"Indice",note:"Dividendes réinvestis",source:yearly?(end>"2015-12"?"Damodaran jusqu’en 1996 puis ^SP500TR":"Damodaran · NYU"):"^SP500TR"};
   available=accounts.map(r=>cut(r,start,end)).filter(Boolean).sort((x,y)=>y.amount-x.amount);
   const wins=["#007c5a","#007689","#258762","#128378","#168961","#27788b"];
   const losses=["#bd5638","#b44d63","#d06a38","#a4524b","#b9605d"];
@@ -411,10 +535,10 @@ function setDates(start,end) {
     const colors=r.delta>0?wins:losses;
     r.color=r.delta===0?"#697980":colors[j%colors.length];r.rank=j+1;
   });
-  const criteria={usa:r=>r.key==="us",countries:r=>r.country,rotation:r=>r.id==="H46"||r.key==="mega"};
+  const criteria={usa:r=>r.key==="us",countries:r=>r.country,rotation:r=>r.id==="H46"||r.key==="mega",public:r=>isPublic(r)};
   for (const [k,predicate] of Object.entries(criteria)){
     const btn=document.querySelector('[data-filter="'+k+'"]');
-    btn.disabled=!(k==="rotation"?accounts:available).some(predicate);
+    btn.disabled=!((k==="rotation"||k==="public")?accounts:available).some(predicate);
     if(btn.disabled && filter===k) filter="all";
   }
   const rotationTab=document.querySelector('[data-filter="rotation"]');
@@ -424,6 +548,7 @@ function setDates(start,end) {
   $("spGain").textContent=pct((sp.amount/10000-1)*100)+" au total";
   selectPool();
 }
+function isPublic(r){return /^H(4[7-9]|5[0-5])$/.test(r.id)&&!r.extra}
 function selectPool(){
   hidden.clear();isolated=null;
   const v=$("validation").value;
@@ -442,6 +567,7 @@ function selectPool(){
   if(filter==="wins") pool=pool.filter(r=>r.amount>sp.amount);
   if(filter==="top") pool=pool.slice(0,5);
   if(filter==="rotation") pool=pool.filter(r=>r.id==="H46"||r.key==="mega");
+  if(filter==="public") pool=pool.filter(isPublic);
   if(dated) pool=pool.filter(r=>r.id==="H46"&&r.key!=="original_hold");
   if(filter==="usa") pool=pool.filter(r=>["us","international"].includes(r.key));
   if(filter==="countries") pool=pool.filter(r=>r.country);
@@ -476,6 +602,21 @@ function render(rebuild=false){
   const period=range(iso(a),iso(b));
   $("coverage").textContent=n?`${period} · ${ids.size} hypothèse${ids.size!==1?"s":""} sur ${studies.length} · ${total} courbe${total!==1?"s":""}${points?" et "+points+" solde"+(points>1?"s seuls":" seul"):""}. ${filter==="one"?"Maximum choisi après coup parmi les comptes retenus.":"Tous les comptes comparés couvrent la période entière."}`:
     period+" · Seul le S&P 500 est affiché.";
+  if(n&&ids.size===1){
+    const id=selected[0].id;
+    const link=document.createElement("a");
+    const picked=selected[0];
+    const archived=(picked.start===iso(a)&&picked.end===iso(b))||(picked.origins?.[iso(a)]&&picked.end===iso(b))||picked.spans?.[iso(a)+"/"+iso(b)];
+    link.href="catalogue.html#"+id+(n===1?"/"+picked.key+(archived?"/"+iso(a)+"/"+iso(b):""):"");
+    link.textContent=n===1&&!archived?"Fiche et périodes archivées de "+id+" ↗":"Fiche "+id+" ↗";
+    $("coverage").append(" ",link);
+    if(n===1){
+      const diff=selected[0].amount-10000;
+      $("coverage").append(" · "+(diff>=0?"Bénéfice":"Perte")+" de "+Math.abs(diff).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" $ pour 10 000 $ déposés.");
+    }
+  }
+  if(n===1&&selected[0].kind==="Déjà exposé")$("coverage").append(" La série inclut le passage du 29 décembre 2017 au 2 janvier 2018. "+selected[0].note);
+  if(n===1&&selected[0].kind==="Base ajustée")$("coverage").append(" Cette courbe conserve les positions déjà détenues au début de la période.");
   if(rebuild) $("list").innerHTML=pool.map(rowHTML).join("")||'<p style="padding:18px">Aucun compte pour cette sélection.</p>';
   const keys=new Set(selected.map(r=>r.key));
   for (const el of $("list").children){
@@ -525,11 +666,11 @@ function makeRegistry(){
   $("catalogGrid").innerHTML=studies.map(h=>{
     const items=accounts.filter(r=>r.id===h.id);
     const from=items.map(r=>r.start).sort()[0];
-    const to=items.map(r=>r.end).sort().at(-1);
+    const to=items.find(r=>r.start===from)?.end;
     const action=items.length?
        `<div class="row"><button data-show="${h.id}">Voir ${range(from,to)} ↗</button><small>${items.length} compte${items.length>1?"s":""}</small></div>`:
        `<small>${escapeHTML(h.info)} Aucun solde de portefeuille.</small>`;
-    return `<div class="catalogItem"><h3><b>${h.id}</b> ${escapeHTML(h.title)}</h3><div class="verdict" data-level="${h.verdict}">${escapeHTML(verdicts[h.verdict]||h.status)}</div><p>${escapeHTML(h.result)}</p>${action}</div>`;
+    return `<div class="catalogItem"><h3><a href="catalogue.html#${h.id}" title="Ouvrir la fiche ${h.id}"><b>${h.id}</b> ↗</a> ${escapeHTML(h.title)}</h3><div class="verdict" data-level="${h.verdict}">${escapeHTML(verdicts[h.verdict]||h.status)}</div><p>${escapeHTML(h.result)}</p>${action}</div>`;
   }).join("")||"<p>Aucune étude dans cette catégorie.</p>";
 }
 
@@ -751,7 +892,7 @@ $("restore").onclick=()=>{
   filter="all";$("query").value="";
   if(!studies.length){
     setValidation("historique");
-    if(iso(a)>="1991-01"){setDates(iso(a),iso(b));return;}
+    if(iso(a)>="1991-01"||(iso(a)>="1972-01"&&iso(b)<="1996-12")){setDates(iso(a),iso(b));return;}
   }
   setDates(defaultStart(),"2024-12");
 };
@@ -763,6 +904,12 @@ $("datedOnly").onchange=selectPool;
 $("tabs").onclick=e=>{
   const k=e.target.dataset.filter;
   if(k==="rotation"){rotationView();return;}
+  if(k==="public"&&!available.some(isPublic)){
+    filter=k;$("query").value="";
+    if(accounts.some(r=>isPublic(r)&&r.end==="2024-12"))setDates("2018-01","2024-12");
+    else setDates("1972-01","1996-12");
+    return;
+  }
   if(k){filter=k;$("query").value="";selectPool()}
 };
 $("metric").onclick=e=>{if(e.target.dataset.mode)setMode(e.target.dataset.mode)};
@@ -772,6 +919,7 @@ $("period").onchange=()=>{
 };
 $("start").onchange=$("end").onchange=()=>setDates($("start").value,$("end").value);
 $("log").onchange=draw;
+$("historicalLink").onclick=()=>activate("H53");
 $("openRegistry").onclick=()=>{$("registre").open=true};
 $("openNotes").onclick=()=>{$("methode").open=true};
 $("catalogGrid").onclick=e=>{if(e.target.dataset.show)activate(e.target.dataset.show)};
@@ -792,6 +940,110 @@ function downloadRows(rows,filename){
   el.href=url;el.download=filename;
   el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+const journalNames={
+  H51:"H51 · Une action en titres entiers",
+  H47:"H47 · Une action parmi sept",
+  H48:"H48 · Trois actions parmi dix"
+};
+function journalBook(){
+  const k=$("journalCase").value;
+  return db.public.orderBooks[k==="no_income"?"base":k];
+}
+function setupJournal(ids){
+  const kept=$("journalStudy").value||params.get("journal");
+  const codes=Object.keys(journalNames).filter(c=>ids.has(c));
+  $("publications").hidden=$("journalNav").hidden=!codes.length;
+  if(!codes.length)return;
+  $("journalStudy").replaceChildren(...codes.map(c=>new Option(journalNames[c],c)));
+  if(codes.includes(kept))$("journalStudy").value=kept;
+  fillMonths();
+}
+function fillMonths(){
+  const code=$("journalStudy").value,dates=db.public[code],before=$("journalDate").value;
+  const monthKey=before||params.get("mois")||dates[0][0].slice(0,7);
+  const items=dates.map(([date])=>new Option(pretty(month(date.slice(0,7))),date.slice(0,7)));
+  $("journalDate").replaceChildren(...items);
+  if(items.some(o=>o.value===monthKey))$("journalDate").value=monthKey;
+  $("scenarioLabel").hidden=code!=="H51";
+  $("journalLink").textContent="Fiche "+code+" ↗";
+  $("ordersCsv").hidden=code!=="H51";
+  showMonth();
+}
+function showMonth(){
+  const code=$("journalStudy").value,whole=code==="H51",count=code==="H48"?3:1;
+  const entries=db.public[code],i=$("journalDate").selectedIndex;
+  $("journalPrev").disabled=i===0;
+  $("journalNext").disabled=i===entries.length-1;
+  const scenario=whole?$("journalCase").value:"base";
+  $("replayStart").hidden=!whole||!["base","delay"].includes(scenario);
+  $("journalLink").href="catalogue.html#"+code+(whole?"/h51-"+scenario:"");
+  const [day,trade,asOf,filed,doc,names,ranks,returns,ma,standard]=whole&&scenario==="h47"?db.public.H47.at(i-entries.length):entries[i];
+  const target=scenario==="without"?db.public.omitted[day]:standard;
+  const delay=scenario==="delay";
+  const universe=names.split("|"),chosen=target?target.split("|"):[],scores=returns.split("|").map(Number),passes=ma.split("|");
+  const orders=journalBook()[day]||[];
+  const french=date=>date.split("-").reverse().join("/");
+  const amount=x=>x.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:4})+" $";
+  const number=x=>x.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:"exceptZero"})+" %";
+  const link='<a href="'+escapeHTML(db.public.links[doc])+'" target="_blank" rel="noopener noreferrer" title="Dépôt '+escapeHTML(doc)+'">'+french(filed)+' ↗</a>';
+  const when=whole?(orders.length?french(orders[0].date):"Aucun ordre"):french(trade);
+  $("timeline").innerHTML=[
+    ["Composition de SPY",french(asOf)],["Dépôt public à la SEC",link],
+    ["Décision après clôture",french(day)],[whole?"Premier ordre du signal":"Clôture d’exécution",when]
+  ].map(([label,v])=>'<div>'+label+'<b>'+v+'</b></div>').join("");
+  $("rankTitle").textContent="Classement du "+french(day);
+  $("journalRanks").innerHTML=ranks.split("|").map((name,k)=>{
+    const selected=chosen.includes(name);
+    const removed=scenario==="without"&&["TSLA","NVDA"].includes(name);
+    return '<tr class="'+(selected?"chosen":"")+'"><td>'+escapeHTML(name)+(selected?" ✓":removed?" (écarté)":"")+'</td><td>'+(universe.indexOf(name)+1)+'</td><td>'+number(100*scores[k])+'</td><td>'+(passes[k]==="1"?"Oui":"Non")+'</td></tr>';
+  }).join("");
+  $("rankNote").textContent=(whole&&scenario!=="h47"?"Les variations utilisent les prix hors dividendes, corrigés des divisions déjà intervenues.":"Les variations utilisent les clôtures ajustées.")+" Le rang SPY est celui du document publié. Les lignes cochées sont retenues.";
+  if(universe.includes("GOOG")&&universe.includes("GOOGL")){
+    $("rankNote").textContent+=" GOOG et GOOGL sont deux classes d’Alphabet. Les "+universe.length+" lignes représentent "+(universe.length-1)+" entreprises.";
+  }
+  $("journalLabel").textContent="CIBLE DE "+pretty(month(day.slice(0,7))).toUpperCase();
+  $("journalPick").textContent=chosen.length?chosen.join(" · ")+(count>chosen.length?" + espèces":""):"Espèces";
+  $("journalRule").textContent=(delay?"Le premier ordre de chaque changement est décalé d’une séance. La cible reste celle du jour de décision. ":scenario==="without"?"Tesla et Nvidia sont exclus du classement. ":"")+(count===3?"On examine uniquement les trois premières progressions. Chaque place vaut un tiers du compte.":"On examine uniquement la première progression.")+" Pour acheter, la hausse doit être positive et le cours au-dessus de sa moyenne sur 200 séances. Si une condition échoue, la part reste en espèces.";
+  const showOrder=(o,end=false)=>{
+    const buy=o.side==="buy";
+    const tradeDate=o.settlement?"le "+french(o.settlement):"après la période";
+    const reserve=buy?" Marge au plafond, frais compris, "+amount(o.reserve)+".":"";
+    const previous=o.saleCleared?" Vente précédente réglée au plus tard le "+french(o.saleCleared)+" selon ce calendrier.":"";
+    return '<article><strong>'+french(o.date)+' · '+(buy?"Achat de ":end?"Vente finale de ":"Vente de ")+o.qty+" "+escapeHTML(o.symbol)+'</strong><p>Ordre préparé le '+french(o.placed)+(buy?" après une clôture à "+amount(o.last)+". Limite de "+amount(o.limit):" pour la clôture suivante")+'.</p><p>Prix de l’enchère '+amount(o.price)+' · Frais '+amount(o.fee)+'</p><p>Solde comptable après opération '+amount(o.after)+'.'+reserve+'</p><p>Règlement estimé '+tradeDate+'.'+previous+' Volume de l’enchère '+fmt.format(o.volume)+' actions.</p></article>';
+  };
+  $("journalOrders").innerHTML=whole?((orders.length?orders.map(o=>showOrder(o)).join(""):"<p><b>Aucun nouvel ordre.</b> La cible n’a pas changé.</p>")+(i===entries.length-1?(journalBook()[""]||[]).map(o=>showOrder(o,true)).join(""):"")):"";
+  if(whole&&i===entries.length-1){
+    const row=sorted.find(r=>r.key==="h51-"+scenario);
+    const income=row.details[row.start+"/"+row.end].income;
+    const final=row.values.at(-1);
+    const closing=journalBook()[""][0];
+    $("journalOrders").innerHTML+='<p id="reconciliation">Au 31 décembre, '+amount(closing.cash)+' d’espèces, '+amount(closing.after-closing.cash)+' de vente à régler et '+amount(income)+' de dividendes donnent <strong>'+amount(final)+'</strong>. <a href="catalogue.html#H51/h51-'+scenario+'/verifications">Vérifier le compte ↗</a></p>';
+  }
+  $("journalLimit").textContent=whole?"Achats en actions entières, limite fixée à 105 % de la dernière clôture, arrondie au centime inférieur. Après une vente, deux séances passent avant de préparer l’achat. "+(scenario==="no_income"?"Les dividendes sont exclus.":"Les dividendes restent à part.")+(scenario==="expensive"?" Frais de 0,10 % et 5 $ par ordre.":""):"Le calcul suppose des fractions de titres. La cible prend effet à la clôture qui suit la décision. Les positions sont vendues en fin de test.";
+}
+$("journalStudy").onchange=fillMonths;
+$("journalCase").onchange=showMonth;
+$("journalDate").onchange=showMonth;
+for(const [id,direction] of [["journalPrev",-1],["journalNext",1]]){
+  $(id).onclick=()=>{$("journalDate").selectedIndex+=direction;showMonth()};
+}
+$("journalCsv").onclick=()=>{
+  const code=$("journalStudy").value;
+  const scenario=code==="H51"?$("journalCase").value:"base";
+  const entries=scenario==="h47"?db.public.H47.slice(-db.public.H51.length):db.public[code];
+  const rows=[["Hypothèse","Scénario","Signal","Clôture suivant le signal","Composition","Dépôt","Référence SEC","Candidats","Classement","Variations sur 126 séances","Au-dessus de la moyenne 200","Cible","Document"],
+    ...entries.map(r=>[code,scenario,...r.slice(0,9),scenario==="without"?db.public.omitted[r[0]]:r[9],db.public.links[r[4]]])];
+  downloadRows(rows,code+"_"+scenario+"_decisions.csv");
+};
+$("ordersCsv").onclick=()=>{
+  const rows=[["Signal","Préparation","Exécution","Sens","Action","Quantité","Cours précédent","Limite","Prix","Frais","Espèces avant","Solde comptable après","Statut","Règlement estimé","Vente précédente réglée depuis","Marge au prix plafond","Volume de l’enchère"]];
+  const fr=n=>String(n).replace(".",",");
+  for(const [key,orders] of Object.entries(journalBook())){
+    for(const o of orders)rows.push([key,o.placed,o.date,o.side==="buy"?"Achat":"Vente",o.symbol,o.qty,fr(o.last),o.limit?fr(o.limit):"",fr(o.price),fr(o.fee),fr(o.cash),fr(o.after),o.result,o.settlement||"Après période",o.saleCleared,o.reserve==null?"":fr(o.reserve),o.volume]);
+  }
+  downloadRows(rows,"H51_"+$("journalCase").value+"_ordres.csv");
+};
+
 function showBand(i){
   const stats=db.rotation.stats[i],band=stats.band;
   document.querySelectorAll("[data-pool]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.pool)===i));
@@ -869,18 +1121,35 @@ function setupRotation(){
 }
 
 
+/* REPLAY_JS */
+
 const params=new URLSearchParams(location.search||location.hash.slice(1));
+const fromSeries=sorted.find(r=>r.key===params.get("compte"));
+if(fromSeries&&["H47","H48","H51"].includes(fromSeries.id)&&fromSeries.key!=="h51-spy"){
+  params.set("journal",fromSeries.id);
+  if(fromSeries.id==="H51")params.set("scenario",fromSeries.key.slice(4));
+  if(!params.has("mois")&&params.get("debut")?.length===7)params.set("mois",params.get("debut"));
+}
 for(const opt of $("validation").options){
   opt.textContent+=" ("+db.registry.filter(h=>matchesVerdict(h,opt.value)).length+")";
 }
 setupRotation();
+if([...$("journalCase").options].some(o=>o.value===params.get("scenario")))$("journalCase").value=params.get("scenario");
 setValidation(params.get("validation"));
 $("datedOnly").checked=params.get("datees")==="1";
 if(params.get("vue")==="usa")filter="usa";
 if(params.get("vue")==="rotation")filter="rotation";
+if(params.get("vue")==="public")filter="public";
 setDates("2018-01","2024-12");
-if(params.has("debut"))setDates(params.get("debut")+"-01",(params.get("fin")||"2024")+"-12");
+const dateParam=(s,suffix)=>/^[0-9]{4}$/.test(s)?s+suffix:s;
+if(params.has("debut"))setDates(dateParam(params.get("debut"),"-01"),dateParam(params.get("fin")||"2024","-12"));
+if(params.has("compte")){
+  const row=available.find(r=>r.key===params.get("compte"));
+  if(row){filter="all";$("query").value=row.id;selectPool();isolate(row.key)}
+  else{$("live").textContent="Ce compte ne couvre pas la période choisie ou le filtre l’exclut.";$("live").hidden=false}
+}
 if(params.has("h"))activate(params.get("h").toUpperCase());
+if(params.get("lecture")==="1"&&!$("publications").hidden&&!$("replayStart").hidden)$("replayStart").click();
 new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}).observe($("plot"));
 </script>
 </body>

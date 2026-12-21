@@ -124,7 +124,7 @@ def _nights():
             (key, "nuit seule", book["nuit_seule"]["central"]["capital_final"]),
             (key + "_basket", "conservation", book["panier_conserve"]["capital_final"]),
         ):
-            yield _path(
+            row = _path(
                 code,
                 f"{title} · {suffix}",
                 source,
@@ -132,6 +132,14 @@ def _nights():
                 (1 + df[col]).cumprod() * 10000,
                 final,
             )
+            if key != "H22a":
+                row["inherited"] = True
+                row["note"] += (
+                    " La base de 10 000 $ inclut la nuit du 29 décembre 2017 au 2 janvier 2018."
+                    if suffix == "nuit seule"
+                    else " Des titres étaient déjà détenus le 29 décembre 2017."
+                )
+            yield row
         for label, amount in (
             ("frais planchers", book["nuit_seule"]["plancher"]["capital_final"]),
             ("2 pb par côté", book["nuit_seule"]["2pb"]["capital_final"]),
