@@ -285,7 +285,7 @@ body:has(#replay[open]){overflow:hidden}
 <button data-filter="wins">Devant le S&amp;P 500</button>
 <button data-filter="top">Top 5</button>
 <button data-filter="rotation">H03 et H46 · Sept actions</button>
-<button data-filter="public">H47 à H55 · Tests datés</button>
+<button data-filter="public">H47 à H56 · Tests datés</button>
 <button data-filter="usa">H42 · USA et 18 pays</button>
 <button data-filter="countries">Pays séparés</button>
 <button class="end" id="reset">Réinitialiser</button>
@@ -548,7 +548,7 @@ function setDates(start,end) {
   $("spGain").textContent=pct((sp.amount/10000-1)*100)+" au total";
   selectPool();
 }
-function isPublic(r){return /^H(4[7-9]|5[0-5])$/.test(r.id)&&!r.extra}
+function isPublic(r){return /^H(4[7-9]|5[0-6])$/.test(r.id)&&!r.extra}
 function selectPool(){
   hidden.clear();isolated=null;
   const v=$("validation").value;

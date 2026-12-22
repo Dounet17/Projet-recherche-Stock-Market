@@ -38,7 +38,7 @@ class Browser(unittest.TestCase):
 
     def test_search_and_types(self):
         p = self.p
-        self.assertEqual(p.locator("#list .item").count(), 53)
+        self.assertEqual(p.locator("#list .item").count(), 54)
         self.assertIn("H51", p.inner_text("#badges"))
         p.fill("#find", "H3")
         self.assertEqual(p.locator("#list .item").count(), 1)
@@ -65,14 +65,14 @@ class Browser(unittest.TestCase):
         self.assertTrue(p.is_hidden("#years"))
         self.assertTrue(p.is_hidden("#annual"))
         p.select_option("#kind", "courbes")
-        self.assertEqual(p.locator("#list .item").count(), 47)
+        self.assertEqual(p.locator("#list .item").count(), 48)
         p.select_option("#status", "historique")
         self.assertEqual(p.locator("#list .item").count(), 3)
         p.select_option("#status", "confirmee")
         self.assertTrue(p.is_hidden("#sheet"))
         self.assertIn("indépendante", p.inner_text("#zero"))
         p.click("#undo")
-        self.assertEqual(p.locator("#list .item").count(), 53)
+        self.assertEqual(p.locator("#list .item").count(), 54)
 
     def test_delay_and_details(self):
         p = self.p
@@ -319,7 +319,7 @@ class Browser(unittest.TestCase):
 
     def test_filtered_download(self):
         p = self.p
-        for status, expected in [("", 53), ("historique", 3)]:
+        for status, expected in [("", 54), ("historique", 3)]:
             p.select_option("#status", status)
             with p.expect_download() as save:
                 p.click("#sheetExport")
@@ -380,7 +380,7 @@ class Browser(unittest.TestCase):
         data = p.evaluate(
             "db.studies.flatMap(h=>h.comptes.flatMap(s=>s.cases.map(c=>[s.key,c.debut,c.fin,c.final,c.sp500,c.source,c.note])))"
         )
-        self.assertEqual(len(data), 2118)
+        self.assertEqual(len(data), 2122)
         p.goto(URL.replace("catalogue.html", "toutes_hypotheses.html"))
         result = p.evaluate(
             """cases=>{

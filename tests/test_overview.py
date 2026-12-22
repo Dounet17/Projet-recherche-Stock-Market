@@ -279,9 +279,9 @@ class Overview(unittest.TestCase):
             elif r["start"] == start:
                 amounts.append(r["final"])
         ref = self.data["sp"]["monthly"]
-        self.assertEqual(len(amounts), 575)
+        self.assertEqual(len(amounts), 577)
         self.assertEqual(round(max(amounts)), 711559)
-        self.assertEqual(sum(v > 10000 * ref[-1] / ref[-85] for v in amounts), 275)
+        self.assertEqual(sum(v > 10000 * ref[-1] / ref[-85] for v in amounts), 277)
 
 
 if __name__ == "__main__":

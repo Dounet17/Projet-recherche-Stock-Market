@@ -37,7 +37,7 @@ class Published(unittest.TestCase):
 
     def test_registry_and_read_only(self):
         rows = self.db.fiches()
-        self.assertEqual(len(rows), 53)
+        self.assertEqual(len(rows), 54)
         with registry.PATH.open() as stream:
             for src, row in zip(csv.DictReader(stream), rows, strict=True):
                 for key in registry.COLUMNS:
@@ -54,23 +54,23 @@ class Published(unittest.TestCase):
 
     def test_schema(self):
         for name, value in {
-            "hypothese": 53,
-            "serie": 681,
-            "compte": 2118,
-            "annee": 27284,
-            "solde": 329290,
+            "hypothese": 54,
+            "serie": 685,
+            "compte": 2122,
+            "annee": 27320,
+            "solde": 329726,
             "mesure": 19,
             "depot": 45,
             "decision": 756,
             "candidat": 6300,
             "ordre": 274,
             "situation_choix": 168,
-            "verification": 53,
+            "verification": 54,
             "diagnostic": 1587,
             "probabilite": 42,
             "attribution": 87,
             "contribution_annuelle": 49,
-            "chronologie": 53,
+            "chronologie": 54,
             "tresorerie": 7,
             "reglement": 274,
             "droit": 77,
@@ -104,7 +104,7 @@ class Published(unittest.TestCase):
         self.assertEqual(
             counts,
             {
-                "portefeuille": 47,
+                "portefeuille": 48,
                 "solde": 1,
                 "evenement": 3,
                 "prevision": 1,
@@ -171,11 +171,24 @@ class Published(unittest.TestCase):
             record = self.db.verification(h["id"])
             self.assertEqual(record["hypothese_id"], h["id"])
             self.assertTrue(record["controle"] and record["limite"])
-            self.assertEqual(record["date_revue"], "2026-12-21")
+            expected = "2026-12-22" if h["id"] == "H56" else "2026-12-21"
+            self.assertEqual(record["date_revue"], expected)
             self.assertTrue(record["rapport"].endswith("RELECTURE.md"))
         self.assertIsNone(self.db.verification("inconnue"))
         self.assertEqual(self.db.fiche("H51")["verification"]["niveau"], "journal")
         self.assertEqual(self.db.fiche("H51")["verdict"], "nulle")
+
+    def test_h56_keeps_failed_verdict_despite_beating_index(self):
+        self.assertEqual(self.db.fiche("H56")["verdict"], "echec")
+        accounts = {c["serie"]: c for c in self.db.comptes("H56")}
+        self.assertEqual(len(accounts), 4)
+        self.assertAlmostEqual(accounts["h56-early-ridge"]["final"], 15082.34, places=2)
+        self.assertAlmostEqual(accounts["h56-inertia"]["final"], 47023.73, places=2)
+        model = accounts["h56-ridge"]
+        self.assertEqual((model["debut"], model["fin"]), ("2018-01", "2024-12"))
+        self.assertAlmostEqual(model["final"], 30397.45, places=2)
+        self.assertAlmostEqual(model["sp500"], 24769.64, places=2)
+        self.assertFalse(any(c["test_reussi"] for c in accounts.values()))
 
     def test_account_specific_diagnostics(self):
         count = self.db.db.execute("""
@@ -253,7 +266,7 @@ class Published(unittest.TestCase):
         )
         self.assertEqual(
             dates,
-            {"meme_revision": 9, "protocole_seul": 4, "registre_et_protocole": 40},
+            {"meme_revision": 9, "protocole_seul": 4, "registre_et_protocole": 41},
         )
         report = self.db.verification("H51")
         self.assertEqual(report["gel_registre"][:7], "209b4d3")

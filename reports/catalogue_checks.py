@@ -854,6 +854,25 @@ def add_retail_references(db, path=AUDIT):
         )
 
 
+def add_learned_rotation(db):
+    """Ajouter la relecture datée de H56 sans modifier les archives d'audit du 21."""
+    folder = "reports/lab_2026-11/rotation_apprise"
+    db.execute(
+        "INSERT INTO verification VALUES(?,?,?,?,?,?,?)",
+        ("H56", "2026-12-22", "journal",
+         "Contrôle de 719 exemples, de 97 choix libres et des journaux des douze comptes. "
+         "Mêmes coefficients sur les deux fenêtres récentes.",
+         "Périodes déjà étudiées. Clôtures approximant les enchères avant 2018. "
+         "La règle termine sous H51 dans les deux fenêtres récentes.",
+         folder + "/results/manifest.json", folder + "/RELECTURE.md"),
+    )
+    db.execute(
+        "INSERT INTO chronologie VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+        ("H56", "registre_et_protocole", "6d9d0a13111b", "6d9d0a13111b",
+         "b926e1a8d14d", "b926e1a8d14d", "c48b00a5b592", "c48b00a5b592", "identique", 0, 1),
+    )
+
+
 def add_checks(db):
     add_cards(db)
     add_diagnostics(db)
@@ -866,6 +885,7 @@ def add_checks(db):
     add_old_accounts(db)
     add_long_contributions(db)
     add_retail_references(db)
+    add_learned_rotation(db)
     for table, n in [
         ("comparaison_passive", 4),
         ("comparaison_passive_bloc", 12),
@@ -875,7 +895,7 @@ def add_checks(db):
         ("contribution_rotation", 134),
         ("segment_rotation", 8),
         ("ecart_cotation", 205),
-        ("chronologie", 53),
+        ("chronologie", 54),
         ("reglement", 274),
         ("droit", 77),
         ("tresorerie", 7),

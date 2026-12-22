@@ -469,6 +469,25 @@ def rotation(rows):
     return {"stats": stats, "orders": maps}
 
 
+def learned_rotation():
+    """Les deux blocs terminés avant 2025. Le site d'ensemble charge aussi l'extension."""
+    src = results("rotation_apprise")
+    months = pd.read_csv(src)
+    finals = pd.read_csv(src.with_name("accounts.csv")).set_index(["window", "case"])
+    for window, prefix, note in (
+        ("2018-2024", "h56-", "Modèle figé fin 2017. H51 atteint 41 172,18 USD. La période suivante est présentée séparément."),
+        ("2007-2017", "h56-early-", "Contrôle sur clôtures nominales, sans les enchères. Modèle estimé sur 1997–2006."),
+    ):
+        for case, name in (("ridge", "Changer ou conserver avec Ridge"), ("inertia", "Conserver si possible")):
+            sub = months[(months.window == window) & (months.case == case)].set_index("month")
+            final = finals.loc[(window, case)]
+            assert sub.net.iloc[0] == CASH and sub.date.iloc[0] == final.start and sub.date.iloc[-1] == final.end
+            row = item("H56", name + " · " + window, sub.net.iloc[1:], src, final.net,
+                       note=note if case == "ridge" else "Témoin sans apprentissage. Garder tant que le titre reste admissible et H51 active.",
+                       extra=case != "ridge" or window != "2018-2024")
+            yield dict(row, key=prefix + case)
+
+
 def collect():
     with (LAB / "registre_hypotheses.csv").open() as f:
         declarations = {row["id"]: row for row in csv.DictReader(f)}
@@ -538,6 +557,10 @@ def collect():
             continue
         if study["status"] in {"proposee", "protocole_fige", "abandonnee"}:
             study.update(kind="sans_resultat", info="Aucun résultat publié.")
+            continue
+        if study["id"] == "H56":
+            # Ajouter les comptes dans l'ordre du registre pour préserver les identifiants de H55.
+            rows.extend(learned_rotation())
             continue
         archived = overview_native.archive(declarations[study["id"]])
         rows.extend(archived.pop("rows"))
