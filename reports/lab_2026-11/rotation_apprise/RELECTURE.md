@@ -25,6 +25,8 @@ venv/bin/python -IB reports/verify_h56.py
 venv/bin/python -IB reports/analyse_h56.py
 ```
 
+La [synthèse en une page](H56.pdf) se reconstruit avec `python3 -B reports/build_h56_brief.py` et Playwright pour Chromium. Le script contrôle les empreintes des soldes et des courbes avant d’imprimer.
+
 Le [collecteur de prix historiques](../../prepare_h56.py) ne sert qu'à constituer l'extrait local s'il manque. Il télécharge la version épinglée de l'archive pour ne garder que les cours PRC nécessaires à la période de contrôle, le tableau des scissions et les distributions de SPY. Les données de H47, H51 et de son extension sont des dépendances antérieures. Le [contrôle préalable](AUDIT.md) conserve les hypothèses relatives aux enchères absentes, aux dividendes et à l'identification des actions. Les distributions en titres monétisées à la première clôture sont une approximation particulièrement importante en 2014.
 
 Les commandes historiques `--seal` et `--run` n'ont été utilisées qu'une fois pour H56. Le [manifeste](results/manifest.json) permet de contrôler les résultats sans refaire le test. Tous les montants de [daily.csv.gz](results/daily.csv.gz) et [orders.csv](results/orders.csv) suivent les unités de [H51](../../../src/retail.py). Les colonnes de soldes, frais agrégés et indices de [accounts.csv](results/accounts.csv) et [monthly.csv](results/monthly.csv) sont en dollars.

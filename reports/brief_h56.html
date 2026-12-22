@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>H56 face à H51 et au S&amp;P 500 · M2 ASI</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#19283f;font:13.6px/1.48 "Noto Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
+article{width:210mm;height:296.8mm;padding:11.5mm 13mm 10mm;position:relative}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer{font-size:11.4px;color:#516077}
+header{border-bottom:1px solid #d5dce7;padding-bottom:12px}
+header b{font-size:11.4px;letter-spacing:1.6px;color:#4e419f}
+footer{position:absolute;bottom:10mm;left:13mm;right:13mm;padding-top:10px;border-top:1px solid #d5dce7}
+p,h1,h2,h3{margin:0}
+h1{font-size:27px;line-height:1.25;letter-spacing:-.88px;margin:16px 0 8px}
+.intro{font-size:14.5px;line-height:1.48;color:#394b62}
+h2{font-size:16px;letter-spacing:-.25px}
+.row{margin:17px 0 7px}
+.row span,small{font-size:11.6px;color:#536379}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{font-weight:400;text-align:right;padding:7px 10px;border-bottom:1px solid #dce2ed}
+th{text-align:left;font-weight:700}
+thead th{font-size:12px;color:#52637c;padding-block:6px;border-bottom:1.5px solid #c5d0df}
+thead th:not(:first-child){text-align:center}
+td:nth-child(even){font-weight:700}
+td:nth-child(odd){font-size:12.5px}
+td:nth-child(4),thead th:last-child{border-left:1px solid #dce2ed}
+tr.primary{background:#f0edff;color:#4e36b5}
+i{display:inline-block;width:19px;border-top:3px solid;margin-right:8px;vertical-align:middle}
+.ridge{color:#5d43d6}
+.base{color:#008473}
+.sp500{color:#2c3a50}
+i.sp500{border-top:2px dashed}
+tr.control{color:#52637c}
+tr.control th{font-weight:400;padding-left:37px}
+small{display:block;margin-top:6px}
+.section{display:grid;grid-template-columns:458px 1fr;gap:21px;align-items:center}
+svg{display:block;width:100%;overflow:visible}
+text{font-size:11.5px;fill:#536379}
+polyline{stroke:currentColor;stroke-width:2.55;stroke-linecap:round;stroke-linejoin:round;fill:none}
+circle{fill:currentColor;stroke:white;stroke-width:.7}
+.sp500 polyline{stroke-dasharray:4 4;stroke-width:2}
+.ridge polyline{stroke-width:3}
+aside{padding-left:16px;border-left:2px solid #dedaf7;font-size:13.1px;line-height:1.5;color:#394b62}
+aside b{display:block;margin-bottom:4px;color:#242342;font-size:14px}
+.context{margin-top:18px;padding:12px 18px;background:#f1f5fa;color:#33465e;font-size:13.2px;line-height:1.5}
+.context h2{color:#182942;font-size:15px;margin-bottom:4px}
+</style>
+<article>
+  <header><b>M2 ASI &nbsp; / &nbsp; ANALYSE BOURSIÈRE</b><span>Université de Caen Normandie &nbsp; · &nbsp; 22 décembre 2026</span></header>
+  <main>
+    <h1>H56 termine derrière H51 sur les deux périodes</h1>
+    <p class="intro">H51 classe les sept principales actions du fonds SPY selon leur hausse sur six mois. Quand H51 propose de changer de titre, H56 estime si le changement vaut son coût. H56 bat le S&amp;P 500 sur la première période et perd 9,45 % sur la seconde.</p>
+    <div class="row"><h2>Capital final et rendement cumulé</h2><span>10 000 $$ au départ de chaque période</span></div>
+    <table>
+      <thead><tr><th>Stratégie</th><th colspan="2">Janv. 2018 – déc. 2024</th><th colspan="2">Janv. 2025 – nov. 2026</th></tr></thead>
+      <tbody>
+        <tr class="primary"><th><i class="ridge"></i>H56 · modèle Ridge</th>$ridge0$ridge1</tr>
+        <tr><th><i class="base"></i>H51 · règle centrale</th>$base0$base1</tr>
+        <tr><th><i class="sp500"></i>S&amp;P 500 · dividendes inclus</th>$sp5000$sp5001</tr>
+        <tr class="control"><th>Conservation sans modèle</th>$inertia0$inertia1</tr>
+      </tbody>
+    </table>
+    <small>Le témoin garde le titre s’il reste admissible et que H51 reste investie. Les courbes indiquent le capital mensuel en dollars.</small>
+    <div class="row"><h2>2018–2024 &nbsp;·&nbsp; L’avance sur l’indice se joue en 2024</h2><span>Écart avec H51 &nbsp; <b>$gap0 $$</b></span></div>
+    <div class="section">
+      $early
+      <aside><b>Le rebond de 2024</b>Fin 2023, H56 vaut 15 157 $$, contre 19 813 $$ pour l’indice. En 2024, H56 gagne 100,55 % et l’indice 25,02 %. H56 dépasse le S&amp;P 500 mais reste derrière H51.</aside>
+    </div>
+    <div class="row"><h2>Janv. 2025 – nov. 2026 &nbsp;·&nbsp; Le modèle conserve son titre</h2><span>Écart avec H51 &nbsp; <b>$gap1 $$</b></span></div>
+    <div class="section">
+      $late
+      <aside><b>Neuf choix sur neuf</b>Chaque fois qu’elle peut choisir, H56 garde sa position. Son capital est identique chaque jour à celui du témoin sans modèle. La baisse maximale atteint 32,44 %, contre 18,75 % pour l’indice.</aside>
+    </div>
+    <section class="context"><h2>H56 échoue au test prévu</h2>
+      H56 devait dépasser H51, le témoin et l’indice sur chacune des deux périodes. La régression Ridge a été entraînée sur 1997–2017, puis figée. L’équipe avait déjà étudié ces marchés pour concevoir ou évaluer H51. Cette comparaison historique ne fournit donc aucune validation indépendante.
+    </section>
+  </main>
+  <footer><span>Simulations en USD · 0,05 % par ordre · hors fiscalité et change</span><span>Journaux H56 &nbsp; / &nbsp; S&amp;P 500 Total Return</span></footer>
+</article>
+</html>

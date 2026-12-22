@@ -1,8 +1,8 @@
 # H56 · Apprendre quand changer d’action améliore-t-il H51 ?
 
-**Non sur les deux fenêtres testées.** La régression Ridge finit derrière H51 de 10 774,73 USD en 2018–2024 et de 2 063,69 USD de janvier 2025 à novembre 2026. Elle bat le S&P 500 sur la première période, puis perd 9,45 % pendant que l’indice gagne 27,79 %. **Le critère fixé avant mesure échoue.**
+**H56 ne fait pas mieux que H51 centrale.** La régression Ridge finit derrière H51 de 10 774,73 USD en 2018–2024 et de 2 063,69 USD de janvier 2025 à novembre 2026. Elle bat le S&P 500 sur la première période, puis perd 9,45 % pendant que l’indice gagne 27,79 %. **Le critère fixé avant mesure échoue.**
 
-[Comparaison interactive](../../../web/index.html#H56) · [Protocole](PROTOCOLE.md) · [Soldes](results/accounts.csv) · [Décisions](results/decisions.csv) · [Contrôles](RELECTURE.md)
+[Synthèse graphique en une page](H56.pdf) · [Comparaison interactive](../../../web/index.html#H56) · [Protocole](PROTOCOLE.md) · [Soldes](results/accounts.csv) · [Décisions](results/decisions.csv) · [Contrôles](RELECTURE.md)
 
 ## 10 000 USD au départ de chaque période
 
@@ -16,7 +16,9 @@ Montants finaux en dollars, capital de départ inclus. Chaque colonne recommence
 | S&P 500 Total Return | 24 769,64 | 12 779,40 |
 | SPY acheté et conservé en parts entières | 22 506,50 | 12 450,84 |
 
-Les gains nets de H56 sont de **20 397,45 USD**, puis une **perte de 944,86 USD**. Face au S&P 500, ses écarts finaux sont de **+5 627,81 USD**, puis **−3 724,26 USD**. L’indice réinvestit ses dividendes. Les quatre portefeuilles simulés paient 0,05 % par côté, détiennent des actions entières, attendent après une vente et conservent les distributions hors du budget d’achat. Les montants excluent la fiscalité et le change. La référence H51 est le compte central. Le solde de 46 408,91 USD parfois cité concerne la [variante décalée](../retail/DECALAGE.md).
+Les gains nets de H56 sont de **20 397,45 USD**, puis une **perte de 944,86 USD**. Face au S&P 500, ses écarts finaux sont de **+5 627,81 USD**, puis **−3 724,26 USD**. L’indice réinvestit ses dividendes. Les quatre portefeuilles simulés paient 0,05 % par côté, détiennent des actions entières, attendent après une vente et conservent les distributions hors du budget d’achat. Les montants excluent la fiscalité et le change. La référence H51 est le compte central.
+
+**Et la version à 46 408,91 USD ?** La [variante de H51 décalée d’une séance](../retail/DECALAGE.md) atteint ce capital en 2018–2024. Après déduction des 10 000 USD de départ, son bénéfice est de 36 408,91 USD. H56 finit 16 011,46 USD derrière cette variante. Sur les [23 mois suivants](../retail/extension_2026-12-21/decalage/RESULTATS.md), elle termine 46,15 USD devant la variante décalée, à 9 055,14 USD contre 9 008,99 USD. Les deux perdent de l’argent. Cette comparaison complémentaire issue des archives ne change pas le critère annoncé.
 
 | Perte maximale depuis un sommet | 2018–2024 | Janv. 2025 – nov. 2026 |
 |---|---:|---:|
@@ -28,9 +30,9 @@ Les gains nets de H56 sont de **20 397,45 USD**, puis une **perte de 944,86 USD*
 
 ## Qu’a réellement appris le modèle ?
 
-Chaque mois, H51 repère la meilleure progression sur six mois parmi les sept principales lignes du dernier portefeuille public de SPY. Si la première ne satisfait pas les deux filtres de tendance, H51 et H56 visent les espèces. Quand H51 veut changer de titre et que l’action détenue satisfait encore les deux filtres, H56 estime le gain relatif du changement après frais et attente avant rachat. Le modèle reçoit les écarts de rang de progression sur 126 et 21 séances et de volatilité sur 63 séances. Aucun nom d’entreprise n’entre dans les variables.
+Chaque mois, H51 repère la meilleure progression sur six mois parmi les sept principales lignes du dernier portefeuille public de SPY. Pour investir, il faut que ce titre soit en hausse sur six mois et que son cours dépasse sa moyenne sur 200 séances. Sinon, les deux stratégies reviennent en espèces. Quand H51 veut changer d’action et que l’action détenue figure toujours parmi les sept et passe ces deux filtres, H56 estime le gain relatif du changement après frais et attente avant rachat. Si le gain prévu est négatif, elle garde son action. Dans les autres cas, elle suit H51. Le modèle reçoit les écarts de rang de progression sur 126 et 21 séances et de volatilité sur 63 séances. Aucun nom d’entreprise n’entre dans les variables.
 
-Les [quatre coefficients](results/models.json) sont estimés sur 1997–2017, avec 719 comparaisons réparties sur **204 mois**. Les exemples d’un même mois se partagent un poids de un. La dernière étiquette se termine le 4 décembre 2017. Même modèle figé de 2018 à novembre 2026. La plus forte pondération en valeur absolue porte sur le rang à 21 séances, avec un signe négatif. À autres rangs égaux, une forte hausse récente du nouveau premier décourage le changement.
+Les [quatre coefficients](results/models.json) sont estimés sur 1997–2017, avec 719 comparaisons réparties sur **204 mois**. Chaque mois a le même poids, quel que soit le nombre d’actions comparées. Le dernier rendement utilisé pour apprendre se termine le 4 décembre 2017. Les coefficients restent fixes de 2018 à novembre 2026. La plus forte pondération en valeur absolue porte sur le rang à 21 séances, avec un signe négatif. À autres rangs égaux, une forte hausse récente du nouveau premier décourage le changement.
 
 **En 2018–2024**, le portefeuille H56 rencontre 42 choix entre deux actions. Il garde sa position 32 fois et suit le nouveau premier 10 fois. Il passe 38 ordres contre 54 chez H51. Ses commissions, de 245,89 USD contre 529,78 USD, diminuent de 283,89 USD. Ces économies ne compensent pas les positions moins favorables. Deux exemples illustrent le résultat.
 
