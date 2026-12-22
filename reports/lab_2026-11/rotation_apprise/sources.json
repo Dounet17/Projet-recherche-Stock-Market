@@ -1,0 +1,72 @@
+{
+  "environment": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "python": "3.12.3",
+    "sklearn": "1.9.1"
+  },
+  "files": {
+    "data/dated_members/calendar.csv": "80d14ba02984f8859e8569dc742d19cc18eef9e7afbcd8b6270016e32ce03a0a",
+    "data/dated_members/membership.parquet": "fdca63644506f1fa9e187d87818bee8497050e10709503ad60b815f3dceeb92f",
+    "data/dated_members/prices.parquet": "6c44db1ac1ae18bf7b9bb10a48bd2e7ae79e821a3bcd99c462ecf6683cf4766c",
+    "data/dated_members/sources.json": "8b6d6abec67dfc25217c07c2095b5748fd7fe7099cd00fb893765bd575abad4a",
+    "data/rotation_apprise/prices.csv": "1ad3f87c59a4f50fbfaa4abc5222687ec9f9853fa644c909d54790f7e9b57c62",
+    "data/rotation_apprise/sources.json": "16b742ee80833403d6b47bace72f080a5782d3cdc05e921a1772fe4a7de848e0",
+    "data/rotation_apprise/spin.csv": "c36dc6fffbad0ec3c662b8467e5ae0e3f494169f54126f0e7ce920ee0b9d652d",
+    "data/rotation_apprise/spy.csv": "8008b2f210e7f25defee7ded2f706a6cabde2e43d8a5682e7ba622cb72ed1d3b",
+    "data/rotation_publique/SP500TR.parquet": "bb3914da49097be263b027425a55237071cd969c240c04ea33a7de7f34e15780",
+    "reports/lab_2026-11/dated_spy/holdings.csv": "768b11806464fa0a8a27b0231c2955eabee8d39c119ea81ea172bc768bb4a4cf",
+    "reports/lab_2026-11/retail/extension_2026-12-21/results/manifest.json": "6bf7f09903826f459d47bc104fc233c09a9cd2c4ffd283c28e3a2e96298ffaf8",
+    "reports/lab_2026-11/retail/extension_2026-12-21/sources/manifest.json": "139bba3d134e0ede668667a3500076dac78cce67bfd8beb1af6157eb501ada00",
+    "reports/lab_2026-11/retail/results/manifest.json": "81e5acd428394e0c0827f6cd6f2c58e230fd7bfcae38fd618aafb3866535f348",
+    "reports/lab_2026-11/rotation_apprise/AUDIT.md": "e1bb0fab3b1a605b9a00a3077dc523d3008f8b9d719dfd84e92a956d419f4c86",
+    "reports/lab_2026-11/rotation_apprise/PROTOCOLE.md": "dc12d289d0706f0026416281ef25e5bbfcac67d0681987c3148fa9e95054bd21",
+    "reports/prepare_h56.py": "f0747cdaff6d0a0bfcdd894eb51815a2f6d22eed15480457db4f204c48ed04ed",
+    "reports/run_h56.py": "0024488dacd68e92ef42ba29b25906821859f1ce7daec0632431aabfbe2e9928",
+    "src/hold_switch.py": "b9449e7121392e9b627dcbedf35331c90fab2e19f17c207f93d222612869f4ee",
+    "src/hold_switch_history.py": "af6326e7e2a41d2a941b3293762d3f081766c3d44c96c09db80bcf7f0ce5860a",
+    "src/public_inputs.py": "99c97d51df001dda2357a7fdafb7a3cc7a727b7515d5de21909d69c4a1f3f537",
+    "src/registry.py": "e220e962bc174060870645355d5b1371063fa93cd5a5dcff439b60ef163b50f9",
+    "tests/test_hold_switch.py": "92c0fb3b00de898a9b25610fb0bc76e2ba08059463ba5b94ca10ed292deadbe0"
+  },
+  "preflight": {
+    "2018-2024": {
+      "base": {
+        "days": 1762,
+        "instructions": 54
+      },
+      "months": 84,
+      "spy": {
+        "days": 1762,
+        "instructions": 2
+      }
+    },
+    "2025-01_2026-11": {
+      "base": {
+        "days": 480,
+        "instructions": 18
+      },
+      "months": 23,
+      "spy": {
+        "days": 480,
+        "instructions": 2
+      }
+    },
+    "history": {
+      "equity_distributions": 272,
+      "factor_checks": 45762,
+      "filing_price_checks": 133,
+      "filings": 31,
+      "max_factor_error": 1.8185156935857094e-08,
+      "max_filing_gap_bps": 65.66241676056129,
+      "max_scale_jump_bps": 35.64389633307074,
+      "months": 252,
+      "nominal_days": 22191,
+      "nominal_issues": 19,
+      "spin_events": 5,
+      "splits_in_windows": 24,
+      "spy_dividends": 44,
+      "stock_days": 45804
+    }
+  }
+}

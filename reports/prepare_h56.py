@@ -5,7 +5,6 @@ servent au seul raccord de prix. Aucun rendement du fichier source n'est extrait
 """
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -21,7 +20,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "reports"))
 import collect_dated_caps as caps
-from collect_h51_extension import CACHE, SHEET, DISTRIBUTIONS
+from collect_h51_extension import CACHE, DISTRIBUTIONS, SHEET
 
 OUT = ROOT / "data/rotation_apprise"
 SPIN = caps.BASE + "spinoffs.csv"
