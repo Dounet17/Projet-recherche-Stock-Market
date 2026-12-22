@@ -1,0 +1,13 @@
+{
+  "outputs": {
+    "accounts.csv": "aba8d9d089f148a3e9da3efc09ca5e234b77ebfebe8b01ff97683c7751cd5e36",
+    "daily.csv.gz": "bf26bc2221b1af08c13c951f4e11eb069d45968a5cede91fb19eca0706b337be",
+    "decisions.csv": "7ebb49a31815afa0cf7e9e893f993376b971a23c2ca1cc1d8bbd604cb3977856",
+    "models.json": "790fa264233e74200adb42e22006b6a30f3ceafa954ffc6505701879b987fab0",
+    "monthly.csv": "f44671f83bc4685a323b09d68c9c024ea14f614ca768cf9581e17f379acb2b77",
+    "orders.csv": "04645da28d94e523036a5eb8d97455033f8f4c8d09609125f9157c5dec6bf7bd",
+    "training.csv.gz": "6070282f5e4021db1609b8d32526343b05f0582dec08c6a2f0e0b09924d97e0f",
+    "universes.csv": "fe26342f5d9319760dfe43c12e39aa09600e54c4f44bf51c2b40b376b1bdf2ea"
+  },
+  "sources": "69619188b77f9d241f15b3cc1d39bf23f3a80ea6b76e5bb47a2270c9c415ec7d"
+}
