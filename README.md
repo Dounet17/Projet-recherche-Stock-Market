@@ -1,11 +1,17 @@
 # Stock Market Analysis and Prediction 
 
+**[Voir le site du projet](https://dounet17.github.io/Projet-recherche-Stock-Market/)** : vue d’ensemble interactive des hypothèses testées et de leurs résultats.
+
 ##  Project Overview
 "Understanding" the behavior of stock markets is essential for successful investment strategies. In a globally connected world, human socio-economic events and news drastically influence the market. 
 
 This research project aims to systematically assess and compare various investment strategies based on a virtual budget of **10,000€**. By analyzing the **Dow Jones Industrial Average (2018-2024)**, we evaluate how different algorithms interpret market signals, filter noise, and react to human irrationality.
 
 ## Comparaison avec l’achat-conservation · 21 décembre 2026
+
+[**Vue d’ensemble interactive du projet**](web/index.html) · [Carte des étapes](web/index.html#methode/map) · [Validation et biais](web/index.html#methode/biais)
+
+Ouvrir `web/index.html` dans un navigateur. Ce fichier unique fonctionne hors ligne et peut se transmettre tel quel. Il réunit les 53 fiches, les résultats comparés au S&P 500 et les critères de validation. Les montants de cette comparaison sont en dollars américains. [Guide et reconstruction](web/README.md).
 
 [Bilan imprimable en deux pages](reports/lab_2026-11/controle_2026-12-21/BILAN.pdf) · [Catalogue des 53 études](web/catalogue.html) · [Contrôles des résultats](reports/lab_2026-11/controle_2026-12-21/RESULTATS.md) · [Lecture de la base SQLite](reports/lab_2026-11/INTERFACE_HYPOTHESES.md) · [Guide hors ligne](web/README.md)
 
